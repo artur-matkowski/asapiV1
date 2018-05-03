@@ -17,6 +17,10 @@ SOURCES	+= ObjectBase.cpp
 SOURCES	+= SystemBase.cpp
 SOURCES	+= EntetyBase.cpp
 SOURCES	+= Transform.cpp
+SOURCES	+= GameObject.cpp
+SOURCES	+= OpenGLRenderer.cpp
+SOURCES	+= RendererBase.cpp
+SOURCES	+= MeshData.cpp
 
 
 INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n
