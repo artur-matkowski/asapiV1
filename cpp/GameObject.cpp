@@ -39,13 +39,15 @@ void GameObject::updatePhysics(float deltaSec)
 
 void GameObject::render()
 {
-	//Systems::getRendererSystem().Render(meshData, transform);
+	Systems::getRendererSystem().DoTransform(transform);
+	Systems::getRendererSystem().Render(meshData);
 
 	int count = children.size();
 	for (int i=0; i<count; ++i)
 	{
 		this->children[i]->render();
 	}
+	Systems::getRendererSystem().DeTransform(transform);
 
 }
 

@@ -7,7 +7,9 @@
 class OpenGLRenderer : public SystemBase 
 {
 public:
-	virtual void Render(MeshData * meshData, Transform * transform);
+	virtual void DoTransform(Transform * transform);
+	virtual void DeTransform(Transform * transform);
+	virtual void Render(MeshData * meshData);
 
 	virtual bool init(ObjectInitDataBase * initData);
 

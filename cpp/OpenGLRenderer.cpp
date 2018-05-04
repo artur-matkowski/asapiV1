@@ -1,9 +1,17 @@
 #include "OpenGLRenderer.hpp"
 
 
-void OpenGLRenderer::Render(MeshData * meshData, Transform * transform)
+void OpenGLRenderer::DoTransform(Transform * transform)
 {
-	
+
+}
+void OpenGLRenderer::DeTransform(Transform * transform)
+{
+
+}
+void OpenGLRenderer::Render(MeshData * meshData)
+{
+
 }
 
 bool OpenGLRenderer::init(ObjectInitDataBase * initData)
