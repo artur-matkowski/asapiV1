@@ -11,16 +11,15 @@ OBJDIR	 = obj/
 
 SRCDIR	 = cpp/
 
-SOURCES	= Systems.cpp
-SOURCES	+= Types.cpp
-SOURCES	+= ObjectBase.cpp
-SOURCES	+= SystemBase.cpp
-SOURCES	+= EntetyBase.cpp
-SOURCES	+= Transform.cpp
+SOURCES	= EntetyBase.cpp
 SOURCES	+= GameObject.cpp
-SOURCES	+= OpenGLRenderer.cpp
-SOURCES	+= RendererBase.cpp
 SOURCES	+= MeshData.cpp
+SOURCES	+= ObjectBase.cpp
+SOURCES	+= OpenGLRenderer.cpp
+SOURCES	+= SystemBase.cpp
+SOURCES	+= Systems.cpp
+SOURCES	+= Transform.cpp
+SOURCES	+= Types.cpp
 
 
 INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n

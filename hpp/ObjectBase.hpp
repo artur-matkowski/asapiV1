@@ -4,12 +4,13 @@
 
 class ObjectInitDataBase
 {
+	
 };
 
 class ObjectBase
 {
 public:
-	virtual bool init(ObjectInitDataBase* initData) = 0;
+	virtual bool init(ObjectInitDataBase * initData) = 0;
 };
 
 #endif

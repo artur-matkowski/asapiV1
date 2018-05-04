@@ -1,7 +1,9 @@
-#ifndef SYSTEMBASE
-#define SYSTEMBASE
+#ifndef SYSTEMS
+#define SYSTEMS
+#include <vector>
+#include "OpenGLRenderer.hpp"
 
-#include "ObjectBase.hpp"
+using namespace std;
 
 class SystemsInitData
 {
@@ -10,7 +12,11 @@ class SystemsInitData
 
 class Systems
 {
+	//EventSystem
 
+	OpenGLRenderer * m_rendererSystem;
+
+	//PhysicsSystem
 
 
 	static Systems* m_ref;
@@ -24,6 +30,7 @@ public:
 
 	static void cleanUp();
 
+	static OpenGLRenderer& getRendererSystem();
 
 
 	~Systems();

@@ -1,4 +1,5 @@
 #include "GameObject.hpp"
+#include "Systems.hpp"
 
 GameObjetInitData::GameObjetInitData()
 {
@@ -27,6 +28,24 @@ bool GameObject::init(ObjectInitDataBase * initData)
 
 void GameObject::update(float deltaSec)
 {
+
+}
+
+void GameObject::updatePhysics(float deltaSec)
+{
+
+}
+
+
+void GameObject::render()
+{
+	//Systems::getRendererSystem().Render(meshData, transform);
+
+	int count = children.size();
+	for (int i=0; i<count; ++i)
+	{
+		this->children[i]->render();
+	}
 
 }
 

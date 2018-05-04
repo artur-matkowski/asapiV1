@@ -1,6 +1,7 @@
 #ifndef GAMEOBJECT
 #define GAMEOBJECT
 #include <vector>
+#include "Systems.hpp"
 #include "Transform.hpp"
 #include "MeshData.hpp"
 #include "EntetyBase.hpp"
@@ -25,6 +26,7 @@ class GameObject : public EntetyBase
 	MeshData* meshData;
 
 	vector<GameObject*> children;
+	vector<EntetyBase*> components;
 
 public:
 	GameObject();
@@ -33,6 +35,10 @@ public:
 	virtual bool init(ObjectInitDataBase * initData);
 
 	virtual void update(float deltaSec);
+
+	virtual void updatePhysics(float deltaSec);
+
+	virtual void render();
 
 	virtual void cleanUp();
 };
