@@ -12,6 +12,8 @@ class Transform : public ObjectBase
 	Vector3f rotation;
 	Vector3f scale;
 
+public:
+	Transform();
 
 };
 
