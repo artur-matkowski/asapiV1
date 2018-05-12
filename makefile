@@ -15,11 +15,13 @@ SOURCES	= EntetyBase.cpp
 SOURCES	+= GameObject.cpp
 SOURCES	+= MeshData.cpp
 SOURCES	+= ObjectBase.cpp
-SOURCES	+= OpenGLRenderer.cpp
-SOURCES	+= SystemBase.cpp
-SOURCES	+= Systems.cpp
+SOURCES	+= Systems/OpenGLRendererSystem.cpp
+SOURCES	+= Systems/SystemBase.cpp
+SOURCES	+= Systems/Systems.cpp
 SOURCES	+= Transform.cpp
 SOURCES	+= Types.cpp
+SOURCES	+= Meshes/MeshFactory.cpp
+SOURCES	+= Systems/SceneMenegmentSystem.cpp
 
 
 INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n

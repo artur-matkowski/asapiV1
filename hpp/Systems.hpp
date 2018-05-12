@@ -1,7 +1,7 @@
 #ifndef SYSTEMS
 #define SYSTEMS
 #include <vector>
-#include "OpenGLRenderer.hpp"
+#include "Systems/OpenGLRendererSystem.hpp"
 
 using namespace std;
 

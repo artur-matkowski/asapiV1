@@ -1,6 +1,6 @@
 #ifndef OPENGLRENDERER
 #define OPENGLRENDERER
-#include "SystemBase.hpp"
+#include "Systems/SystemBase.hpp"
 #include "MeshData.hpp"
 #include "Transform.hpp"
 

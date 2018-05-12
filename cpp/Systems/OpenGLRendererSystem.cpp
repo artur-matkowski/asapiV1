@@ -1,4 +1,4 @@
-#include "OpenGLRenderer.hpp"
+#include "Systems/OpenGLRendererSystem.hpp"
 
 
 void OpenGLRenderer::DoTransform(Transform * transform)

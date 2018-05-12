@@ -1,9 +1,13 @@
-#include "Systems.hpp"
+#include "Systems/Systems.hpp"
+#include <stdlib.h>     /* srand, rand */
+#include <time.h>       /* time */
 
 Systems* Systems::m_ref = new Systems();
 
 bool Systems::init(SystemsInitData * initData)
 {
+	srand (time(NULL));
+
 	m_ref->m_rendererSystem = new OpenGLRenderer();
 }
 
