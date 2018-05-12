@@ -7,7 +7,7 @@ CPPFLAGS += -I${INCDIR}
 
 INCDIR	 = hpp/
 
-OBJDIR	 = obj/
+OBJDIR	 = out/
 
 SRCDIR	 = cpp/
 
@@ -39,7 +39,7 @@ OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
-OUT		 = gra
+OUT		 = $(OBJDIR)gra
 
 NOW := $(shell date +"%c" | tr ' :' '__')
 
