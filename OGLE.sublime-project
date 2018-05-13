@@ -1,0 +1,14 @@
+{
+	"folders":
+	[
+		{
+			"path": "cpp"
+		},
+		{
+			"path": "hpp"
+		},
+		{
+			"path": "glm"
+		}
+	]
+}

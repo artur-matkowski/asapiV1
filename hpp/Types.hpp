@@ -1,6 +1,6 @@
 #ifndef TYPES
 #define TYPES
-
+#include "glm.hpp"
 
 template <typename T>
 struct Vector2
@@ -32,7 +32,7 @@ struct Vector3
 	};
 };
 
-typedef Vector2<float> Vector2f;
-typedef Vector3<float> Vector3f;
+typedef glm::tvec2<float> Vector2f;
+typedef glm::tvec3<float> Vector3f;
 
 #endif

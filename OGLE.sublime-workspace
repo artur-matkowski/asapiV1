@@ -1,0 +1,983 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"vector",
+				"Vector3f"
+			],
+			[
+				"get",
+				"getWagaBezRozroznienia"
+			],
+			[
+				"pr",
+				"PRIM"
+			],
+			[
+				"time",
+				"time_ms"
+			],
+			[
+				"stru",
+				"struktura"
+			],
+			[
+				"p_",
+				"p_cykle"
+			],
+			[
+				"wierz",
+				"wierzcholek"
+			],
+			[
+				"p",
+				"p_root"
+			],
+			[
+				"getL",
+				"getLiczbaKrawedzi"
+			],
+			[
+				"set",
+				"setWierzcholekKoncowy"
+			],
+			[
+				"setLiczba",
+				"setLiczbaKrawedzi"
+			],
+			[
+				"o",
+				"obecny_wierzcholek"
+			],
+			[
+				"wierzc",
+				"wierzcholek_koncowy"
+			],
+			[
+				"licz",
+				"liczba_krawedzi"
+			],
+			[
+				"l",
+				"liczba_wierzcholkow"
+			],
+			[
+				"ge",
+				"getWaga"
+			],
+			[
+				"wa",
+				"waga_krawedzi"
+			],
+			[
+				"wi",
+				"wierzcholek_koncowy"
+			],
+			[
+				"push",
+				"pushWierzcholekConection"
+			],
+			[
+				"waga",
+				"waga_krawedzi"
+			],
+			[
+				"h",
+				"haveWierzcholekConections"
+			],
+			[
+				"wie",
+				"wierzcholek"
+			],
+			[
+				"pu",
+				"push_back"
+			],
+			[
+				"w",
+				"wierzcholek"
+			],
+			[
+				"_n",
+				"_new_obj"
+			],
+			[
+				"sot",
+				"_storedObj"
+			]
+		]
+	},
+	"buffers":
+	[
+		{
+			"file": "hpp/EntetyBase.hpp",
+			"settings":
+			{
+				"buffer_size": 300,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/GameObject.hpp",
+			"settings":
+			{
+				"buffer_size": 735,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Systems/SystemBase.hpp",
+			"settings":
+			{
+				"buffer_size": 252,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/Meshes/MeshFactory.cpp",
+			"settings":
+			{
+				"buffer_size": 770,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/MeshData.cpp",
+			"settings":
+			{
+				"buffer_size": 297,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/Systems/Systems.cpp",
+			"settings":
+			{
+				"buffer_size": 475,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/Systems/SceneMenegmentSystem.cpp",
+			"settings":
+			{
+				"buffer_size": 95,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Transform.hpp",
+			"settings":
+			{
+				"buffer_size": 236,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Systems/OpenGLRendererSystem.hpp",
+			"settings":
+			{
+				"buffer_size": 452,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Types.hpp",
+			"settings":
+			{
+				"buffer_size": 311,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Meshes/MeshFactory.hpp",
+			"settings":
+			{
+				"buffer_size": 243,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/main.cpp",
+			"settings":
+			{
+				"buffer_size": 184,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/Systems/SceneMenegmentSystem.hpp",
+			"settings":
+			{
+				"buffer_size": 474,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/MeshData.hpp",
+			"settings":
+			{
+				"buffer_size": 289,
+				"line_ending": "Unix"
+			}
+		}
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+		[
+			[
+				[
+					"Packages/Makefile/Make.sublime-build",
+					""
+				],
+				[
+					"Packages/Makefile/Make.sublime-build",
+					"Clean"
+				]
+			],
+			[
+				"Packages/Makefile/Make.sublime-build",
+				""
+			]
+		]
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"console":
+	{
+		"height": 109.0,
+		"history":
+		[
+			"ls",
+			"make"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/home/artur/Dokumenty/projekty/OGLEngine/cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Meshes",
+		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Systems",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Meshes",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems"
+	],
+	"file_history":
+	[
+		"/home/artur/Dokumenty/projekty/OGLEngine/makefile",
+		"/home/artur/Dokumenty/projekty/OGLEngine/.gitignore",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems/SystemBase.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ObjectBase.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems/OpenGLRendererSystem.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/imports.hpp",
+		"/home/artur/bin/conkystart",
+		"/home/artur/Dokumenty/VirtualBox VMs/KVM_winC/names",
+		"/home/artur/Pobrane/Black Mirror (Channel 4)/Black Mirror (series 1)/Black.Mirror.S01E02.720p.HDTV.x264-TLA.eng.srt",
+		"/home/artur/mnt/index.php",
+		"/home/artur/mnt/OutputState.c",
+		"/home/artur/mnt/common.h",
+		"/home/artur/mnt/common.c",
+		"/home/artur/mnt/panelInput.c",
+		"/home/artur/mnt/VOLoutput.c",
+		"/home/artur/mnt/makefile",
+		"/home/artur/mnt/UdpSenderTest.c",
+		"/home/artur/mnt/UdpInput.c",
+		"/home/artur/mnt/mnt/VOLoutput.c",
+		"/home/artur/mnt/mnt/common.c",
+		"/home/artur/mnt/mnt/common.h",
+		"/home/artur/mnt/mnt/OutputState.c",
+		"/home/artur/Reporter/LinuxSide/src/UdpMessenger.cs",
+		"/home/artur/Pobrane/tnp/readme.txt",
+		"/home/artur/PSSClient/PSS_Config.ini",
+		"/home/artur/PSSClient/Device.xml",
+		"/home/artur/Dokumenty/systemy operacyjne/debian/HL-1110/install",
+		"/home/artur/.ssh/config",
+		"/home/artur/mnt/Output.c",
+		"/home/artur/Pulpit/imvcnb3twwcal5cd.onion",
+		"/home/artur/PSSClient2/run.sh",
+		"/home/artur/ratunek",
+		"/home/artur/tmp/Reporter/LinuxSide/makefile",
+		"/home/artur/.bashrc",
+		"/home/artur/.conky/conkyhdd",
+		"/home/artur/Szablony/makefile",
+		"/home/artur/UdpInput.c",
+		"/home/artur/Pobrane/Crazy4TV.com - American.Gods.Season.1.S01.720p.WEBRip.x265.HEVC.Crazy4ad/Read Me.txt",
+		"/home/artur/GLE/makefile",
+		"/home/artur/PSB/UdpSenderTest.c",
+		"/home/artur/Dokumenty/projekty/HddSpaceSycn/makefile",
+		"/home/artur/Dokumenty/projekty/HddSpaceSycn/src/main.cpp",
+		"/home/artur/Dokumenty/projekty/HddSpaceSycn/main.cpp",
+		"/home/artur/Dokumenty/systemy operacyjne/debian/HL-1110/linux-brprinter-installer-2.1.1-1",
+		"/home/artur/bin/conkystart10sec",
+		"/home/artur/.conky/conkygcalc",
+		"/home/artur/tmp/install.sh",
+		"/media/artur/D474-3922/gpio.c",
+		"/home/artur/.cache/.fr-1iDgyo/UplinkOS_ReadMe.txt",
+		"/home/artur/install.sh",
+		"/home/artur/.naga/Naga_KeypadMapper/install.sh",
+		"/home/artur/.config/autostart/Chroma NAGA.desktop",
+		"/home/artur/.config/autostart/conky.desktop",
+		"/home/artur/.naga/Naga_KeypadMapper/src/naga.cpp",
+		"/home/artur/.config/autostart/notification-daemon.desktop",
+		"/home/artur/.naga/Naga_KeypadMapper/naga.desktop",
+		"/home/artur/.config/autostart/pidgin.desktop",
+		"/home/artur/.config/autostart/light-locker.desktop",
+		"/home/artur/.naga/Readme",
+		"/home/artur/out",
+		"/home/artur/.jNetMap/logfile.txt",
+		"/home/artur/Pobrane/Batman Arkham Knight PC game ^^nosTEAM^^/READ ME FIRST !!!.txt",
+		"/home/artur/Dokumenty/praca/gielda/bitcoin",
+		"/usr/share/images/desktop-base/desktop-lockscreen.xml",
+		"/home/artur/.naga/mapping_01.txt",
+		"/home/artur/.naga/mapping_xx.txt",
+		"/home/artur/.naga/Naga_KeypadMapper/mapping_01.txt",
+		"/home/artur/instrukcje",
+		"/var/lib/gdm3/.config/monitors.xml",
+		"/home/artur/eclipse-workspace/avr_nokia/nokia5110.c",
+		"/home/artur/eclipse-workspace/avr_nokia/nokia5110.h",
+		"/home/artur/eclipse-workspace/avr_nokia/README.md",
+		"/home/artur/Pulpit/zasady",
+		"/home/artur/1",
+		"/home/artur/eclipse-workspace/avr_nokia/nokia5110_chars.h",
+		"/home/artur/bin/magicvr.sh",
+		"/home/artur/bin/screen",
+		"/home/artur/.conky/conkyrc",
+		"/home/artur/.conky/conkygcal",
+		"/home/artur/bin/conkygclal",
+		"/home/artur/bin/youtube-dl",
+		"/home/artur/bin/versionizer.sh",
+		"/home/artur/bin/upload",
+		"/home/artur/bin/unity-locals",
+		"/home/artur/bin/suncalc.sh",
+		"/home/artur/bin/removeshm",
+		"/home/artur/bin/read me",
+		"/home/artur/bin/position",
+		"/home/artur/bin/popowicka.sh",
+		"/home/artur/bin/pipair.sh",
+		"/etc/samba/smb.orig",
+		"/etc/samba/smb.conf",
+		"/home/artur/.bash_history",
+		"/home/artur/Pobrane/MINE.AGH_pod-wykres (1).ods",
+		"/home/artur/GLE/ref/main.cpp",
+		"/home/artur/Pulpit/avr-nokia5110-master/nokia5110.c",
+		"/etc/apt/sources.list",
+		"/home/artur/Pulpit/MINE.AGH_pod-wykres (1).csv",
+		"/home/artur/Pulpit/avr-nokia5110-master/nokia5110.h",
+		"/home/artur/Pulpit/avr-nokia5110-master/example/main.c",
+		"/home/artur/Pulpit/avr-nokia5110-master/README.md",
+		"/home/artur/Dokumenty/studia/AiRW4/LABROKI/LAB 1/sprawozdanie.txt",
+		"/home/artur/.cache/.fr-lIGlcW/e1000e-<IP_REDACTED>/README",
+		"/home/artur/Pulpit/avr-nokia5110-master/LICENSE",
+		"/home/artur/GLE/inc/Enteti.hpp",
+		"/home/artur/GLE/inc/Components/Transform.hpp",
+		"/home/artur/GLE/src/ComponentBase.cpp",
+		"/home/artur/GLE/inc/imports.hpp",
+		"/home/artur/GLE/src/Components/Transform.cpp",
+		"/home/artur/GLE/inc/Components/Trasnform.hpp",
+		"/home/artur/GLE/inc/RenderSystem.hpp",
+		"/home/artur/GLE/src/Components/Trasnform.cpp",
+		"/home/artur/GLE/inc/glm/vec3.hpp",
+		"/home/artur/GLE/inc/glm/detail/type_vec3.hpp",
+		"/home/artur/GLE/inc/glm/glm.hpp",
+		"/tmp/.fr-sv4Nup/glm-0.9.9-a2/glm/glm.hpp",
+		"/home/artur/GLE/main.cpp",
+		"/home/artur/log",
+		"/proc/36169/log",
+		"/home/artur/.Xauthority",
+		"/home/artur/.xsettingsd",
+		"/home/artur/bin/c2",
+		"/home/artur/bin/conkystartnew.sh",
+		"/home/artur/.tmux.conf",
+		"/home/artur/.gitconfig",
+		"/home/artur/screenfetch",
+		"/mnt/windowsD/push.txt"
+	],
+	"find":
+	{
+		"height": 22.0
+	},
+	"find_in_files":
+	{
+		"height": 98.0,
+		"where_history":
+		[
+			""
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": true,
+		"find_history":
+		[
+			"checke",
+			"mkdir",
+			"IFS",
+			"3",
+			"gituser",
+			"PRIMARY",
+			"Y_HDMI_OFFSET",
+			"X_HDMI_OFFSET",
+			"SMALLESTAREA",
+			"NEWAREA",
+			"AREA",
+			"Y_HDMI_DIM",
+			"X_HDMI_DIM",
+			"MAINSTR",
+			"wlp3s0",
+			")",
+			"(",
+			"eth0",
+			"wlan0"
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+			"SCREEN_ATTRIBUTE",
+			"Y_BIGGEST_OFFSET",
+			"X_BIGGEST_OFFSET",
+			"BIGGESTAREA",
+			"AREA",
+			"SMALLESTAREA",
+			"Y_DIM",
+			"X_DIM",
+			"BIGGESTSCREEN",
+			"wlp4s0",
+			"/",
+			"enp4s0",
+			"wlp3s0"
+		],
+		"reverse": false,
+		"show_context": true,
+		"use_buffer2": true,
+		"whole_word": true,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"selected": 6,
+			"sheets":
+			[
+				{
+					"buffer": 0,
+					"file": "hpp/EntetyBase.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 300,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								173,
+								173
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 7,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "hpp/GameObject.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 735,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								63,
+								63
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "hpp/Systems/SystemBase.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 252,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								252,
+								252
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "cpp/Meshes/MeshFactory.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 770,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								128,
+								128
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 13,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "cpp/MeshData.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 297,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								225,
+								225
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 6,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "cpp/Systems/Systems.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 475,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								72,
+								72
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 8,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "cpp/Systems/SceneMenegmentSystem.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 95,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								95,
+								95
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 7,
+					"file": "hpp/Transform.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 236,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 11,
+					"type": "text"
+				},
+				{
+					"buffer": 8,
+					"file": "hpp/Systems/OpenGLRendererSystem.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 452,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								45,
+								45
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				}
+			]
+		},
+		{
+			"selected": 3,
+			"sheets":
+			[
+				{
+					"buffer": 9,
+					"file": "hpp/Types.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 311,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 10,
+					"type": "text"
+				},
+				{
+					"buffer": 10,
+					"file": "hpp/Meshes/MeshFactory.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 243,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								157,
+								157
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 12,
+					"type": "text"
+				},
+				{
+					"buffer": 11,
+					"file": "cpp/main.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 184,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								43,
+								43
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 5,
+					"type": "text"
+				},
+				{
+					"buffer": 12,
+					"file": "hpp/Systems/SceneMenegmentSystem.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 474,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								184,
+								184
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 13,
+					"file": "hpp/MeshData.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 289,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								214,
+								214
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 9,
+					"type": "text"
+				}
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 22.0
+	},
+	"input":
+	{
+		"height": 27.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			],
+			[
+				1,
+				0,
+				2,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			0.5,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.exec":
+	{
+		"height": 178.0
+	},
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"pinned_build_system": "Packages/Makefile/Make.sublime-build",
+	"project": "OGLE.sublime-project",
+	"replace":
+	{
+		"height": 40.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 385.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"",
+				"~/Dokumenty/studia/AiRW4/semestr_4/PAMSI/warcaby/warcaby.sublime-project"
+			]
+		],
+		"width": 293.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": false,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 220.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}

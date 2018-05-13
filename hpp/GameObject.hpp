@@ -29,7 +29,6 @@ class GameObject : public EntetyBase
 	vector<EntetyBase*> components;
 
 public:
-	GameObject();
 
 
 	virtual bool init(ObjectInitDataBase * initData);

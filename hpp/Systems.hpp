@@ -2,6 +2,7 @@
 #define SYSTEMS
 #include <vector>
 #include "Systems/OpenGLRendererSystem.hpp"
+#include "GameObject.hpp"
 
 using namespace std;
 

@@ -4,6 +4,7 @@ CPPFLAGS += -g
 CPPFLAGS += -lGL
 CPPFLAGS += -lglut
 CPPFLAGS += -I${INCDIR}
+CPPFLAGS += -Iglm
 
 INCDIR	 = hpp/
 

@@ -1,4 +1,5 @@
 #include "Transform.hpp"
+#include "glm.hpp"
 
 Transform::Transform()
 {
@@ -13,4 +14,24 @@ Transform::Transform()
 	scale.x = 1;
 	scale.y = 1;
 	scale.z = 1;
+}
+
+void Transform::Translate(float x, float y, float z)
+{
+	
+}
+
+void Transform::Rotate(float xAngle, float yAngle, float zAngle)
+{
+	
+}
+void Transform::Rotate(Vector3f axis, float angle)
+{
+	
+}
+
+
+void Transform::Rescale(float x, float y, float z)
+{
+	
 }
