@@ -1,38 +1,29 @@
-#ifndef TYPES
-#define TYPES
-#include "glm.hpp"
 
-template <typename T>
-struct Vector2
+
+#ifndef _H_TYPES
+#define _H_TYPES
+
+class Vector3f
 {
+public:
+
+	union
+	{
+		float x, r;
+	};
+
 	union 
 	{
-		T x, a;
+		float y, g;
 	};
-	union
-	{
-		T y, b;
-	};
-};
 
-template <typename T>
-struct Vector3
-{
 	union 
 	{
-		T x, r;
+		float z, b;
 	};
-	union
-	{
-		T y, g;
-	};
-	union
-	{
-		T z, b;
-	};
-};
 
-typedef glm::tvec2<float> Vector2f;
-typedef glm::tvec3<float> Vector3f;
+	Vector3f();
+	Vector3f(float a, float b, float c);
+};
 
 #endif

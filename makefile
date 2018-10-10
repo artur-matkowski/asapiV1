@@ -2,6 +2,7 @@ CC 		 = g++ -std=c++11
 
 CPPFLAGS += -g
 CPPFLAGS += -lGL
+CPPFLAGS += -lGLU
 CPPFLAGS += -lglut
 CPPFLAGS += -I${INCDIR}
 CPPFLAGS += -Iglm
@@ -12,17 +13,8 @@ OBJDIR	 = out/
 
 SRCDIR	 = cpp/
 
-SOURCES	= EntetyBase.cpp
-SOURCES	+= GameObject.cpp
-SOURCES	+= MeshData.cpp
-SOURCES	+= ObjectBase.cpp
-SOURCES	+= Systems/OpenGLRendererSystem.cpp
-SOURCES	+= Systems/SystemBase.cpp
-SOURCES	+= Systems/Systems.cpp
-SOURCES	+= Transform.cpp
-SOURCES	+= Types.cpp
-SOURCES	+= Meshes/MeshFactory.cpp
-SOURCES	+= Systems/SceneMenegmentSystem.cpp
+SOURCES	= Mesh.cpp
+SOURCES += Types.cpp
 
 
 INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n
