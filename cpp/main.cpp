@@ -44,7 +44,7 @@ void handleResize(int w, int h) {
 				   200.0);                //The far z clipping coordinate
 }
 
-Mesh m;
+GameObject go;
 
 //Draws the 3D scene
 void drawScene() {
@@ -54,11 +54,17 @@ void drawScene() {
 	glMatrixMode(GL_MODELVIEW); //Switch to the drawing perspective
 	glLoadIdentity(); //Reset the drawing perspective
 	
+
+	//m.Render();
+
+	go.Render();
+	
+
 	glRotatef(-0.0f, 0.0f, 1.0f, 0.0f); //Rotate the camera
 	glTranslatef(0.0f, 0.0f, -5.0f); //Move forward 5 units
 	glPushMatrix(); //Save the transformations performed this far
 
-	glTranslatef(0.0f, -1.0f, 0.0f); //Move to the center of the trapezoid
+	glTranslatef(0.0f, 0.0f, 0.0f); //Move to the center of the trapezoid
 	glRotatef(-45, 0.0f, 1.0f, 0.0f); //Rotate about the z-axis
 
 	glBegin(GL_TRIANGLES); //Begin triangle coordinates
@@ -81,11 +87,11 @@ void drawScene() {
 	glVertex3f(-1.0f, 1.5f, -0.0f);
 	glVertex3f(-1.5f, 0.5f, -0.0f);
 
-	m.Render();
-	
 	glEnd(); //End triangle coordinates
 
 	glPopMatrix(); //Undo the move to the center of the pentagon
+
+
 	
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
@@ -93,7 +99,12 @@ void drawScene() {
 int main(int argc, char** argv) {
 
 	BoxBuilder builder;
+	Mesh m;
+	
 	MeshFactory::Build(&m, builder);
+	go.AddComponent(&m);
+	go.transform.Move(Vector3f(0.0f, 0.0f, -5.0f));
+	go.transform.Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
 	//Initialize GLUT

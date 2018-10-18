@@ -22,7 +22,9 @@ Mesh::~Mesh()
 void Mesh::Render()
 {
 	Vector3f* Vertex;
-
+	
+	glBegin(GL_TRIANGLES);
+	
 	for(int i=0; i<TrianglesCount; i+=3)
 	{
 		Vertex = Vertecies + Triangles[i];
@@ -33,8 +35,9 @@ void Mesh::Render()
 
 		Vertex = Vertecies + Triangles[i+2];
 		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
-
 	}
+
+	glEnd();
 }
 
 void Mesh::Print()

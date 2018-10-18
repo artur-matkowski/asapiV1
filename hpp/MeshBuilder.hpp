@@ -42,9 +42,6 @@ public:
 class BoxBuilder : public MeshBuilder
 {
 public:
-
-	BoxBuilder(){};
-
 	bool Build();
 };
 

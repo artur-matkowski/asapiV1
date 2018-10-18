@@ -15,6 +15,16 @@ public:
 	~ Transformation();
 	
 	void Move(Vector3f diff);
+	void Rotate(Vector3f diff);
+
+	inline Vector3f Position()
+	{
+		return position;
+	}
+	inline Vector3f Rotation()
+	{
+		return rotation;
+	}
 };
 
 
