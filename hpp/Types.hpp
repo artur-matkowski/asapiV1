@@ -1,29 +1,10 @@
-
-
 #ifndef _H_TYPES
 #define _H_TYPES
+#include "glm.hpp"
 
-class Vector3f
-{
-public:
+using Vector3f = glm::tvec3<float>;
 
-	union
-	{
-		float x, r;
-	};
 
-	union 
-	{
-		float y, g;
-	};
 
-	union 
-	{
-		float z, b;
-	};
-
-	Vector3f();
-	Vector3f(float a, float b, float c);
-};
 
 #endif

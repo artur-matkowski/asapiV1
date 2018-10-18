@@ -1,4 +1,4 @@
-#include "Mesh.hpp"
+#include "GameObject.hpp"
 
 
 #include <iostream>
@@ -54,48 +54,47 @@ void drawScene() {
 	glMatrixMode(GL_MODELVIEW); //Switch to the drawing perspective
 	glLoadIdentity(); //Reset the drawing perspective
 	
-	glBegin(GL_QUADS); //Begin quadrilateral coordinates
-	
-	//Trapezoid
-	glVertex3f(-0.7f, -1.5f, -5.0f);
-	glVertex3f(0.7f, -1.5f, -5.0f);
-	glVertex3f(0.4f, -0.5f, -5.0f);
-	glVertex3f(-0.4f, -0.5f, -5.0f);
-	
-	glEnd(); //End quadrilateral coordinates
-	
+	glRotatef(-0.0f, 0.0f, 1.0f, 0.0f); //Rotate the camera
+	glTranslatef(0.0f, 0.0f, -5.0f); //Move forward 5 units
+	glPushMatrix(); //Save the transformations performed this far
+
+	glTranslatef(0.0f, -1.0f, 0.0f); //Move to the center of the trapezoid
+	glRotatef(-45, 0.0f, 1.0f, 0.0f); //Rotate about the z-axis
+
 	glBegin(GL_TRIANGLES); //Begin triangle coordinates
 	
 	//Pentagon
-	glVertex3f(0.5f, 0.5f, -5.0f);
-	glVertex3f(1.5f, 0.5f, -5.0f);
-	glVertex3f(0.5f, 1.0f, -5.0f);
+	glVertex3f(0.5f, 0.5f, -0.0f);
+	glVertex3f(1.5f, 0.5f, -0.0f);
+	glVertex3f(0.5f, 1.0f, -0.0f);
 	
-	glVertex3f(0.5f, 1.0f, -5.0f);
-	glVertex3f(1.5f, 0.5f, -5.0f);
-	glVertex3f(1.5f, 1.0f, -5.0f);
+	glVertex3f(0.5f, 1.0f, -0.0f);
+	glVertex3f(1.5f, 0.5f, -0.0f);
+	glVertex3f(1.5f, 1.0f, -0.0f);
 	
-	glVertex3f(0.5f, 1.0f, -5.0f);
-	glVertex3f(1.5f, 1.0f, -5.0f);
-	glVertex3f(1.0f, 1.5f, -5.0f);
+	glVertex3f(0.5f, 1.0f, -0.0f);
+	glVertex3f(1.5f, 1.0f, -0.0f);
+	glVertex3f(1.0f, 1.5f, -0.0f);
 	
 	//Triangle
-	glVertex3f(-0.5f, 0.5f, -5.0f);
-	glVertex3f(-1.0f, 1.5f, -5.0f);
-	glVertex3f(-1.5f, 0.5f, -5.0f);
+	glVertex3f(-0.5f, 0.5f, -0.0f);
+	glVertex3f(-1.0f, 1.5f, -0.0f);
+	glVertex3f(-1.5f, 0.5f, -0.0f);
 
 	m.Render();
 	
 	glEnd(); //End triangle coordinates
+
+	glPopMatrix(); //Undo the move to the center of the pentagon
 	
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
 
 int main(int argc, char** argv) {
-	
-	m.Print();
 
-	std::cout<<std::fflush;
+	BoxBuilder builder;
+	MeshFactory::Build(&m, builder);
+	//m.Print();
 
 	//Initialize GLUT
 	glutInit(&argc, argv);

@@ -1,5 +1,4 @@
 #include "Mesh.hpp"
-#include "string.h"
 
 #ifdef __APPLE__
 #include <OpenGL/OpenGL.h>
@@ -10,56 +9,14 @@
 
 Mesh::Mesh()
 {
-	{
-		Vector3f tmp[] = 
-		{
-			Vector3f(0.5f, 0.5f, 0.5f),		// 0
-			Vector3f(0.5f, 0.5f, -0.5f),	// 1
-			Vector3f(0.5f, -0.5f, -0.5f),	// 2
-			Vector3f(0.5f, -0.5f, 0.5f),	// 3
+	
+}
 
-			Vector3f(-0.5f, 0.5f, 0.5f),	// 4
-			Vector3f(-0.5f, 0.5f, -0.5f),	// 5
-			Vector3f(-0.5f, -0.5f, -0.5f),	// 6
-			Vector3f(-0.5f, -0.5f, 0.5f)	// 7
-		};
-
-		this->Vertecies = new Vector3f[8];
-
-		memcpy(this->Vertecies, tmp, sizeof(Vector3f)*8);
-
-		this->VerteciesCount = 8;
-	}
-	{
-		int tmp[] = 
-		{
-			0, 1, 2,
-			1, 2, 3,
-			
-			4, 5, 6,
-			5, 6, 7,
-			
-			0, 1, 4, 
-			1, 4, 5,
-
-			2, 3, 6,
-			3, 6, 7,
-
-			0, 3, 4,
-			3, 4, 7,
-
-			1, 2, 5,
-			2, 5, 6
-		};
-
-		this->Triangles = new int[36];
-
-		memcpy(this->Triangles, tmp, sizeof(int)*36);
-
-		this->TrianglesCount = 36;
-	} 
-
-
+Mesh::~Mesh()
+{
+	delete this->Vertecies;
+	delete this->Normals;
+	delete this->Triangles;
 }
 
 void Mesh::Render()
@@ -84,6 +41,9 @@ void Mesh::Print()
 {
 	Vector3f* Vertex;
 
+	std::cout<<"\n VerteciesCount: "<< VerteciesCount <<" NormalsCount: "<< NormalsCount <<" TrianglesCount: "<< TrianglesCount;
+	std::cout<<"\n"<<std::fflush;
+
 	for(int i=0; i<TrianglesCount; i+=3)
 	{
 		Vertex = Vertecies + Triangles[i];
@@ -96,4 +56,6 @@ void Mesh::Print()
 		std::cout<<"\n " << Triangles[i+2] << " X:" << Vertex->x << " Y: " << Vertex->y << " Z: " << Vertex->z;
 
 	}
+	std::cout<<"\nEndOfPrint"<<std::fflush;
 }
+

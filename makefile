@@ -15,6 +15,10 @@ SRCDIR	 = cpp/
 
 SOURCES	= Mesh.cpp
 SOURCES += Types.cpp
+SOURCES += Transformation.cpp
+SOURCES += GameObject.cpp
+SOURCES += ComponentBase.cpp
+SOURCES += MeshBuilder.cpp
 
 
 INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n
