@@ -14,12 +14,20 @@
 
 using namespace std;
 
+GameObject go;
+
 //Called when a key is pressed
 void handleKeypress(unsigned char key, //The key that was pressed
 					int x, int y) {    //The current mouse coordinates
 	switch (key) {
 		case 27: //Escape key
 			exit(0); //Exit the program
+			break;
+		case 'a':
+			go.transform.Rotate(Vector3f(0.0f, 10.0f, 0.0f));
+			break;
+		case 'd':
+			go.transform.Rotate(Vector3f(0.0f, -10.0f, 0.0f));
 	}
 }
 
@@ -44,13 +52,14 @@ void handleResize(int w, int h) {
 				   200.0);                //The far z clipping coordinate
 }
 
-GameObject go;
-
 //Draws the 3D scene
 void drawScene() {
 	//Clear information from last draw
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	
+
+	glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
+	//glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
+
 	glMatrixMode(GL_MODELVIEW); //Switch to the drawing perspective
 	glLoadIdentity(); //Reset the drawing perspective
 	
@@ -66,7 +75,7 @@ void drawScene() {
 
 	glTranslatef(0.0f, 0.0f, 0.0f); //Move to the center of the trapezoid
 	glRotatef(-45, 0.0f, 1.0f, 0.0f); //Rotate about the z-axis
-
+/*
 	glBegin(GL_TRIANGLES); //Begin triangle coordinates
 	
 	//Pentagon
@@ -88,7 +97,7 @@ void drawScene() {
 	glVertex3f(-1.5f, 0.5f, -0.0f);
 
 	glEnd(); //End triangle coordinates
-
+*/
 	glPopMatrix(); //Undo the move to the center of the pentagon
 
 
@@ -96,15 +105,23 @@ void drawScene() {
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
 
+
+void update(int value) {
+	glutPostRedisplay(); //Tell GLUT that the display has changed
+	
+	//Tell GLUT to call update again in 25 milliseconds
+	glutTimerFunc(25, update, 0);
+}
+
 int main(int argc, char** argv) {
 
-	BoxBuilder builder;
+	SphereBuilder builder;
 	Mesh m;
 	
 	MeshFactory::Build(&m, builder);
 	go.AddComponent(&m);
 	go.transform.Move(Vector3f(0.0f, 0.0f, -5.0f));
-	go.transform.Rotate(Vector3f(0.0f, 45.0f, 30.0f));
+	//go.transform.Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
 	//Initialize GLUT
@@ -120,6 +137,8 @@ int main(int argc, char** argv) {
 	glutDisplayFunc(drawScene);
 	glutKeyboardFunc(handleKeypress);
 	glutReshapeFunc(handleResize);
+	
+	glutTimerFunc(25, update, 0); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 	return 0; //This line is never reached

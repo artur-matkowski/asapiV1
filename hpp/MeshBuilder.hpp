@@ -45,4 +45,11 @@ public:
 	bool Build();
 };
 
+
+class SphereBuilder : public MeshBuilder
+{
+public:
+	bool Build();
+};
+
 #endif

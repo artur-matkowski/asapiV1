@@ -119,23 +119,15 @@
 			"file": "hpp/Types.hpp",
 			"settings":
 			{
-				"buffer_size": 98,
+				"buffer_size": 121,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "hpp/Mesh.hpp",
+			"file": "hpp/Transformation.hpp",
 			"settings":
 			{
-				"buffer_size": 285,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "hpp/Camera.hpp",
-			"settings":
-			{
-				"buffer_size": 170,
+				"buffer_size": 368,
 				"line_ending": "Unix"
 			}
 		},
@@ -143,15 +135,39 @@
 			"file": "makefile",
 			"settings":
 			{
-				"buffer_size": 1518,
+				"buffer_size": 1630,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "cpp/Camera.cpp",
+			"file": "hpp/GameObject.hpp",
 			"settings":
 			{
-				"buffer_size": 69,
+				"buffer_size": 924,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "hpp/MeshBuilder.hpp",
+			"settings":
+			{
+				"buffer_size": 822,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/MeshBuilder.cpp",
+			"settings":
+			{
+				"buffer_size": 1422,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/Transformation.cpp",
+			"settings":
+			{
+				"buffer_size": 241,
 				"line_ending": "Unix"
 			}
 		},
@@ -159,7 +175,23 @@
 			"file": "cpp/main.cpp",
 			"settings":
 			{
-				"buffer_size": 2936,
+				"buffer_size": 3736,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/ComponentBase.cpp",
+			"settings":
+			{
+				"buffer_size": 0,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "cpp/GameObject.cpp",
+			"settings":
+			{
+				"buffer_size": 185,
 				"line_ending": "Unix"
 			}
 		},
@@ -175,7 +207,7 @@
 			"file": "cpp/Mesh.cpp",
 			"settings":
 			{
-				"buffer_size": 1876,
+				"buffer_size": 1341,
 				"line_ending": "Unix"
 			}
 		}
@@ -231,12 +263,17 @@
 	"expanded_folders":
 	[
 		"/home/artur/Dokumenty/projekty/OGLEngine/cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/glm",
-		"/home/artur/Dokumenty/projekty/OGLEngine/glm/detail"
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp"
 	],
 	"file_history":
 	[
+		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/source code/main.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ComponentBase.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Mesh.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/MeshBuilder.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/MeshBuilder.cpp",
+		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/my code/1/1.cpp",
+		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/my code/2/2.cpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/glm/glm.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/glm/vec3.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Mesh.h",
@@ -357,14 +394,7 @@
 		"/home/artur/.cache/.fr-lIGlcW/e1000e-<IP_REDACTED>/README",
 		"/home/artur/Pulpit/avr-nokia5110-master/LICENSE",
 		"/home/artur/GLE/inc/Enteti.hpp",
-		"/home/artur/GLE/inc/Components/Transform.hpp",
-		"/home/artur/GLE/src/ComponentBase.cpp",
-		"/home/artur/GLE/inc/imports.hpp",
-		"/home/artur/GLE/src/Components/Transform.cpp",
-		"/home/artur/GLE/inc/Components/Trasnform.hpp",
-		"/home/artur/GLE/inc/RenderSystem.hpp",
-		"/home/artur/GLE/src/Components/Trasnform.cpp",
-		"/home/artur/GLE/inc/glm/vec3.hpp"
+		"/home/artur/GLE/inc/Components/Transform.hpp"
 	],
 	"find":
 	{
@@ -432,7 +462,7 @@
 	"groups":
 	[
 		{
-			"selected": 1,
+			"selected": 4,
 			"sheets":
 			[
 				{
@@ -441,15 +471,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 98,
+						"buffer_size": 121,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								90,
-								90
+								72,
+								72
 							]
 						],
 						"settings":
@@ -462,24 +492,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 2,
+					"stack_index": 7,
 					"type": "text"
 				},
 				{
 					"buffer": 1,
-					"file": "hpp/Mesh.hpp",
+					"file": "hpp/Transformation.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 285,
+						"buffer_size": 368,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								89,
-								89
+								122,
+								122
 							]
 						],
 						"settings":
@@ -490,24 +520,52 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
 					"buffer": 2,
-					"file": "hpp/Camera.hpp",
+					"file": "makefile",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 170,
+						"buffer_size": 1630,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								157,
-								157
+								335,
+								335
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/Makefile/Makefile.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 9,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "hpp/GameObject.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 924,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								740,
+								740
 							]
 						],
 						"settings":
@@ -522,54 +580,84 @@
 					"type": "text"
 				},
 				{
-					"buffer": 3,
-					"file": "makefile",
+					"buffer": 4,
+					"file": "hpp/MeshBuilder.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1518,
+						"buffer_size": 822,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								223,
-								223
+								765,
+								765
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/Makefile/Makefile.tmLanguage"
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 7,
+					"stack_index": 2,
 					"type": "text"
 				}
 			]
 		},
 		{
-			"selected": 3,
+			"selected": 2,
 			"sheets":
 			[
 				{
-					"buffer": 4,
-					"file": "cpp/Camera.cpp",
+					"buffer": 5,
+					"file": "cpp/MeshBuilder.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 69,
+						"buffer_size": 1422,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								67,
-								67
+								1026,
+								1026
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "cpp/Transformation.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 241,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								230,
+								230
 							]
 						],
 						"settings":
@@ -580,24 +668,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 6,
+					"stack_index": 3,
 					"type": "text"
 				},
 				{
-					"buffer": 5,
+					"buffer": 7,
 					"file": "cpp/main.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 2936,
+						"buffer_size": 3736,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2329,
-								2329
+								1551,
+								1551
 							]
 						],
 						"settings":
@@ -605,14 +693,70 @@
 							"syntax": "Packages/C++/C++.tmLanguage"
 						},
 						"translation.x": 0.0,
-						"translation.y": 660.0,
+						"translation.y": 720.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 5,
+					"stack_index": 0,
 					"type": "text"
 				},
 				{
-					"buffer": 6,
+					"buffer": 8,
+					"file": "cpp/ComponentBase.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 0,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 10,
+					"type": "text"
+				},
+				{
+					"buffer": 9,
+					"file": "cpp/GameObject.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 185,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								137,
+								137
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 8,
+					"type": "text"
+				},
+				{
+					"buffer": 10,
 					"file": "cpp/Types.cpp",
 					"semi_transient": false,
 					"settings":
@@ -636,24 +780,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 11,
 					"type": "text"
 				},
 				{
-					"buffer": 7,
+					"buffer": 11,
 					"file": "cpp/Mesh.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1876,
+						"buffer_size": 1341,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								524,
-								524
+								616,
+								616
 							]
 						],
 						"settings":
@@ -665,7 +809,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 6,
 					"type": "text"
 				}
 			]

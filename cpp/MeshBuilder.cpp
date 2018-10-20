@@ -52,3 +52,52 @@ bool BoxBuilder::Build()
 		*TrianglesCount = 36;
 	} 
 }
+
+
+
+
+bool SphereBuilder::Build()
+{
+	{
+		Vector3f tmp[] = 
+		{
+			Vector3f(0.5f, 0.0f, 0.5f),		// 0
+			Vector3f(0.5f, 0.0f, -0.5f),	// 1
+			Vector3f(-0.5f, 0.0f, -0.5f),	// 2
+			Vector3f(-0.5f, 0.0f, 0.5f),	// 3
+
+			Vector3f(0.0f, 0.71f, 0.0f),	// 4
+			Vector3f(0.0f, -0.71f, 0.0f),	// 5
+		};
+
+		*Vertecies = new Vector3f[6];
+
+		memcpy(*Vertecies, tmp, sizeof(Vector3f)*6);
+
+		*VerteciesCount = 6;
+	}
+	{
+		int tmp[] = 
+		{
+			0, 1, 4,
+			1, 2, 4,
+			
+			2, 3, 4,
+			3, 0, 4,
+
+
+			0, 1, 5,
+			1, 2, 5,
+			
+			2, 3, 5,
+			3, 0, 5,
+			
+		};
+
+		*Triangles = new int[24];
+
+		memcpy(*Triangles, tmp, sizeof(int)*24);
+
+		*TrianglesCount = 24;
+	} 
+}
