@@ -5,6 +5,7 @@
 
 
 using Vector3f = glm::tvec3<float>;
+using Vector3i = glm::tvec3<int>;
 
 
 

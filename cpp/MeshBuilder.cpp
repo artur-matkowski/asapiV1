@@ -56,7 +56,7 @@ bool BoxBuilder::Build()
 
 
 
-bool SphereBuilder::Build()
+bool TrapezoidBuilder::Build()
 {
 	{
 		Vector3f tmp[] = 
@@ -100,4 +100,110 @@ bool SphereBuilder::Build()
 
 		*TrianglesCount = 24;
 	} 
+}
+
+void SphereBuilder::SplitTriangle(int a, int b, int c)
+{
+	int newA = newVertecies->size();
+	int newB = newA + 1;
+	int newC = newB + 1;
+	int newAB = newC + 1;
+	int newCB = newAB + 1;
+	int newCA = newCB + 1;
+
+
+	newVertecies->push_back( (*otherNewVertecies)[a] );
+	newVertecies->push_back( (*otherNewVertecies)[b] );
+	newVertecies->push_back( (*otherNewVertecies)[c] );
+
+	newVertecies->push_back( ((*otherNewVertecies)[a] + (*otherNewVertecies)[b]) * 0.5f);
+	newVertecies->push_back( ((*otherNewVertecies)[c] + (*otherNewVertecies)[b]) * 0.5f);
+	newVertecies->push_back( ((*otherNewVertecies)[c] + (*otherNewVertecies)[a]) * 0.5f);
+
+
+	newTriangles->push_back( newA );
+	newTriangles->push_back( newAB );
+	newTriangles->push_back( newCA );
+
+	newTriangles->push_back( newB );
+	newTriangles->push_back( newCB );
+	newTriangles->push_back( newAB );
+
+	newTriangles->push_back( newC );
+	newTriangles->push_back( newCA );
+	newTriangles->push_back( newCB );
+
+	newTriangles->push_back( newCA );
+	newTriangles->push_back( newCB );
+	newTriangles->push_back( newAB );
+
+}
+
+void SphereBuilder::DevideMesh()
+{
+	otherNewVertecies = new std::vector<Vector3f>(*Vertecies, *Vertecies + *VerteciesCount);
+	otherNewTriangles = new std::vector<int>(*Triangles, *Triangles + *TrianglesCount);
+
+	newVertecies = new std::vector<Vector3f>();
+	newTriangles = new std::vector<int>();
+
+	for(int r=0; r<subdivisions; ++r)
+	{
+		for(int i=0; i<otherNewTriangles->size(); i+=3)
+		{
+			SplitTriangle(
+				(*otherNewTriangles)[i],
+				(*otherNewTriangles)[i+1],
+				(*otherNewTriangles)[i+2]);
+		}
+		void* tmp = otherNewVertecies;
+		otherNewVertecies = newVertecies;
+		newVertecies = (std::vector<Vector3f> *)tmp;
+
+		tmp = otherNewTriangles;
+		otherNewTriangles = newTriangles;
+		newTriangles = (std::vector<int> *)tmp;
+	}
+
+	delete *Vertecies;
+	delete *Triangles;
+
+	*VerteciesCount = otherNewVertecies->size();
+	*TrianglesCount = otherNewTriangles->size();
+
+	*Vertecies = new Vector3f[*VerteciesCount];
+	*Triangles = new int[*TrianglesCount];
+
+	for(int i=0; i<*VerteciesCount; ++i)
+	{
+		(*Vertecies)[i] = (*otherNewVertecies)[i];
+	}
+	for(int i=0; i<*TrianglesCount; ++i)
+	{
+		(*Triangles)[i] = (*otherNewTriangles)[i];
+	}
+
+	delete otherNewVertecies;
+	delete otherNewTriangles;
+
+	delete newVertecies;
+	delete newTriangles;
+}
+
+SphereBuilder::SphereBuilder(float radius, int subdivisions)
+{
+	this->radius = radius;
+	this->subdivisions = subdivisions;
+}
+
+bool SphereBuilder::Build()
+{
+	TrapezoidBuilder::Build();
+
+	DevideMesh();
+
+	for(int i=0; i<*VerteciesCount; ++i)
+	{
+		(*Vertecies)[i] = glm::normalize((*Vertecies)[i]) * radius;
+	}
 }

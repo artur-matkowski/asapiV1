@@ -2,6 +2,7 @@
 #define _H_MESHBUILDER
 #include "Mesh.hpp"
 #include <string.h>
+#include <vector>
 
 
 class MeshBuilder
@@ -46,9 +47,31 @@ public:
 };
 
 
-class SphereBuilder : public MeshBuilder
+class TrapezoidBuilder : public MeshBuilder
 {
 public:
+	bool Build();
+};
+
+class SphereBuilder : public TrapezoidBuilder
+{
+	std::vector<Vector3f> * newVertecies;
+	std::vector<int> * newTriangles;
+
+	std::vector<Vector3f> * otherNewVertecies;
+	std::vector<int> * otherNewTriangles;
+
+	float radius = 1.0f;
+	int subdivisions = 3;
+
+
+	void SplitTriangle(int a, int b, int c);
+
+	void DevideMesh();
+
+public:
+	SphereBuilder(float = 1.0f, int subdivisions = 3);
+
 	bool Build();
 };
 
