@@ -1,62 +1,44 @@
+OUT		 = $(shell basename $(CURDIR)).out
 CC 		 = g++ -std=c++11
 
 CPPFLAGS += -g
-CPPFLAGS += -lGL
-CPPFLAGS += -lGLU
-CPPFLAGS += -lglut
-CPPFLAGS += -I${INCDIR}
-CPPFLAGS += -Iglm
+CPPFLAGS += -Iinc
 
-INCDIR	 = hpp/
+INCDIR	 	= inc/
+OBJDIR	 	= obj/
+SRCDIR	 	= src/
+INSTALLDIR	= /usr/local/bin/
 
-OBJDIR	 = out/
+SOURCES	= $(shell ls $(SRCDIR))
 
-SRCDIR	 = cpp/
+DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm
 
-SOURCES	= Mesh.cpp
-SOURCES += Types.cpp
-SOURCES += Transformation.cpp
-SOURCES += GameObject.cpp
-SOURCES += ComponentBase.cpp
-SOURCES += MeshBuilder.cpp
-
-
-INCTEXT +=\#ifndef _${name}\\n\#define _${name}\\n\\n
-INCTEXT +=\\nclass ${name}\\n{\\npublic:
-INCTEXT +=\\n	${name}();
-INCTEXT +=\\n	~${name}();
-INCTEXT +=\\n};
-INCTEXT +=\\n\\n\#endif
-
-SRCTEXT +=\#include \"${name}.hpp\"\\n
-SRCTEXT +=\\n${name}::${name}()\\n{\\n\\n}
-SRCTEXT +=\\n\\n${name}::~${name}()\\n{\\n\\n}
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
-OUT		 = $(OBJDIR)gra
-
-NOW := $(shell date +"%c" | tr ' :' '__')
 
 #################################################################################
 
 __Start__: $(SOURCES) $(OUT)
-	./${OUT}
+
+l:
+	echo $(SOURCES) 
 
 $(OUT): $(OBJECTS)
-	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(SRCDIR)main.cpp 
+	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPOBJ) main.cpp 
+
 
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(SRCDIR)$@ -o $(OBJDIR)$(@:%.cpp=%.o)
+	$(CC) -c $(CPPFLAGS) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
 
 test:
 	@$(MAKE) ${OUT} -B
 	@$(MAKE) r
 
 clean: 
-	rm -f $(OUT) $(OBJECTS)
+	rm -f $(OUT) $(OBJDIR)*
 
 r:
 	./${OUT}	
@@ -66,20 +48,6 @@ gdb:
 	@$(MAKE) r
 	gdb ${OUT}
 
-backup: b -B
-
-b:
-	mkdir backup/$(NOW)
-	cp -r $(INCDIR) backup/$(NOW)/$(INCDIR)
-	cp -r $(SRCDIR) backup/$(NOW)/$(SRCDIR)
-	cp makefile backup/$(NOW)/makefile
-	cp $(OUT) backup/$(NOW)/$(OUT)
-	@echo "\nBackup succesfully made in: ${NOW}\n"
-
-class:
-	@echo "${INCTEXT}"> $(INCDIR)/${name}.hpp
-	@echo "${SRCTEXT}"> $(SRCDIR)/${name}.cpp
-
-
-prepare:
-	sudo apt-get install freeglut3-dev
+install:
+	@$(MAKE) ${OUT}
+	sudo mv ${OUT} ${INSTALLDIR}

@@ -109,6 +109,7 @@ void drawScene() {
 	glVertex3f(2.5f, -2.5f, -2.5f);
 	
 	glEnd();
+		img2->BindTexture();
 	
 	//Left
 	glDisable(GL_TEXTURE_2D);

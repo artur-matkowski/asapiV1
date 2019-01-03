@@ -14,7 +14,7 @@
 
 using namespace std;
 
-GameObject go;
+GameObject go, guigo;
 
 //Called when a key is pressed
 void handleKeypress(unsigned char key, //The key that was pressed
@@ -46,62 +46,54 @@ void handleResize(int w, int h) {
 	
 	//Set the camera perspective
 	glLoadIdentity(); //Reset the camera
+
 	gluPerspective(45.0,                  //The camera angle
-				   (double)w / (double)h, //The width-to-height ratio
+				   (double)1024 / (double)600, //The width-to-height ratio
 				   1.0,                   //The near z clipping coordinate
-				   200.0);                //The far z clipping coordinate
+				   200.0);  
 }
 
 //Draws the 3D scene
 void drawScene() {
+
 	//Clear information from last draw
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 	glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 	//glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
-
+/*
+	//glFrustum(0.0, 5.0, 0.0, 5.0, 0, 5.0);
 	glMatrixMode(GL_MODELVIEW); //Switch to the drawing perspective
 	glLoadIdentity(); //Reset the drawing perspective
-	
 
-	//m.Render();
+	glPushMatrix();
+	glOrtho(0, 1024, 0, 600, 1, -1);
+	guigo.Render2D();
+	glPopMatrix();
+	glPopMatrix();
 
 	go.Render();
 	
-
-	glRotatef(-0.0f, 0.0f, 1.0f, 0.0f); //Rotate the camera
-	glTranslatef(0.0f, 0.0f, -5.0f); //Move forward 5 units
-	glPushMatrix(); //Save the transformations performed this far
-
-	glTranslatef(0.0f, 0.0f, 0.0f); //Move to the center of the trapezoid
-	glRotatef(-45, 0.0f, 1.0f, 0.0f); //Rotate about the z-axis
-/*
-	glBegin(GL_TRIANGLES); //Begin triangle coordinates
-	
-	//Pentagon
-	glVertex3f(0.5f, 0.5f, -0.0f);
-	glVertex3f(1.5f, 0.5f, -0.0f);
-	glVertex3f(0.5f, 1.0f, -0.0f);
-	
-	glVertex3f(0.5f, 1.0f, -0.0f);
-	glVertex3f(1.5f, 0.5f, -0.0f);
-	glVertex3f(1.5f, 1.0f, -0.0f);
-	
-	glVertex3f(0.5f, 1.0f, -0.0f);
-	glVertex3f(1.5f, 1.0f, -0.0f);
-	glVertex3f(1.0f, 1.5f, -0.0f);
-	
-	//Triangle
-	glVertex3f(-0.5f, 0.5f, -0.0f);
-	glVertex3f(-1.0f, 1.5f, -0.0f);
-	glVertex3f(-1.5f, 0.5f, -0.0f);
-
-	glEnd(); //End triangle coordinates
-*/
 	glPopMatrix(); //Undo the move to the center of the pentagon
 
+*/
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluPerspective( 45.0f, (GLfloat)1024/(GLfloat)600, 1, 200);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
 
-	
+	go.Render();
+
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluPerspective( 22.5f, 1, 1, 200);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+glOrtho(0, 1024, 0, 600, 1, -1);
+guigo.Render2D();
+
+
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
 
@@ -115,7 +107,7 @@ void update(int value) {
 
 int main(int argc, char** argv) {
 
-	SphereBuilder builder;
+	BoxBuilder builder;
 	Mesh m;
 	
 	MeshFactory::Build(&m, builder);
@@ -124,10 +116,14 @@ int main(int argc, char** argv) {
 	//go.transform.Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
+	Mesh2D mesh2d(0,1024,0,600);
+	guigo.AddComponent(&mesh2d);
+	guigo.transform.Move(Vector3f(0.0f, 0.0f, -5.0f));
+
 	//Initialize GLUT
 	glutInit(&argc, argv);
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
-	glutInitWindowSize(400, 400); //Set the window size
+	glutInitWindowSize(1024, 600); //Set the window size
 	
 	//Create the window
 	glutCreateWindow("Basic Shapes - videotutorialsrock.com");

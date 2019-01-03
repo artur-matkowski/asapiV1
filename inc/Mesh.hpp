@@ -3,6 +3,7 @@
 
 #include "Types.hpp"
 #include "ComponentBase.hpp"
+#include "Transformation.hpp"
 #include <iostream>
 #include <string.h>
 
@@ -25,7 +26,7 @@ public:
 	Mesh();
 	~Mesh();
 
-	void Render();
+	void Render(Transformation & transform);
 
 	void Print();
 

@@ -19,8 +19,13 @@ Mesh::~Mesh()
 	delete this->Triangles;
 }
 
-void Mesh::Render()
+void Mesh::Render(Transformation & transform)
 {
+	glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
+	glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
+	glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
+	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+
 	Vector3f* Vertex;
 	
 	glBegin(GL_TRIANGLES);

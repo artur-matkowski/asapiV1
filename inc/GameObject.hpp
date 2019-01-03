@@ -3,6 +3,8 @@
 #include <vector>
 #include "Transformation.hpp"
 #include "MeshBuilder.hpp"
+#include "Mesh2D.hpp"
+
 
 //Include OpenGL header files, so that we can use OpenGL
 #ifdef __APPLE__
@@ -27,16 +29,27 @@ public:
 	void Render()
 	{
 		glPushMatrix();
-		glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
-		glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
-		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
-		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
 		for(int i=0; i<Components.size(); ++i)
 		{
 			if(Components[i]->ComponentTypeID() == MESH)
 			{
-				((Mesh*)Components[i])->Render();
+				((Mesh*)Components[i])->Render(transform);
+			}
+		}
+
+		glPopMatrix(); 
+	}
+
+	void Render2D()
+	{
+		glPushMatrix();
+
+		for(int i=0; i<Components.size(); ++i)
+		{
+			if(Components[i]->ComponentTypeID() == MESH2D)
+			{
+				((Mesh2D*)Components[i])->Render2D(transform);
 			}
 		}
 

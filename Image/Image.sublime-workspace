@@ -4,6 +4,10 @@
 		"selected_items":
 		[
 			[
+				"Image",
+				"ImageBuilder"
+			],
+			[
 				"Verte",
 				"Vertecies"
 			],
@@ -119,7 +123,31 @@
 			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 6973,
+				"buffer_size": 3585,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/Image.hpp",
+			"settings":
+			{
+				"buffer_size": 1088,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/Image.cpp",
+			"settings":
+			{
+				"buffer_size": 871,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/pngConstructor.cpp",
+			"settings":
+			{
+				"buffer_size": 3669,
 				"line_ending": "Unix"
 			}
 		}
@@ -172,8 +200,38 @@
 		"side_bar_visible": false,
 		"status_bar_visible": false
 	},
+	"expanded_folders":
+	[
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc"
+	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/OGLEngine/inc/Types.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/main.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/makefile",
+		"/home/artur/Dokumenty/projekty/OGLEngine/imports.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/makefile",
+		"/home/artur/Dokumenty/projekty/OGLEngine/README.md",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/Image.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/Image.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/pngConstructor.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/ImageConstructor.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/ImageBuilder.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/ImageBuilder.hpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/pngConstructor.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/ImageConstructor.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/ImgaeBuilder.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/ImgaeBuilder.hpp",
+		"/home/artur/bin/mkclass",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/Imgae.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/Imgae.hpp",
+		"/home/artur/bin/openclass",
+		"/home/artur/bin/lsclass",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/src/Image.sublime-.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/inc/Image.sublime-.hpp",
+		"/home/artur/bin/mkdir",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/Image.sublime-project",
 		"/home/artur/Dokumenty/projekty/OGLEngine/main_pngtest.cpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/main_2Dtest.cpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/Image/main_2Dtest.cpp",
@@ -201,11 +259,9 @@
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/EntetyBase.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems/SceneMenegmentSystem.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Systems/SceneMenegmentSystem.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/makefile",
 		"/home/artur/Dokumenty/projekty/OGLEngine/.gitignore",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ObjectBase.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Systems.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/imports.hpp",
 		"/home/artur/bin/conkystart",
 		"/home/artur/Dokumenty/VirtualBox VMs/KVM_winC/names",
 		"/home/artur/Pobrane/Black Mirror (Channel 4)/Black Mirror (series 1)/Black.Mirror.S01E02.720p.HDTV.x264-TLA.eng.srt",
@@ -278,30 +334,7 @@
 		"/home/artur/bin/magicvr.sh",
 		"/home/artur/bin/screen",
 		"/home/artur/.conky/conkyrc",
-		"/home/artur/.conky/conkygcal",
-		"/home/artur/bin/conkygclal",
-		"/home/artur/bin/youtube-dl",
-		"/home/artur/bin/versionizer.sh",
-		"/home/artur/bin/upload",
-		"/home/artur/bin/unity-locals",
-		"/home/artur/bin/suncalc.sh",
-		"/home/artur/bin/removeshm",
-		"/home/artur/bin/read me",
-		"/home/artur/bin/position",
-		"/home/artur/bin/popowicka.sh",
-		"/home/artur/bin/pipair.sh",
-		"/etc/samba/smb.orig",
-		"/etc/samba/smb.conf",
-		"/home/artur/.bash_history",
-		"/home/artur/Pobrane/MINE.AGH_pod-wykres (1).ods",
-		"/home/artur/GLE/ref/main.cpp",
-		"/home/artur/Pulpit/avr-nokia5110-master/nokia5110.c",
-		"/etc/apt/sources.list",
-		"/home/artur/Pulpit/MINE.AGH_pod-wykres (1).csv",
-		"/home/artur/Pulpit/avr-nokia5110-master/nokia5110.h",
-		"/home/artur/Pulpit/avr-nokia5110-master/example/main.c",
-		"/home/artur/Pulpit/avr-nokia5110-master/README.md",
-		"/home/artur/Dokumenty/studia/AiRW4/LABROKI/LAB 1/sprawozdanie.txt"
+		"/home/artur/.conky/conkygcal"
 	],
 	"find":
 	{
@@ -378,15 +411,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 6973,
+						"buffer_size": 3585,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								0,
-								0
+								2812,
+								2812
 							]
 						],
 						"settings":
@@ -394,10 +427,104 @@
 							"syntax": "Packages/C++/C++.tmLanguage"
 						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 142.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
+					"type": "text"
+				}
+			]
+		},
+		{
+			"selected": 0,
+			"sheets":
+			[
+				{
+					"buffer": 1,
+					"file": "inc/Image.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1088,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								844,
+								844
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": -0.0,
+						"translation.y": 114.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "src/Image.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 871,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								671,
+								671
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "src/pngConstructor.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3669,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3573,
+								3573
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 1463.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
 					"type": "text"
 				}
 			]
@@ -420,11 +547,18 @@
 				0,
 				1,
 				1
+			],
+			[
+				1,
+				0,
+				2,
+				1
 			]
 		],
 		"cols":
 		[
 			0.0,
+			0.5,
 			1.0
 		],
 		"rows":

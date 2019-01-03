@@ -1,7 +1,7 @@
 #ifndef _H_COMPONENTBASE
 #define _H_COMPONENTBASE
 
-enum ComponentType {CAMERA, MESH};
+enum ComponentType {CAMERA, MESH, MESH2D};
 
 class ComponentBase
 {
