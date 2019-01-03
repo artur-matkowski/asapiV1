@@ -8,11 +8,12 @@ Renderer::Renderer(float width, float height)
 
 }
 
-void glRenderTriangles3D(Mesh* mesh)
+void glRenderTriangles3D(Mesh* mesh, Vector3f color)
 {
 	Vector3f* Vertex;
 	
 	glBegin(GL_TRIANGLES);
+	glColor3f(color.x, color.y, color.z);
 	
 	for(int i=0; i<mesh->TrianglesCount; i+=3)
 	{
@@ -50,18 +51,18 @@ void Renderer::Render3D(GameObject & go)
 		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
 		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
-		glRenderTriangles3D(mesh);
+		glRenderTriangles3D(mesh, go.color);
 	}
 
 	glPopMatrix(); 
 }
 
-void glRenderTriangles2D(Mesh2D* mesh)
+void glRenderTriangles2D(Mesh2D* mesh, Vector3f color)
 {
 	Vector2f* Vertex;
 	
 	glBegin(GL_TRIANGLES);
-	//glColor3f(1.0f, 0.0f, 0.0f); // Red
+	glColor3f(color.x, color.y, color.z);
 	
 	for(int i=0; i<mesh->TrianglesCount; i+=3)
 	{
@@ -95,7 +96,7 @@ void Renderer::Render2D(GameObject & go)
 	glTranslatef(transform.Position().x, transform.Position().y, -5.0); 
 	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
-	glRenderTriangles2D(mesh);
+	glRenderTriangles2D(mesh, go.color);
 
 	glPopMatrix(); 
 }

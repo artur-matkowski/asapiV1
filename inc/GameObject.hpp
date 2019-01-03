@@ -22,6 +22,7 @@ class GameObject
 	Transformation transform;
 
 public:
+	Vector3f color;
 
 	GameObject();
 	~GameObject();

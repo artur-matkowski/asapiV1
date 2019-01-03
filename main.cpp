@@ -14,7 +14,7 @@
 
 using namespace std;
 
-GameObject go, guigo;
+GameObject go, guigo, guigo2;
 
 //Called when a key is pressed
 void handleKeypress(unsigned char key, //The key that was pressed
@@ -59,12 +59,16 @@ void drawScene() {
 	//Clear information from last draw
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-	glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
+	//glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
+	glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
 
 	Renderer r(1024 , 600);
+	glEnable(GL_DEPTH_TEST);
 
 	r.Render3D(go);
+	glDisable(GL_DEPTH_TEST);
 	r.Render2D(guigo);
+	r.Render2D(guigo2);
 
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
@@ -85,6 +89,7 @@ int main(int argc, char** argv) {
 	MeshFactory::Build(&m, builder);
 	go.AddComponent(&m);
 	go.GetTransformation().Move(Vector3f(0.0f, 0.0f, -5.0f));
+	go.color = Vector3f(1.0, 0.0, 0.0);
 	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
@@ -92,6 +97,12 @@ int main(int argc, char** argv) {
 	guigo.AddComponent(&mesh2d);
 	guigo.GetTransformation().Move2D(Vector2f(0.0f, 0.0f));
 	guigo.GetTransformation().Rotate2D(45);
+	guigo.color = Vector3f(0.0, 0.0, 1.0);
+
+	guigo2.AddComponent(&mesh2d);
+	guigo2.GetTransformation().Move2D(Vector2f(0.0f, 0.0f));
+	//guigo.GetTransformation().Rotate2D(45);
+	guigo2.color = Vector3f(0.0, 1.0, 0.0);
 
 	//Initialize GLUT
 	glutInit(&argc, argv);
