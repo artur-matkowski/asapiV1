@@ -17,6 +17,9 @@ public:
 	void Move(Vector3f diff);
 	void Rotate(Vector3f diff);
 
+	void Move2D(Vector2f diff);
+	void Rotate2D(float angle);
+
 	inline Vector3f Position()
 	{
 		return position;

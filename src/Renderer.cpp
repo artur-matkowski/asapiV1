@@ -1,0 +1,102 @@
+#include "Renderer.hpp"
+
+
+Renderer::Renderer(float width, float height)
+	:m_height(height)
+	,m_width(width)
+{
+
+}
+
+void glRenderTriangles3D(Mesh* mesh)
+{
+	Vector3f* Vertex;
+	
+	glBegin(GL_TRIANGLES);
+	
+	for(int i=0; i<mesh->TrianglesCount; i+=3)
+	{
+		Vertex = mesh->Vertecies + mesh->Triangles[i];
+		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+
+		Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+
+		Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+	}
+	glEnd();
+}
+void Renderer::Render3D(GameObject & go)
+{
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();
+	gluPerspective( 45.0f, (GLfloat)m_width/(GLfloat)m_height, 1, 200);
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+
+
+	glPushMatrix();
+
+
+	Transformation &transform = go.GetTransformation();
+	Mesh* mesh = (Mesh*)go.GetMesh();
+
+	if(mesh!=0)
+	{
+		//printf("jestem tu %d\n", mesh->TrianglesCount);
+		glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
+		glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
+		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
+		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+
+		glRenderTriangles3D(mesh);
+	}
+
+	glPopMatrix(); 
+}
+
+void glRenderTriangles2D(Mesh2D* mesh)
+{
+	Vector2f* Vertex;
+	
+	glBegin(GL_TRIANGLES);
+	//glColor3f(1.0f, 0.0f, 0.0f); // Red
+	
+	for(int i=0; i<mesh->TrianglesCount; i+=3)
+	{
+		Vertex = mesh->Vertecies + mesh->Triangles[i];
+		glVertex2f(Vertex->x, Vertex->y);
+
+		Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+		glVertex2f(Vertex->x, Vertex->y);
+
+		Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+		glVertex2f(Vertex->x, Vertex->y);
+	}
+
+	glEnd();
+}
+
+void Renderer::Render2D(GameObject & go)
+{
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();
+	gluPerspective( 22.5f, 1, 1, 200);
+	glMatrixMode(GL_MODELVIEW);
+	glLoadIdentity();
+	glOrtho(0, m_width, 0, m_height, 1, -1);
+
+	glPushMatrix();
+
+	Transformation &transform = go.GetTransformation();
+	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
+
+	glTranslatef(transform.Position().x, transform.Position().y, -5.0); 
+	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+
+	glRenderTriangles2D(mesh);
+
+	glPopMatrix(); 
+}
+

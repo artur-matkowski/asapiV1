@@ -11,6 +11,7 @@ class MeshFactory;
 
 class Mesh : public ComponentBase
 {
+public:
 	Vector3f * Vertecies;
 	int VerteciesCount;
 
@@ -22,11 +23,8 @@ class Mesh : public ComponentBase
 
 	friend MeshFactory;
 
-public:
 	Mesh();
 	~Mesh();
-
-	void Render(Transformation & transform);
 
 	void Print();
 

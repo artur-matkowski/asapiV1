@@ -13,5 +13,13 @@ GameObject::~GameObject()
 
 void GameObject::AddComponent(ComponentBase * component)
 {
-	Components.push_back(component);
+	if(component->ComponentTypeID() == MESH || component->ComponentTypeID() == MESH2D)
+	{
+		printf("mesh komponent%d\n", component->ComponentTypeID() );
+		mesh = component;
+	}
+	//else
+	{
+		Components.push_back(component);
+	}
 }

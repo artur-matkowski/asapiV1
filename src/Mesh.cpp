@@ -19,32 +19,6 @@ Mesh::~Mesh()
 	delete this->Triangles;
 }
 
-void Mesh::Render(Transformation & transform)
-{
-	glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
-	glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
-	glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
-	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
-
-	Vector3f* Vertex;
-	
-	glBegin(GL_TRIANGLES);
-	
-	for(int i=0; i<TrianglesCount; i+=3)
-	{
-		Vertex = Vertecies + Triangles[i];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
-
-		Vertex = Vertecies + Triangles[i+1];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
-
-		Vertex = Vertecies + Triangles[i+2];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
-	}
-
-	glEnd();
-}
-
 void Mesh::Print()
 {
 	Vector3f* Vertex;

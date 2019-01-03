@@ -9,18 +9,16 @@
 
 class Mesh2D: public ComponentBase
 {
+public:
 	Vector2f * Vertecies;
 	int VerteciesCount;
 
 	int * Triangles;
 	int TrianglesCount;
 
-public:
 	Mesh2D();
-	Mesh2D(float startX, float stopX, float startY, float stopY);
+	Mesh2D(float stopX, float stopY);
 	~Mesh2D();
-
-	void Render2D(Transformation & transform);
 
 	void Print();
 

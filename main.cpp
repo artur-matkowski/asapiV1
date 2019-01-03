@@ -1,5 +1,5 @@
 #include "GameObject.hpp"
-
+#include "Renderer.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -24,10 +24,10 @@ void handleKeypress(unsigned char key, //The key that was pressed
 			exit(0); //Exit the program
 			break;
 		case 'a':
-			go.transform.Rotate(Vector3f(0.0f, 10.0f, 0.0f));
+			go.GetTransformation().Rotate(Vector3f(0.0f, 10.0f, 0.0f));
 			break;
 		case 'd':
-			go.transform.Rotate(Vector3f(0.0f, -10.0f, 0.0f));
+			go.GetTransformation().Rotate(Vector3f(0.0f, -10.0f, 0.0f));
 	}
 }
 
@@ -60,39 +60,11 @@ void drawScene() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 	glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
-	//glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
-/*
-	//glFrustum(0.0, 5.0, 0.0, 5.0, 0, 5.0);
-	glMatrixMode(GL_MODELVIEW); //Switch to the drawing perspective
-	glLoadIdentity(); //Reset the drawing perspective
 
-	glPushMatrix();
-	glOrtho(0, 1024, 0, 600, 1, -1);
-	guigo.Render2D();
-	glPopMatrix();
-	glPopMatrix();
+	Renderer r(1024 , 600);
 
-	go.Render();
-	
-	glPopMatrix(); //Undo the move to the center of the pentagon
-
-*/
-glMatrixMode(GL_PROJECTION);
-glLoadIdentity();
-gluPerspective( 45.0f, (GLfloat)1024/(GLfloat)600, 1, 200);
-glMatrixMode(GL_MODELVIEW);
-glLoadIdentity();
-
-	go.Render();
-
-glMatrixMode(GL_PROJECTION);
-glLoadIdentity();
-gluPerspective( 22.5f, 1, 1, 200);
-glMatrixMode(GL_MODELVIEW);
-glLoadIdentity();
-glOrtho(0, 1024, 0, 600, 1, -1);
-guigo.Render2D();
-
+	r.Render3D(go);
+	r.Render2D(guigo);
 
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
@@ -112,13 +84,14 @@ int main(int argc, char** argv) {
 	
 	MeshFactory::Build(&m, builder);
 	go.AddComponent(&m);
-	go.transform.Move(Vector3f(0.0f, 0.0f, -5.0f));
-	//go.transform.Rotate(Vector3f(0.0f, 45.0f, 30.0f));
+	go.GetTransformation().Move(Vector3f(0.0f, 0.0f, -5.0f));
+	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
-	Mesh2D mesh2d(0,1024,0,600);
+	Mesh2D mesh2d(512, 300);
 	guigo.AddComponent(&mesh2d);
-	guigo.transform.Move(Vector3f(0.0f, 0.0f, -5.0f));
+	guigo.GetTransformation().Move2D(Vector2f(0.0f, 0.0f));
+	guigo.GetTransformation().Rotate2D(45);
 
 	//Initialize GLUT
 	glutInit(&argc, argv);

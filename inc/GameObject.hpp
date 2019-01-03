@@ -18,43 +18,27 @@ class GameObject
 {
 	std::vector<ComponentBase*> Components;
 
-public:
+	ComponentBase * mesh = 0;
 	Transformation transform;
+
+public:
 
 	GameObject();
 	~GameObject();
 
 	void AddComponent(ComponentBase * component);
 
-	void Render()
+
+	ComponentBase* GetMesh()
 	{
-		glPushMatrix();
-
-		for(int i=0; i<Components.size(); ++i)
-		{
-			if(Components[i]->ComponentTypeID() == MESH)
-			{
-				((Mesh*)Components[i])->Render(transform);
-			}
-		}
-
-		glPopMatrix(); 
+		return mesh;
 	}
 
-	void Render2D()
+	Transformation& GetTransformation()
 	{
-		glPushMatrix();
-
-		for(int i=0; i<Components.size(); ++i)
-		{
-			if(Components[i]->ComponentTypeID() == MESH2D)
-			{
-				((Mesh2D*)Components[i])->Render2D(transform);
-			}
-		}
-
-		glPopMatrix(); 
+		return transform;
 	}
+
 };
 
 #endif
