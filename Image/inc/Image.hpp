@@ -50,7 +50,10 @@ public:
 	void BindTexture()
 	{
 		if(m_previouslyBindedTextureID != m_textureID)
+		{
+			printf("\ntexID:%d\n", m_textureID);
 			glBindTexture(GL_TEXTURE_2D, m_textureID);
+		}
 		
 		m_previouslyBindedTextureID = m_textureID;
 		//printf("\ntexID:%d\n", m_textureID);

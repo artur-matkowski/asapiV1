@@ -17,14 +17,20 @@ using namespace std;
 
 Image *img, *img2;
 
-void init(void) {
-    glClearColor(0.0, 0.0, 0.0, 0.0);
-    glEnable(GL_DEPTH_TEST);
-    // The following two lines enable semi transparent
-    glEnable(GL_BLEND);
-    glBlendFunc (GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
- 
-    bool hasAlpha;
+void handleKeypress(unsigned char key, int x, int y) {
+	switch (key) {
+		case 27: //Escape key
+			exit(0);
+	}
+}
+
+void initRendering() {
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_LIGHTING);
+	glEnable(GL_LIGHT0);
+	glEnable(GL_NORMALIZE);
+	glEnable(GL_COLOR_MATERIAL);
+
 
     ImageConstructor* imgConstructor = new pngConstructor("logo.png");
     img = new Image(ImageBuilder::BuildImage(imgConstructor));
@@ -33,70 +39,110 @@ void init(void) {
     img2 = new Image(ImageBuilder::BuildImage(imgConstructor));
     delete imgConstructor;
 
-    if (!img->LoadedOk()) {
-        std::cout << "Unable to load png file" << std::endl;
-        return;
-    }
     img->PrepareTexture();
     img2->PrepareTexture();
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    //glEnable(GL_TEXTURE_2D);
-    glShadeModel(GL_FLAT);
 }
 
-/* Handler for window-repaint event. Call back when the window first appears and
-   whenever the window needs to be re-painted. */
-int counter = 0;
-void display() {
-   glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Set background color to black and opaque
-   glClear(GL_COLOR_BUFFER_BIT);         // Clear the color buffer (background)
- glEnable(GL_TEXTURE_2D);
- 	//if(counter++ % 2 == 1)
- 		//img->BindTexture();
- 	//else
- 	//	img2->BindTexture();
-
-   // Draw a Red 1x1 Square centered at origin
-   glBegin(GL_QUADS);              // Each set of 4 vertices form a quad
-      //glColor3f(1.0f, 0.0f, 0.0f); // Red
-      glTexCoord2f(0.0, 0.0);
-      glVertex2f(-0.5f, -0.5f);    // x, y
-      glTexCoord2f(0.0, 1.0);
-      glVertex2f( 0.5f, -0.5f);
-      glTexCoord2f(1.0, 1.0);
-      glVertex2f( 0.5f,  0.5f);
-      glTexCoord2f(1.0, 0.0);
-      glVertex2f(-0.5f,  0.5f);
-   glEnd();
-
-    glDisable(GL_TEXTURE_2D);
-
-    glutSwapBuffers();
-    printf("%d\n", counter);
+void handleResize(int w, int h) {
+	glViewport(0, 0, w, h);
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();
+	gluPerspective(45.0, (float)w / (float)h, 1.0, 200.0);
 }
 
-void update(int value) {
 
-	glutPostRedisplay(); //Tell GLUT that the display has changed
+void drawScene() {
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	
-	//Tell GLUT to call update again in 25 milliseconds
-	glutTimerFunc(25, update, 0);
+	glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+	
+	glTranslatef(0.0f, 1.0f, -6.0f);
+	
+	GLfloat ambientLight[] = {0.2f, 0.2f, 0.2f, 1.0f};
+	glLightModelfv(GL_LIGHT_MODEL_AMBIENT, ambientLight);
+	
+	GLfloat directedLight[] = {0.7f, 0.7f, 0.7f, 1.0f};
+	GLfloat directedLightPos[] = {-10.0f, 15.0f, 20.0f, 0.0f};
+	glLightfv(GL_LIGHT0, GL_DIFFUSE, directedLight);
+	glLightfv(GL_LIGHT0, GL_POSITION, directedLightPos);
+	
+	glEnable(GL_TEXTURE_2D);
+	
+		img->BindTexture();
+
+
+	
+	//Bottom
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+	//glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	//glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glColor3f(1.0f, 0.2f, 0.2f);
+	glBegin(GL_QUADS);
+	
+	glNormal3f(0.0, 1.0f, 0.0f);
+	glTexCoord2f(0.0f, 0.0f);
+	glVertex3f(-2.5f, -2.5f, 2.5f);
+	glTexCoord2f(1.0f, 0.0f);
+	glVertex3f(2.5f, -2.5f, 2.5f);
+	glTexCoord2f(1.0f, 1.0f);
+	glVertex3f(2.5f, -2.5f, -2.5f);
+	glTexCoord2f(0.0f, 1.0f);
+	glVertex3f(-2.5f, -2.5f, -2.5f);
+	
+	glEnd();
+		img2->BindTexture();
+	
+	//Back
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glColor3f(1.0f, 1.0f, 1.0f);
+	glBegin(GL_TRIANGLES);
+	
+	glNormal3f(0.0f, 0.0f, 1.0f);
+	glTexCoord2f(0.0f, 0.0f);
+	glVertex3f(-2.5f, -2.5f, -2.5f);
+	glTexCoord2f(5.0f, 5.0f);
+	glVertex3f(0.0f, 2.5f, -2.5f);
+	glTexCoord2f(10.0f, 0.0f);
+	glVertex3f(2.5f, -2.5f, -2.5f);
+	
+	glEnd();
+	
+	//Left
+	glDisable(GL_TEXTURE_2D);
+	glColor3f(1.0f, 0.7f, 0.3f);
+	glBegin(GL_QUADS);
+	
+	glNormal3f(1.0f, 0.0f, 0.0f);
+	glVertex3f(-2.5f, -2.5f, 2.5f);
+	glVertex3f(-2.5f, -2.5f, -2.5f);
+	glVertex3f(-2.5f, 2.5f, -2.5f);
+	glVertex3f(-2.5f, 2.5f, 2.5f);
+	
+	glEnd();
+	
+	glutSwapBuffers();
 }
+
 
 /* Main function: GLUT runs as a console application starting at main()  */
 int main(int argc, char** argv) {
-   glutInit(&argc, argv); 
-   glutInitWindowSize(1024, 600);   // Set the window's initial width & height
-   glutInitWindowPosition(500, 700); // Position the window's initial top-left corner
-   glutCreateWindow("OpenGL Setup Test"); // Create a window with the given title
-   glutDisplayFunc(display); // Register display callback handler for window re-paint
-   init();                // Initialize GLUT
-	glutTimerFunc(25, update, 0); //Add a timer
-   glutMainLoop();           // Enter the event-processing loop
 
+
+	glutInit(&argc, argv);
+	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+	glutInitWindowSize(1024, 600);
+	
+	glutCreateWindow("Textures - videotutorialsrock.com");
+	initRendering();
+	
+	glutDisplayFunc(drawScene);
+	glutKeyboardFunc(handleKeypress);
+	glutReshapeFunc(handleResize);
+	
+	glutMainLoop();
    delete img;
    delete img2;
 
