@@ -119,7 +119,7 @@
 			"file": "hpp/Types.hpp",
 			"settings":
 			{
-				"buffer_size": 121,
+				"buffer_size": 155,
 				"line_ending": "Unix"
 			}
 		},
@@ -151,7 +151,7 @@
 			"file": "hpp/MeshBuilder.hpp",
 			"settings":
 			{
-				"buffer_size": 822,
+				"buffer_size": 1240,
 				"line_ending": "Unix"
 			}
 		},
@@ -159,7 +159,7 @@
 			"file": "cpp/MeshBuilder.cpp",
 			"settings":
 			{
-				"buffer_size": 1422,
+				"buffer_size": 4020,
 				"line_ending": "Unix"
 			}
 		},
@@ -267,6 +267,10 @@
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/OGLEngine/main_pngtest.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/main_2Dtest.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/Image/main_2Dtest.cpp",
+		"/home/artur/Dokumenty/projekty/OGLEngine/main2.cpp",
 		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/source code/main.cpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ComponentBase.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Mesh.hpp",
@@ -390,11 +394,7 @@
 		"/home/artur/Pulpit/avr-nokia5110-master/nokia5110.h",
 		"/home/artur/Pulpit/avr-nokia5110-master/example/main.c",
 		"/home/artur/Pulpit/avr-nokia5110-master/README.md",
-		"/home/artur/Dokumenty/studia/AiRW4/LABROKI/LAB 1/sprawozdanie.txt",
-		"/home/artur/.cache/.fr-lIGlcW/e1000e-<IP_REDACTED>/README",
-		"/home/artur/Pulpit/avr-nokia5110-master/LICENSE",
-		"/home/artur/GLE/inc/Enteti.hpp",
-		"/home/artur/GLE/inc/Components/Transform.hpp"
+		"/home/artur/Dokumenty/studia/AiRW4/LABROKI/LAB 1/sprawozdanie.txt"
 	],
 	"find":
 	{
@@ -462,7 +462,7 @@
 	"groups":
 	[
 		{
-			"selected": 4,
+			"selected": 2,
 			"sheets":
 			[
 				{
@@ -471,15 +471,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 121,
+						"buffer_size": 155,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								72,
-								72
+								0,
+								0
 							]
 						],
 						"settings":
@@ -492,7 +492,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 7,
+					"stack_index": 8,
 					"type": "text"
 				},
 				{
@@ -520,7 +520,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 5,
+					"stack_index": 6,
 					"type": "text"
 				},
 				{
@@ -548,7 +548,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 9,
+					"stack_index": 1,
 					"type": "text"
 				},
 				{
@@ -576,7 +576,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 4,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
@@ -585,15 +585,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 822,
+						"buffer_size": 1240,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								765,
-								765
+								0,
+								0
 							]
 						],
 						"settings":
@@ -605,7 +605,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 2,
+					"stack_index": 3,
 					"type": "text"
 				}
 			]
@@ -620,15 +620,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1422,
+						"buffer_size": 4020,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1026,
-								1026
+								0,
+								0
 							]
 						],
 						"settings":
@@ -640,7 +640,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 2,
 					"type": "text"
 				},
 				{
@@ -668,7 +668,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 4,
 					"type": "text"
 				},
 				{
@@ -684,8 +684,8 @@
 						"selection":
 						[
 							[
-								1551,
-								1551
+								97,
+								97
 							]
 						],
 						"settings":
@@ -693,7 +693,7 @@
 							"syntax": "Packages/C++/C++.tmLanguage"
 						},
 						"translation.x": 0.0,
-						"translation.y": 720.0,
+						"translation.y": 228.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
@@ -752,7 +752,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 8,
+					"stack_index": 9,
 					"type": "text"
 				},
 				{
@@ -809,7 +809,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 6,
+					"stack_index": 7,
 					"type": "text"
 				}
 			]
@@ -843,7 +843,7 @@
 		"cols":
 		[
 			0.0,
-			0.5,
+			0.31095890411,
 			1.0
 		],
 		"rows":
