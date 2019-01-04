@@ -1,8 +1,12 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
+#define DEBUG
+#include "../C-Logger/inc/LOG.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
+#include <unistd.h>
+#include <libgen.h>
 
 //Include OpenGL header files, so that we can use OpenGL
 #ifdef __APPLE__
@@ -117,7 +121,7 @@ void update(int value) {
 	glutPostRedisplay(); //Tell GLUT that the display has changed
 	
 	//Tell GLUT to call update again in 25 milliseconds
-	glutTimerFunc(25, update, 0);
+	glutTimerFunc(50, update, 0);
 }
 void mouseClicks(int button, int state, int x, int y)
 {
@@ -137,7 +141,16 @@ int main(int argc, char** argv) {
 	//Create the window
 	glutCreateWindow("Basic Shapes - videotutorialsrock.com");
 
-	printf("\nOpenGL version: %s", glGetString(GL_VERSION));
+	char result[256] = {0}, *path;
+	ssize_t count = readlink("/proc/self/exe", result, 256);
+	if (count != -1)
+	{
+		path = dirname(result);
+	}
+
+	LOG_INFO("Starting up as: %s from directory: %s", argv[0], path);
+	LOG_INFO("OpenGL version: %s", glGetString(GL_VERSION));
+
 
 	initRendering(); //Initialize rendering
 
@@ -148,7 +161,7 @@ int main(int argc, char** argv) {
 	glutReshapeFunc(handleResize);
 	glutMouseFunc(mouseClicks);
 	
-	glutTimerFunc(25, update, 0); //Add a timer
+	glutTimerFunc(50, update, 0); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 	return 0; //This line is never reached

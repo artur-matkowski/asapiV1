@@ -11,8 +11,8 @@ INSTALLDIR	= /usr/local/bin/
 
 SOURCES	= $(shell ls $(SRCDIR))
 
-DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/*
-
+DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/* 
+DEPOBJ += ../C-Logger/obj/*
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
@@ -53,4 +53,7 @@ install:
 	sudo mv ${OUT} ${INSTALLDIR}
 
 submodules:
-	@$(MAKE) Image/
+	$(MAKE) -C ../C-Logger
+	$(MAKE) -C Image
+
+all: submodules __Start__

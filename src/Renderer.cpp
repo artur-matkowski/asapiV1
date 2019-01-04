@@ -13,7 +13,7 @@ void glRenderTriangles3D(Mesh* mesh, Vector3f color)
 	Vector3f* Vertex;
 	
 	glBegin(GL_TRIANGLES);
-	//glColor3f(color.x, color.y, color.z);
+	glColor3f(color.x, color.y, color.z);
 	
 	for(int i=0; i<mesh->TrianglesCount; i+=3)
 	{
@@ -70,13 +70,10 @@ void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-		//glTexParameteri(GL_TEXTURE_2D, GL_MIN_FILTER, GL_LINEAR);
-		//glTexParameteri(GL_TEXTURE_2D, GL_MAG_FILTER, GL_LINEAR);
-
 		glEnable(GL_BLEND);
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-		//glColor3f(color.x, color.y, color.z);
+		glColor3f(color.x, color.y, color.z);
 		glBegin(GL_TRIANGLES);
 
 		for(int i=0; i<mesh->TrianglesCount; i+=3)
@@ -104,7 +101,7 @@ void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 	else
 	{
 
-		//glColor3f(color.x, color.y, color.z);
+		glColor3f(color.x, color.y, color.z);
 		glBegin(GL_TRIANGLES);
 
 		for(int i=0; i<mesh->TrianglesCount; i+=3)
