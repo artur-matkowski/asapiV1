@@ -19,6 +19,8 @@ class GameObject
 	std::vector<ComponentBase*> Components;
 
 	ComponentBase * mesh = 0;
+	ComponentBase * texture = 0;
+	
 	Transformation transform;
 
 public:

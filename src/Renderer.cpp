@@ -39,7 +39,6 @@ void Renderer::Render3D(GameObject & go)
 
 	glPushMatrix();
 
-
 	Transformation &transform = go.GetTransformation();
 	Mesh* mesh = (Mesh*)go.GetMesh();
 
@@ -86,9 +85,10 @@ void Renderer::Render2D(GameObject & go)
 	gluPerspective( 22.5f, 1, 1, 200);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
-	glOrtho(0, m_width, 0, m_height, 1, -1);
+	glOrtho(0, m_width, -m_height, 0, 1, -1);
 
 	glPushMatrix();
+	glScalef(1.0f, -1.0f, 1.0f);
 
 	Transformation &transform = go.GetTransformation();
 	Mesh2D* mesh = (Mesh2D*)go.GetMesh();

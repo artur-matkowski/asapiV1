@@ -96,7 +96,7 @@ int main(int argc, char** argv) {
 	
 	MeshFactory::Build(&m, builder);
 	go.AddComponent(&m);
-	go.GetTransformation().MoveBy(Vector3f(0.0f, 0.0f, -5.0f));
+	go.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
 	go.color = Vector3f(1.0, 0.0, 0.0);
 	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
