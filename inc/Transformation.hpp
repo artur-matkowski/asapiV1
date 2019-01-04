@@ -14,11 +14,19 @@ public:
 	 Transformation();
 	~ Transformation();
 	
-	void Move(Vector3f diff);
-	void Rotate(Vector3f diff);
+	void MoveBy(Vector3f diff);
+	void RotateBy(Vector3f diff);
 
-	void Move2D(Vector2f diff);
-	void Rotate2D(float angle);
+	void Move2DBy(Vector2f diff);
+	void Rotate2DBy(float angle);
+
+
+	void MoveTo(Vector3f diff);
+	void RotateTo(Vector3f diff);
+
+	void Move2DTo(Vector2f diff);
+	void Rotate2DTo(float angle);
+
 
 	inline Vector3f Position()
 	{

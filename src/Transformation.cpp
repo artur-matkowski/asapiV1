@@ -10,22 +10,43 @@ Transformation::~Transformation()
 	
 }
 
-void Transformation::Move(Vector3f diff)
+void Transformation::MoveBy(Vector3f diff)
 {
 	position += diff;
 }
 
-void Transformation::Rotate(Vector3f diff)
+void Transformation::RotateBy(Vector3f diff)
 {
 	rotation += diff;
 }
 
-void Transformation::Move2D(Vector2f diff)
+void Transformation::Move2DBy(Vector2f diff)
 {
 	position.x += diff.x;
 	position.y += diff.y;
 }
-void Transformation::Rotate2D(float angle)
+void Transformation::Rotate2DBy(float angle)
 {
 	rotation.z += angle;
+}
+
+
+void Transformation::MoveTo(Vector3f diff)
+{
+	position = diff;
+}
+
+void Transformation::RotateTo(Vector3f diff)
+{
+	rotation = diff;
+}
+
+void Transformation::Move2DTo(Vector2f diff)
+{
+	position.x = diff.x;
+	position.y = diff.y;
+}
+void Transformation::Rotate2DTo(float angle)
+{
+	rotation.z = angle;
 }

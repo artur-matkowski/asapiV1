@@ -24,10 +24,10 @@ void handleKeypress(unsigned char key, //The key that was pressed
 			exit(0); //Exit the program
 			break;
 		case 'a':
-			go.GetTransformation().Rotate(Vector3f(0.0f, 10.0f, 0.0f));
+			go.GetTransformation().RotateBy(Vector3f(0.0f, 10.0f, 0.0f));
 			break;
 		case 'd':
-			go.GetTransformation().Rotate(Vector3f(0.0f, -10.0f, 0.0f));
+			go.GetTransformation().RotateBy(Vector3f(0.0f, -10.0f, 0.0f));
 	}
 }
 
@@ -66,6 +66,7 @@ void drawScene() {
 	glEnable(GL_DEPTH_TEST);
 
 	r.Render3D(go);
+	
 	glDisable(GL_DEPTH_TEST);
 	r.Render2D(guigo);
 	r.Render2D(guigo2);
@@ -80,6 +81,13 @@ void update(int value) {
 	//Tell GLUT to call update again in 25 milliseconds
 	glutTimerFunc(25, update, 0);
 }
+void mouseClicks(int button, int state, int x, int y)
+{
+	printf("x: %d\ty: %d\n", x, y);
+	fflush(stdout);
+	guigo2.GetTransformation().Move2DTo(Vector2f(x, y));
+}
+
 
 int main(int argc, char** argv) {
 
@@ -88,20 +96,20 @@ int main(int argc, char** argv) {
 	
 	MeshFactory::Build(&m, builder);
 	go.AddComponent(&m);
-	go.GetTransformation().Move(Vector3f(0.0f, 0.0f, -5.0f));
+	go.GetTransformation().MoveBy(Vector3f(0.0f, 0.0f, -5.0f));
 	go.color = Vector3f(1.0, 0.0, 0.0);
 	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
 	Mesh2D mesh2d(512, 300);
 	guigo.AddComponent(&mesh2d);
-	guigo.GetTransformation().Move2D(Vector2f(0.0f, 0.0f));
-	guigo.GetTransformation().Rotate2D(45);
+	guigo.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	guigo.GetTransformation().Rotate2DBy(45);
 	guigo.color = Vector3f(0.0, 0.0, 1.0);
 
 	guigo2.AddComponent(&mesh2d);
-	guigo2.GetTransformation().Move2D(Vector2f(0.0f, 0.0f));
-	//guigo.GetTransformation().Rotate2D(45);
+	guigo2.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	//guigo.GetTransformation().Rotate2DBy(45);
 	guigo2.color = Vector3f(0.0, 1.0, 0.0);
 
 	//Initialize GLUT
@@ -117,6 +125,7 @@ int main(int argc, char** argv) {
 	glutDisplayFunc(drawScene);
 	glutKeyboardFunc(handleKeypress);
 	glutReshapeFunc(handleResize);
+	glutMouseFunc(mouseClicks);
 	
 	glutTimerFunc(25, update, 0); //Add a timer
 	
