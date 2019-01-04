@@ -13,7 +13,7 @@ void glRenderTriangles3D(Mesh* mesh, Vector3f color)
 	Vector3f* Vertex;
 	
 	glBegin(GL_TRIANGLES);
-	glColor3f(color.x, color.y, color.z);
+	//glColor3f(color.x, color.y, color.z);
 	
 	for(int i=0; i<mesh->TrianglesCount; i+=3)
 	{
@@ -36,7 +36,6 @@ void Renderer::Render3D(GameObject & go)
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
 
-
 	glPushMatrix();
 
 	Transformation &transform = go.GetTransformation();
@@ -56,26 +55,73 @@ void Renderer::Render3D(GameObject & go)
 	glPopMatrix(); 
 }
 
-void glRenderTriangles2D(Mesh2D* mesh, Vector3f color)
+void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 {
-	Vector2f* Vertex;
+	Vector2f *Vertex, *UVs;
 	
-	glBegin(GL_TRIANGLES);
-	glColor3f(color.x, color.y, color.z);
-	
-	for(int i=0; i<mesh->TrianglesCount; i+=3)
+	fflush(stdout);
+
+	if(texture!=0)
 	{
-		Vertex = mesh->Vertecies + mesh->Triangles[i];
-		glVertex2f(Vertex->x, Vertex->y);
+		glEnable(GL_TEXTURE_2D);
 
-		Vertex = mesh->Vertecies + mesh->Triangles[i+1];
-		glVertex2f(Vertex->x, Vertex->y);
+		texture->GetTexture().BindTexture();
 
-		Vertex = mesh->Vertecies + mesh->Triangles[i+2];
-		glVertex2f(Vertex->x, Vertex->y);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+		//glTexParameteri(GL_TEXTURE_2D, GL_MIN_FILTER, GL_LINEAR);
+		//glTexParameteri(GL_TEXTURE_2D, GL_MAG_FILTER, GL_LINEAR);
+
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		//glColor3f(color.x, color.y, color.z);
+		glBegin(GL_TRIANGLES);
+
+		for(int i=0; i<mesh->TrianglesCount; i+=3)
+		{
+			Vertex = mesh->Vertecies + mesh->Triangles[i];
+			UVs = mesh->UVs + mesh->Triangles[i];
+			glTexCoord2f(UVs->x, UVs->y);
+			glVertex2f(Vertex->x, Vertex->y);
+
+			Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+			UVs = mesh->UVs + mesh->Triangles[i+1];
+			glTexCoord2f(UVs->x, UVs->y);
+			glVertex2f(Vertex->x, Vertex->y);
+
+			Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+			UVs = mesh->UVs + mesh->Triangles[i+2];
+			glTexCoord2f(UVs->x, UVs->y);
+			glVertex2f(Vertex->x, Vertex->y);
+		}
+		glEnd();
+
+		glDisable(GL_BLEND);
+		glDisable(GL_TEXTURE_2D);
 	}
+	else
+	{
 
-	glEnd();
+		//glColor3f(color.x, color.y, color.z);
+		glBegin(GL_TRIANGLES);
+
+		for(int i=0; i<mesh->TrianglesCount; i+=3)
+		{
+			Vertex = mesh->Vertecies + mesh->Triangles[i];
+			glVertex2f(Vertex->x, Vertex->y);
+
+			Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+			glVertex2f(Vertex->x, Vertex->y);
+
+			Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+			glVertex2f(Vertex->x, Vertex->y);
+		}
+
+		glEnd();
+	}
+	
 }
 
 void Renderer::Render2D(GameObject & go)
@@ -92,11 +138,12 @@ void Renderer::Render2D(GameObject & go)
 
 	Transformation &transform = go.GetTransformation();
 	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
+	Texture* texture = (Texture*)go.GetTexture();
 
 	glTranslatef(transform.Position().x, transform.Position().y, -5.0); 
 	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
-	glRenderTriangles2D(mesh, go.color);
+	glRenderTriangles2D(mesh, go.color, texture);
 
 	glPopMatrix(); 
 }

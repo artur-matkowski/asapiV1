@@ -13,10 +13,14 @@ public:
 	Vector2f * Vertecies;
 	int VerteciesCount;
 
+	Vector2f * UVs;
+	int UVsCount;  //=VerteciesCount
+
 	int * Triangles;
 	int TrianglesCount;
 
 	Mesh2D();
+	Mesh2D(const Mesh2D & m);
 	Mesh2D(float stopX, float stopY);
 	~Mesh2D();
 

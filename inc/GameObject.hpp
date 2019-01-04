@@ -4,6 +4,7 @@
 #include "Transformation.hpp"
 #include "MeshBuilder.hpp"
 #include "Mesh2D.hpp"
+#include "Texture.hpp"
 
 
 //Include OpenGL header files, so that we can use OpenGL
@@ -20,7 +21,7 @@ class GameObject
 
 	ComponentBase * mesh = 0;
 	ComponentBase * texture = 0;
-	
+
 	Transformation transform;
 
 public:
@@ -35,6 +36,10 @@ public:
 	ComponentBase* GetMesh()
 	{
 		return mesh;
+	}
+	ComponentBase* GetTexture()
+	{
+		return texture;
 	}
 
 	Transformation& GetTransformation()

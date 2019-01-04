@@ -15,6 +15,7 @@
 using namespace std;
 
 GameObject go, guigo, guigo2;
+Image *img;
 
 //Called when a key is pressed
 void handleKeypress(unsigned char key, //The key that was pressed
@@ -35,6 +36,48 @@ void handleKeypress(unsigned char key, //The key that was pressed
 void initRendering() {
 	//Makes 3D drawing work when something is in front of something else
 	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_LIGHTING);
+	glEnable(GL_LIGHT0);
+	glEnable(GL_NORMALIZE);
+	glEnable(GL_COLOR_MATERIAL);
+
+
+	BoxBuilder builder;
+	Mesh m;
+	
+	MeshFactory::Build(&m, builder);
+	go.AddComponent(new Mesh(m));
+	go.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
+	go.color = Vector3f(1.0, 0.0, 0.0);
+	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
+	//m.Print();
+
+	guigo.AddComponent(new Mesh2D(512, 300));
+	guigo.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	guigo.GetTransformation().Rotate2DBy(45);
+	guigo.color = Vector3f(0.0, 0.0, 1.0);
+
+	guigo2.AddComponent(new Mesh2D(512, 300));
+	guigo2.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	//guigo.GetTransformation().Rotate2DBy(45);
+	guigo2.color = Vector3f(1.0, 1.0, 1.0);
+
+
+	Texture* tex = new Texture("logo.png");
+	guigo2.AddComponent(tex);
+	if(! tex->GetTexture().LoadedOk())
+	{
+		fprintf(stderr, "\nTexture loading error");
+		fflush(stderr);
+	}
+	tex->GetTexture().PrepareTexture();
+
+
+    ImageConstructor* imgConstructor = new pngConstructor("logo.png");
+    img = new Image(ImageBuilder::BuildImage(imgConstructor));
+    delete imgConstructor;
+    img->PrepareTexture();
+
 }
 
 //Called when the window is resized
@@ -55,18 +98,13 @@ void handleResize(int w, int h) {
 
 //Draws the 3D scene
 void drawScene() {
-
-	//Clear information from last draw
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-	//glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
 	glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
 
 	Renderer r(1024 , 600);
 	glEnable(GL_DEPTH_TEST);
-
 	r.Render3D(go);
-	
+
 	glDisable(GL_DEPTH_TEST);
 	r.Render2D(guigo);
 	r.Render2D(guigo2);
@@ -91,27 +129,6 @@ void mouseClicks(int button, int state, int x, int y)
 
 int main(int argc, char** argv) {
 
-	BoxBuilder builder;
-	Mesh m;
-	
-	MeshFactory::Build(&m, builder);
-	go.AddComponent(&m);
-	go.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
-	go.color = Vector3f(1.0, 0.0, 0.0);
-	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
-	//m.Print();
-
-	Mesh2D mesh2d(512, 300);
-	guigo.AddComponent(&mesh2d);
-	guigo.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	guigo.GetTransformation().Rotate2DBy(45);
-	guigo.color = Vector3f(0.0, 0.0, 1.0);
-
-	guigo2.AddComponent(&mesh2d);
-	guigo2.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	//guigo.GetTransformation().Rotate2DBy(45);
-	guigo2.color = Vector3f(0.0, 1.0, 0.0);
-
 	//Initialize GLUT
 	glutInit(&argc, argv);
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
@@ -119,7 +136,11 @@ int main(int argc, char** argv) {
 	
 	//Create the window
 	glutCreateWindow("Basic Shapes - videotutorialsrock.com");
+
+	printf("\nOpenGL version: %s", glGetString(GL_VERSION));
+
 	initRendering(); //Initialize rendering
+
 	
 	//Set handler functions for drawing, keypresses, and window resizes
 	glutDisplayFunc(drawScene);

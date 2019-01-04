@@ -12,11 +12,31 @@ Mesh::Mesh()
 	
 }
 
+Mesh::Mesh(const Mesh& m)
+{
+	Vertecies = new Vector3f[m.VerteciesCount];
+	Normals = new Vector3f[m.NormalsCount];
+	Triangles = new int[m.TrianglesCount];
+
+	VerteciesCount = m.VerteciesCount;
+	NormalsCount = m.NormalsCount;
+	TrianglesCount = m.TrianglesCount;
+
+	memcpy(Vertecies, m.Vertecies, sizeof(Vector3f) * VerteciesCount);
+	memcpy(Normals, m.Normals, sizeof(Vector3f) * NormalsCount);
+	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
+}
+
 Mesh::~Mesh()
 {
-	delete this->Vertecies;
-	delete this->Normals;
-	delete this->Triangles;
+	if(this->Vertecies!=0)
+		delete this->Vertecies;
+	
+	if(this->Normals!=0)
+		delete this->Normals;
+
+	if(this->Triangles!=0)
+		delete this->Triangles;
 }
 
 void Mesh::Print()

@@ -37,8 +37,23 @@ Mesh2D::Mesh2D()
 
 		TrianglesCount = 6;
 	} 
+	{
+		Vector2f tmp[] = 
+		{
+			Vector2f(1.0f, 1.0f),		// 0
+			Vector2f(0.0f, 1.0f),		// 1
+			Vector2f(0.0f, 0.0f),		// 2
+			Vector2f(0.0f, 1.0f),		// 3
+		};
+		
+		UVs = new Vector2f[4];
+
+		memcpy(UVs, tmp, sizeof(Vector2f)*4);
+
+		UVsCount = 4;
+	}
 }
-Mesh2D::Mesh2D( float stopX, float stopY)
+Mesh2D::Mesh2D(float stopX, float stopY)
 {
 	{
 		Vector2f tmp[] = 
@@ -68,8 +83,37 @@ Mesh2D::Mesh2D( float stopX, float stopY)
 
 		TrianglesCount = 6;
 	} 
+	{
+		Vector2f tmp[] = 
+		{
+			Vector2f(0.0f, 0.0f),		// 0
+			Vector2f(1.0f, 0.0f),		// 1
+			Vector2f(1.0f, 1.0f),		// 2
+			Vector2f(0.0f, 1.0f),		// 3
+		};
+		
+		UVs = new Vector2f[4];
+
+		memcpy(UVs, tmp, sizeof(Vector2f)*4);
+
+		UVsCount = 4;
+	}
 }
 
+Mesh2D::Mesh2D(const Mesh2D & m)
+{
+	Vertecies = new Vector2f[m.VerteciesCount];
+	UVs = new Vector2f[m.UVsCount];
+	Triangles = new int[m.TrianglesCount];
+
+	VerteciesCount = m.VerteciesCount;
+	UVsCount = m.UVsCount;
+	TrianglesCount = m.TrianglesCount;
+
+	memcpy(Vertecies, m.Vertecies, sizeof(Vector2f) * VerteciesCount);
+	memcpy(UVs, m.UVs, sizeof(Vector2f) * UVsCount);
+	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
+}
 Mesh2D::~Mesh2D()
 {
 	delete this->Vertecies;

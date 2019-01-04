@@ -11,7 +11,7 @@ INSTALLDIR	= /usr/local/bin/
 
 SOURCES	= $(shell ls $(SRCDIR))
 
-DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm
+DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/*
 
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
@@ -51,3 +51,6 @@ gdb:
 install:
 	@$(MAKE) ${OUT}
 	sudo mv ${OUT} ${INSTALLDIR}
+
+submodules:
+	@$(MAKE) Image/

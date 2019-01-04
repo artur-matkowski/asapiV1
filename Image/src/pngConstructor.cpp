@@ -5,6 +5,9 @@
 
 Image pngConstructor::CunstructImageObject()
 {
+    //printf("\nstarting pngConstructor");
+    //fflush(stdout);
+
 	png_structp png_ptr;
     png_infop info_ptr;
     unsigned int sig_read = 0;
@@ -12,7 +15,11 @@ Image pngConstructor::CunstructImageObject()
     FILE *fp;
  
     if ((fp = fopen(filename.c_str(), "rb")) == NULL)
+    {
+        fprintf(stderr, "\nFile \"%s\" not founded", filename.c_str());
+        fflush(stderr);
         return Image(false);
+    }
  
     /* Create and initialize the png_struct
      * with the desired error handler
@@ -29,6 +36,9 @@ Image pngConstructor::CunstructImageObject()
                                      NULL, NULL, NULL);
  
     if (png_ptr == NULL) {
+
+        fprintf(stderr, "\nfailed to create png_read_struct");
+        fflush(stderr);
         fclose(fp);
         return Image(false);
     }
@@ -39,6 +49,8 @@ Image pngConstructor::CunstructImageObject()
     if (info_ptr == NULL) {
         fclose(fp);
         png_destroy_read_struct(&png_ptr, NULL, NULL);
+        fprintf(stderr, "\nfailed to create png_info_struct");
+        fflush(stderr);
         return Image(false);
     }
  
@@ -57,7 +69,9 @@ Image pngConstructor::CunstructImageObject()
         png_destroy_read_struct(&png_ptr, &info_ptr, NULL);
         fclose(fp);
         /* If we get here, we had a
-         * problem reading the file */
+         * problem reading the file */        
+        fprintf(stderr, "\nfailed libpng");
+        fflush(stderr);
         return Image(false);
     }
  
