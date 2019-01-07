@@ -10,22 +10,48 @@ Renderer::Renderer(float width, float height)
 
 void glRenderTriangles3D(Mesh* mesh, Vector3f color)
 {
-	Vector3f* Vertex;
+	Vector3f *Vertex, *Normal;
 	
 	glBegin(GL_TRIANGLES);
 	glColor3f(color.x, color.y, color.z);
-	
-	for(int i=0; i<mesh->TrianglesCount; i+=3)
+
+	if(mesh->NormalsCount==0)
 	{
-		Vertex = mesh->Vertecies + mesh->Triangles[i];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+		for(int i=0; i<mesh->TrianglesCount; i+=3)
+		{
+			Vertex = mesh->Vertecies + mesh->Triangles[i];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
 
-		Vertex = mesh->Vertecies + mesh->Triangles[i+1];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+			Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
 
-		Vertex = mesh->Vertecies + mesh->Triangles[i+2];
-		glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+			Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+		}	
 	}
+	else
+	{
+		for(int i=0; i<mesh->TrianglesCount; i+=3)
+		{
+			Normal = mesh->Normals + mesh->TriangleNormals[i];
+			glNormal3f(Normal->x, Normal->y, Normal->z);
+			Vertex = mesh->Vertecies + mesh->Triangles[i];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+
+
+			Normal = mesh->Normals + mesh->TriangleNormals[i+1];
+			glNormal3f(Normal->x, Normal->y, Normal->z);
+			Vertex = mesh->Vertecies + mesh->Triangles[i+1];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+
+
+			Normal = mesh->Normals + mesh->TriangleNormals[i+2];
+			glNormal3f(Normal->x, Normal->y, Normal->z);
+			Vertex = mesh->Vertecies + mesh->Triangles[i+2];
+			glVertex3f(Vertex->x, Vertex->y, Vertex->z);
+		}
+	}
+	
 	glEnd();
 }
 void Renderer::Render3D(GameObject & go)

@@ -1,7 +1,7 @@
 OUT		 = $(shell basename $(CURDIR)).out
 CC 		 = g++ -std=c++11
 
-CPPFLAGS += -g
+CPPFLAGS += -O3
 CPPFLAGS += -Iinc
 
 INCDIR	 	= inc/

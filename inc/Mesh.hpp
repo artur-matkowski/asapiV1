@@ -18,8 +18,10 @@ public:
 	Vector3f * Normals = 0;
 	int NormalsCount = 0;
 
+	int * TriangleNormals = 0;
 	int * Triangles = 0;
 	int TrianglesCount = 0;
+
 
 	friend MeshFactory;
 

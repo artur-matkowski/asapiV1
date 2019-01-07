@@ -121,13 +121,19 @@ void update(int value) {
 	glutPostRedisplay(); //Tell GLUT that the display has changed
 	
 	//Tell GLUT to call update again in 25 milliseconds
-	glutTimerFunc(50, update, 0);
+
+	guigo2.GetTransformation().Rotate2DBy(1);
+
+	glutTimerFunc(25, update, 0);
 }
 void mouseClicks(int button, int state, int x, int y)
 {
 	printf("x: %d\ty: %d\n", x, y);
 	fflush(stdout);
 	guigo2.GetTransformation().Move2DTo(Vector2f(x, y));
+
+	
+	glutPostRedisplay(); //Tell GLUT that the display has changed
 }
 
 
@@ -161,7 +167,7 @@ int main(int argc, char** argv) {
 	glutReshapeFunc(handleResize);
 	glutMouseFunc(mouseClicks);
 	
-	glutTimerFunc(50, update, 0); //Add a timer
+	glutTimerFunc(25, update, 0); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 	return 0; //This line is never reached

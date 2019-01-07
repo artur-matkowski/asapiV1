@@ -14,8 +14,9 @@ public:
 	Vector3f ** Normals;
 	int* NormalsCount;
 
+	int ** TriangleNormals;
 	int ** Triangles;
-	int* TrianglesCount;
+	int * TrianglesCount;
 
  	virtual bool Build() = 0;
 };
@@ -33,6 +34,7 @@ public:
 		builder.NormalsCount = &(mesh->NormalsCount);
 
 		builder.Triangles = &(mesh->Triangles);
+		builder.TriangleNormals = &(mesh->TriangleNormals);
 		builder.TrianglesCount = &(mesh->TrianglesCount);
 
 		return builder.Build();
