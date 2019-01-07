@@ -23,6 +23,7 @@ class GameObject
 	ComponentBase * texture = 0;
 
 	Transformation transform;
+	Transformation pivot;
 
 public:
 	Vector3f color;
@@ -46,6 +47,11 @@ public:
 	{
 		return transform;
 	}
+	Transformation& GetPivotTransformation()
+	{
+		return pivot;
+	}
+
 
 };
 

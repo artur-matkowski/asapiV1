@@ -24,6 +24,34 @@ bool BoxBuilder::Build()
 		*VerteciesCount = 8;
 	}
 	{
+		int tmp[] = 
+		{
+			1, 2, 0,
+			0, 2, 3,
+			
+			5, 6, 4,
+			4, 6, 7, 
+			
+			1, 4, 0, 
+			1, 4, 5,
+
+			3, 6, 2, 
+			3, 6, 7,
+
+			3, 4, 0, 
+			3, 4, 7,
+
+			2, 5, 1,
+			2, 5, 6
+		};
+
+		*Triangles = new int[36];
+
+		memcpy(*Triangles, tmp, sizeof(int)*36);
+
+		*TrianglesCount = 36;
+	} 
+	{
 		Vector3f tmp[] = 
 		{
 			Vector3f(0.0f, 0.0f, 1.0f),			// 0
@@ -40,34 +68,6 @@ bool BoxBuilder::Build()
 
 		*NormalsCount = 6;
 	}
-	{
-		int tmp[] = 
-		{
-			0, 1, 2,
-			1, 2, 3,
-			
-			4, 5, 6,
-			5, 6, 7,
-			
-			0, 1, 4, 
-			1, 4, 5,
-
-			2, 3, 6,
-			3, 6, 7,
-
-			0, 3, 4,
-			3, 4, 7,
-
-			1, 2, 5,
-			2, 5, 6
-		};
-
-		*Triangles = new int[36];
-
-		memcpy(*Triangles, tmp, sizeof(int)*36);
-
-		*TrianglesCount = 36;
-	} 
 	{
 		int tmp[] = 
 		{
@@ -93,8 +93,6 @@ bool BoxBuilder::Build()
 		*TriangleNormals = new int[36];
 
 		memcpy(*TriangleNormals, tmp, sizeof(int)*36);
-
-		*TrianglesCount = 36;
 	} 
 }
 

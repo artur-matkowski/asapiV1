@@ -72,7 +72,7 @@ class SphereBuilder : public TrapezoidBuilder
 	void DevideMesh();
 
 public:
-	SphereBuilder(float = 1.0f, int subdivisions = 3);
+	SphereBuilder(float raius = 1.0f, int subdivisions = 3);
 
 	bool Build();
 };

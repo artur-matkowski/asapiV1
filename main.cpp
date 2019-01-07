@@ -33,6 +33,13 @@ void handleKeypress(unsigned char key, //The key that was pressed
 			break;
 		case 'd':
 			go.GetTransformation().RotateBy(Vector3f(0.0f, -10.0f, 0.0f));
+			break;
+		case 's':
+			go.GetTransformation().RotateBy(Vector3f(10.0f, 0.0f, 0.0f));
+			break;
+		case 'w':
+			go.GetTransformation().RotateBy(Vector3f(-10.0f, 0.0f, 0.0f));
+			break;
 	}
 }
 
@@ -63,6 +70,7 @@ void initRendering() {
 
 	guigo2.AddComponent(new Mesh2D(512, 300));
 	guigo2.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	guigo2.GetPivotTransformation().Move2DBy(Vector2f(256.0f, 150.0f));
 	//guigo.GetTransformation().Rotate2DBy(45);
 	guigo2.color = Vector3f(1.0, 1.0, 1.0);
 

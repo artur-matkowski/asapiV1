@@ -17,6 +17,7 @@ Mesh::Mesh(const Mesh& m)
 	Vertecies = new Vector3f[m.VerteciesCount];
 	Normals = new Vector3f[m.NormalsCount];
 	Triangles = new int[m.TrianglesCount];
+	TriangleNormals = new int[m.TrianglesCount];
 
 	VerteciesCount = m.VerteciesCount;
 	NormalsCount = m.NormalsCount;
@@ -25,6 +26,7 @@ Mesh::Mesh(const Mesh& m)
 	memcpy(Vertecies, m.Vertecies, sizeof(Vector3f) * VerteciesCount);
 	memcpy(Normals, m.Normals, sizeof(Vector3f) * NormalsCount);
 	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
+	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TrianglesCount);
 }
 
 Mesh::~Mesh()

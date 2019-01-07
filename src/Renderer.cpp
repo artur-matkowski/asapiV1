@@ -102,6 +102,8 @@ void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 		glColor3f(color.x, color.y, color.z);
 		glBegin(GL_TRIANGLES);
 
+		glNormal3f(0.0, 0.0, 1.0);
+
 		for(int i=0; i<mesh->TrianglesCount; i+=3)
 		{
 			Vertex = mesh->Vertecies + mesh->Triangles[i];
@@ -129,6 +131,8 @@ void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 
 		glColor3f(color.x, color.y, color.z);
 		glBegin(GL_TRIANGLES);
+
+		glNormal3f(0.0, 0.0, 1.0);
 
 		for(int i=0; i<mesh->TrianglesCount; i+=3)
 		{
@@ -160,11 +164,14 @@ void Renderer::Render2D(GameObject & go)
 	glScalef(1.0f, -1.0f, 1.0f);
 
 	Transformation &transform = go.GetTransformation();
+	Transformation &pivot = go.GetPivotTransformation();
 	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
 	Texture* texture = (Texture*)go.GetTexture();
 
 	glTranslatef(transform.Position().x, transform.Position().y, -5.0); 
+	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
 	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
 
 	glRenderTriangles2D(mesh, go.color, texture);
 
