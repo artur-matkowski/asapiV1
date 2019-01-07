@@ -1,12 +1,16 @@
 #ifndef _H_COMPONENTBASE
 #define _H_COMPONENTBASE
 
-enum ComponentType {CAMERA, MESH, MESH2D, TEXTURE};
+enum ComponentType {CAMERA, MESH, MESH2D, TEXTURE, TOGGLE};
+
+class GameObject;
 
 class ComponentBase
 {
 public:
 	virtual ComponentType ComponentTypeID() = 0;
+
+	virtual void Update(GameObject &){};
 };
 
 #endif

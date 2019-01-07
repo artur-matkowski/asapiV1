@@ -1,8 +1,10 @@
 #include "GameObject.hpp"
 
-GameObject::GameObject()
+GameObject::GameObject(GameObject * _Parent)
+	:Parent(_Parent)
 {
-
+	if(Parent!=0)
+		Parent->AddChild(this);
 }
 
 GameObject::~GameObject()
@@ -12,6 +14,9 @@ GameObject::~GameObject()
 
 	if(texture!=0)
 		delete texture;
+
+	for(int i=0; i<Children.size(); i++)
+		delete Children[i];
 }
 
 
@@ -29,4 +34,16 @@ void GameObject::AddComponent(ComponentBase * component)
 	{
 		Components.push_back(component);
 	}
+}
+void GameObject::AddChild(GameObject * child)
+{
+	Children.push_back(child);	
+}
+GameObject* GameObject::GetChild(int i)
+{
+	return Children[i];
+}
+int GameObject::GetChildCount()
+{
+	return Children.size();
 }

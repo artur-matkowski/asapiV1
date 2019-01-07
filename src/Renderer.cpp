@@ -54,6 +54,31 @@ void glRenderTriangles3D(Mesh* mesh, Vector3f color)
 	
 	glEnd();
 }
+
+void Render3Dgo(GameObject & go)
+{
+	Mesh* mesh = (Mesh*)go.GetMesh();
+
+	if(mesh!=0)
+	{
+		Transformation &transform = go.GetTransformation();
+
+		//printf("jestem tu %d\n", mesh->TrianglesCount);
+		glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
+		glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
+		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
+		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+
+		glPushMatrix();
+		glRenderTriangles3D(mesh, go.color);
+
+		for(int i=0; i<go.GetChildCount(); ++i)
+		{
+			Render3Dgo(*go.GetChild(i));
+		}
+		glPopMatrix(); 
+	}
+}
 void Renderer::Render3D(GameObject & go)
 {
 	glMatrixMode(GL_PROJECTION);
@@ -62,23 +87,7 @@ void Renderer::Render3D(GameObject & go)
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
 
-	glPushMatrix();
-
-	Transformation &transform = go.GetTransformation();
-	Mesh* mesh = (Mesh*)go.GetMesh();
-
-	if(mesh!=0)
-	{
-		//printf("jestem tu %d\n", mesh->TrianglesCount);
-		glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
-		glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
-		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
-		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
-
-		glRenderTriangles3D(mesh, go.color);
-	}
-
-	glPopMatrix(); 
+	Render3Dgo(go);
 }
 
 void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
@@ -151,6 +160,29 @@ void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
 	
 }
 
+void Render2Dgo(GameObject & go)
+{
+	Transformation &transform = go.GetTransformation();
+	Transformation &pivot = go.GetPivotTransformation();
+	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
+	Texture* texture = (Texture*)go.GetTexture();
+
+	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
+	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
+	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
+
+	glPushMatrix();
+	glRenderTriangles2D(mesh, go.color, texture);
+
+	for(int i=0; i<go.GetChildCount(); ++i)
+	{
+		Render2Dgo(*go.GetChild(i));
+	}
+
+	glPopMatrix(); 
+}
+
 void Renderer::Render2D(GameObject & go)
 {
 	glMatrixMode(GL_PROJECTION);
@@ -160,21 +192,9 @@ void Renderer::Render2D(GameObject & go)
 	glLoadIdentity();
 	glOrtho(0, m_width, -m_height, 0, 1, -1);
 
-	glPushMatrix();
 	glScalef(1.0f, -1.0f, 1.0f);
+	glTranslatef(0.0, 0.0, -5.0); 
 
-	Transformation &transform = go.GetTransformation();
-	Transformation &pivot = go.GetPivotTransformation();
-	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
-	Texture* texture = (Texture*)go.GetTexture();
-
-	glTranslatef(transform.Position().x, transform.Position().y, -5.0); 
-	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
-	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
-	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
-
-	glRenderTriangles2D(mesh, go.color, texture);
-
-	glPopMatrix(); 
+	Render2Dgo(go);
 }
 

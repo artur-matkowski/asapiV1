@@ -18,6 +18,8 @@
 class GameObject
 {
 	std::vector<ComponentBase*> Components;
+	std::vector<GameObject*> Children;
+	GameObject* Parent = 0;
 
 	ComponentBase * mesh = 0;
 	ComponentBase * texture = 0;
@@ -28,7 +30,7 @@ class GameObject
 public:
 	Vector3f color;
 
-	GameObject();
+	GameObject(GameObject * Parent = 0);
 	~GameObject();
 
 	void AddComponent(ComponentBase * component);
@@ -51,7 +53,10 @@ public:
 	{
 		return pivot;
 	}
+	void AddChild(GameObject*);
 
+	GameObject* GetChild(int i);
+	int GetChildCount();
 
 };
 

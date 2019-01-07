@@ -18,7 +18,7 @@
 
 using namespace std;
 
-GameObject go, guigo, guigo2;
+GameObject root3D, root2D;
 Image *img;
 
 //Called when a key is pressed
@@ -29,16 +29,20 @@ void handleKeypress(unsigned char key, //The key that was pressed
 			exit(0); //Exit the program
 			break;
 		case 'a':
-			go.GetTransformation().RotateBy(Vector3f(0.0f, 10.0f, 0.0f));
+			root3D.GetTransformation().RotateBy(Vector3f(0.0f, 10.0f, 0.0f));
+			root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 10.0f));
 			break;
 		case 'd':
-			go.GetTransformation().RotateBy(Vector3f(0.0f, -10.0f, 0.0f));
+			root3D.GetTransformation().RotateBy(Vector3f(0.0f, -10.0f, 0.0f));
+			root2D.GetTransformation().Move2DBy(Vector2f(0.0f, -10.0f));
 			break;
 		case 's':
-			go.GetTransformation().RotateBy(Vector3f(10.0f, 0.0f, 0.0f));
+			root3D.GetTransformation().RotateBy(Vector3f(10.0f, 0.0f, 0.0f));
+			root2D.GetTransformation().Move2DBy(Vector2f(10.0f, 0.0f));
 			break;
 		case 'w':
-			go.GetTransformation().RotateBy(Vector3f(-10.0f, 0.0f, 0.0f));
+			root3D.GetTransformation().RotateBy(Vector3f(-10.0f, 0.0f, 0.0f));
+			root2D.GetTransformation().Move2DBy(Vector2f(-10.0f, 0.0f));
 			break;
 	}
 }
@@ -57,26 +61,27 @@ void initRendering() {
 	Mesh m;
 	
 	MeshFactory::Build(&m, builder);
-	go.AddComponent(new Mesh(m));
-	go.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
-	go.color = Vector3f(1.0, 0.0, 0.0);
-	//go.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
+	root3D.AddComponent(new Mesh(m));
+	root3D.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
+	root3D.color = Vector3f(1.0, 0.0, 0.0);
+	//root3D.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
 	//m.Print();
 
-	guigo.AddComponent(new Mesh2D(512, 300));
-	guigo.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	guigo.GetTransformation().Rotate2DBy(45);
-	guigo.color = Vector3f(0.0, 0.0, 1.0);
+	root2D.AddComponent(new Mesh2D(512, 300));
+	root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	root2D.GetTransformation().Rotate2DBy(45);
+	root2D.color = Vector3f(0.0, 0.0, 1.0);
 
-	guigo2.AddComponent(new Mesh2D(512, 300));
-	guigo2.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	guigo2.GetPivotTransformation().Move2DBy(Vector2f(256.0f, 150.0f));
+	GameObject* gui = new GameObject(&root2D);
+	gui->AddComponent(new Mesh2D(512, 300));
+	gui->GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
+	gui->GetPivotTransformation().Move2DBy(Vector2f(256.0f, 150.0f));
 	//guigo.GetTransformation().Rotate2DBy(45);
-	guigo2.color = Vector3f(1.0, 1.0, 1.0);
+	gui->color = Vector3f(1.0, 1.0, 1.0);
 
 
 	Texture* tex = new Texture("logo.png");
-	guigo2.AddComponent(tex);
+	gui->AddComponent(tex);
 	if(! tex->GetTexture().LoadedOk())
 	{
 		fprintf(stderr, "\nTexture loading error");
@@ -115,11 +120,10 @@ void drawScene() {
 
 	Renderer r(1024 , 600);
 	glEnable(GL_DEPTH_TEST);
-	r.Render3D(go);
+	r.Render3D(root3D);
 
 	glDisable(GL_DEPTH_TEST);
-	r.Render2D(guigo);
-	r.Render2D(guigo2);
+	r.Render2D(root2D);
 
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
@@ -130,7 +134,7 @@ void update(int value) {
 	
 	//Tell GLUT to call update again in 25 milliseconds
 
-	guigo2.GetTransformation().Rotate2DBy(1);
+	root2D.GetChild(0)->GetTransformation().Rotate2DBy(1);
 
 	glutTimerFunc(25, update, 0);
 }
@@ -138,7 +142,7 @@ void mouseClicks(int button, int state, int x, int y)
 {
 	printf("x: %d\ty: %d\n", x, y);
 	fflush(stdout);
-	guigo2.GetTransformation().Move2DTo(Vector2f(x, y));
+	root2D.GetTransformation().Move2DTo(Vector2f(x, y));
 
 	
 	glutPostRedisplay(); //Tell GLUT that the display has changed
