@@ -31,19 +31,15 @@ void handleKeypress(unsigned char key, //The key that was pressed
 			break;
 		case 'a':
 			root3D.GetTransformation().RotateBy(Vector3f(0.0f, 10.0f, 0.0f));
-			root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 10.0f));
 			break;
 		case 'd':
 			root3D.GetTransformation().RotateBy(Vector3f(0.0f, -10.0f, 0.0f));
-			root2D.GetTransformation().Move2DBy(Vector2f(0.0f, -10.0f));
 			break;
 		case 's':
 			root3D.GetTransformation().RotateBy(Vector3f(10.0f, 0.0f, 0.0f));
-			root2D.GetTransformation().Move2DBy(Vector2f(10.0f, 0.0f));
 			break;
 		case 'w':
 			root3D.GetTransformation().RotateBy(Vector3f(-10.0f, 0.0f, 0.0f));
-			root2D.GetTransformation().Move2DBy(Vector2f(-10.0f, 0.0f));
 			break;
 	}
 }
