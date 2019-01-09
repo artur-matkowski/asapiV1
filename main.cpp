@@ -1,5 +1,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
+#include "Gauge.hpp"
+
 #define DEBUG
 #include "../C-Logger/inc/LOG.hpp"
 
@@ -18,8 +20,7 @@
 
 using namespace std;
 
-GameObject root3D, root2D;
-Image *img;
+GameObject root3D("root3D"), root2D("root2D");
 
 //Called when a key is pressed
 void handleKeypress(unsigned char key, //The key that was pressed
@@ -68,33 +69,15 @@ void initRendering() {
 	//m.Print();
 
 	root2D.AddComponent(new Mesh2D(512, 300));
-	root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	root2D.GetTransformation().Rotate2DBy(45);
-	root2D.color = Vector3f(0.0, 0.0, 1.0);
+	root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 300.0f));
+	//root2D.GetTransformation().Rotate2DBy(45);
+	root2D.color = Vector3f(0.0, 0.0, 0.0);
 
-	GameObject* gui = new GameObject(&root2D);
-	gui->AddComponent(new Mesh2D(512, 300));
-	gui->GetTransformation().Move2DBy(Vector2f(0.0f, 0.0f));
-	gui->GetPivotTransformation().Move2DBy(Vector2f(256.0f, 150.0f));
-	//guigo.GetTransformation().Rotate2DBy(45);
-	gui->color = Vector3f(1.0, 1.0, 1.0);
+	GameObject* toggle = new GameObject("GaugeRoot", &root2D);
+	toggle->AddComponent(new Gauge());
 
-
-	Texture* tex = new Texture("logo.png");
-	gui->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
-
-
-    ImageConstructor* imgConstructor = new pngConstructor("logo.png");
-    img = new Image(ImageBuilder::BuildImage(imgConstructor));
-    delete imgConstructor;
-    img->PrepareTexture();
-
+    root3D.Init();
+    root2D.Init();
 }
 
 //Called when the window is resized
@@ -120,6 +103,7 @@ void drawScene() {
 
 	Renderer r(1024 , 600);
 	glEnable(GL_DEPTH_TEST);
+
 	r.Render3D(root3D);
 
 	glDisable(GL_DEPTH_TEST);
@@ -134,7 +118,7 @@ void update(int value) {
 	
 	//Tell GLUT to call update again in 25 milliseconds
 
-	root2D.GetChild(0)->GetTransformation().Rotate2DBy(1);
+	root2D.Update();
 
 	glutTimerFunc(25, update, 0);
 }
@@ -157,7 +141,7 @@ int main(int argc, char** argv) {
 	glutInitWindowSize(1024, 600); //Set the window size
 	
 	//Create the window
-	glutCreateWindow("Basic Shapes - videotutorialsrock.com");
+	glutCreateWindow("OGLE by Artur Matkowski");
 
 	char result[256] = {0}, *path;
 	ssize_t count = readlink("/proc/self/exe", result, 256);

@@ -15,8 +15,11 @@
 #include <GL/glut.h>
 #endif
 
+using std::string;
+
 class GameObject
 {
+	std::string name;
 	std::vector<ComponentBase*> Components;
 	std::vector<GameObject*> Children;
 	GameObject* Parent = 0;
@@ -30,7 +33,7 @@ class GameObject
 public:
 	Vector3f color;
 
-	GameObject(GameObject * Parent = 0);
+	GameObject(string name = "NaN", GameObject * Parent = 0);
 	~GameObject();
 
 	void AddComponent(ComponentBase * component);
@@ -58,6 +61,11 @@ public:
 	GameObject* GetChild(int i);
 	int GetChildCount();
 
+	void Init();
+	void Update();
+
+	string getName();
+	string getPath();
 };
 
 #endif

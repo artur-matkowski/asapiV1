@@ -26,8 +26,6 @@ Image::Image(const Image& cpy)
 	,m_sizeOfImage(cpy.m_sizeOfImage)
 	,m_hasCompletedWithNoErrors(cpy.m_hasCompletedWithNoErrors)
 {
-printf("\ncopying \n");
-
 	 m_textureImage = (unsigned char*) malloc(cpy.m_sizeOfImage);
 	 memcpy(m_textureImage, cpy.m_textureImage, cpy.m_sizeOfImage);
 }

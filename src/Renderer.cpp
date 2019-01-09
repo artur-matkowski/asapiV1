@@ -70,11 +70,14 @@ void Render3Dgo(GameObject & go)
 		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
 		glPushMatrix();
-		glRenderTriangles3D(mesh, go.color);
+		if(mesh!=0)
+			glRenderTriangles3D(mesh, go.color);
 
 		for(int i=0; i<go.GetChildCount(); ++i)
 		{
+			glPushMatrix();
 			Render3Dgo(*go.GetChild(i));
+			glPopMatrix();
 		}
 		glPopMatrix(); 
 	}
@@ -173,11 +176,15 @@ void Render2Dgo(GameObject & go)
 	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
 
 	glPushMatrix();
-	glRenderTriangles2D(mesh, go.color, texture);
+
+	if(mesh!=0)
+		glRenderTriangles2D(mesh, go.color, texture);
 
 	for(int i=0; i<go.GetChildCount(); ++i)
 	{
+		glPushMatrix();
 		Render2Dgo(*go.GetChild(i));
+		glPopMatrix(); 
 	}
 
 	glPopMatrix(); 

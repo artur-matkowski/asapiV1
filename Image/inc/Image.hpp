@@ -42,9 +42,6 @@ public:
 		
 		BindTexture();
 
-
-		printf("\nPreparing Texture ID:%d\n", m_textureID);
-
 		glTexImage2D(GL_TEXTURE_2D, 0, 4, m_width,
                  m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                  m_textureImage);
@@ -54,7 +51,6 @@ public:
 	{
 		if(m_previouslyBindedTextureID != m_textureID)
 		{
-			printf("\nBinding Texture ID:%d\n", m_textureID);
 			glBindTexture(GL_TEXTURE_2D, m_textureID);
 			m_previouslyBindedTextureID = m_textureID;
 		}

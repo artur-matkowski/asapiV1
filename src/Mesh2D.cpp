@@ -40,10 +40,10 @@ Mesh2D::Mesh2D()
 	{
 		Vector2f tmp[] = 
 		{
-			Vector2f(1.0f, 1.0f),		// 0
-			Vector2f(0.0f, 1.0f),		// 1
-			Vector2f(0.0f, 0.0f),		// 2
-			Vector2f(0.0f, 1.0f),		// 3
+			Vector2f(1.0f, 0.0f),		// 0
+			Vector2f(0.0f, 0.0f),		// 1
+			Vector2f(0.0f, 1.0f),		// 2
+			Vector2f(0.0f, 0.0f),		// 3
 		};
 		
 		UVs = new Vector2f[4];
@@ -86,10 +86,10 @@ Mesh2D::Mesh2D(float stopX, float stopY)
 	{
 		Vector2f tmp[] = 
 		{
-			Vector2f(0.0f, 0.0f),		// 0
-			Vector2f(1.0f, 0.0f),		// 1
-			Vector2f(1.0f, 1.0f),		// 2
-			Vector2f(0.0f, 1.0f),		// 3
+			Vector2f(0.0f, 1.0f),		// 0
+			Vector2f(1.0f, 1.0f),		// 1
+			Vector2f(1.0f, 0.0f),		// 2
+			Vector2f(0.0f, 0.0f),		// 3
 		};
 		
 		UVs = new Vector2f[4];

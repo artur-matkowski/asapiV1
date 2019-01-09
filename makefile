@@ -11,7 +11,7 @@ INSTALLDIR	= /usr/local/bin/
 
 SOURCES	= $(shell ls $(SRCDIR))
 
-DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/* 
+DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)

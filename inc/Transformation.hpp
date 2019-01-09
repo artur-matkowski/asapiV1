@@ -36,6 +36,11 @@ public:
 	{
 		return rotation;
 	}
+
+	inline float Rotation2D()
+	{
+		return rotation.z;
+	}
 };
 
 

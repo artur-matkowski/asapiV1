@@ -1,10 +1,18 @@
 #include "GameObject.hpp"
 
-GameObject::GameObject(GameObject * _Parent)
-	:Parent(_Parent)
+#define DEBUG
+#include "../../C-Logger/inc/LOG.hpp"
+
+GameObject::GameObject(string _name, GameObject * _Parent)
+	:name(_name)
+	,Parent(_Parent)
 {
 	if(Parent!=0)
+	{
 		Parent->AddChild(this);
+	}
+
+	LOG_DEBUG("created GO: %s", getPath().c_str());
 }
 
 GameObject::~GameObject()
@@ -46,4 +54,47 @@ GameObject* GameObject::GetChild(int i)
 int GameObject::GetChildCount()
 {
 	return Children.size();
+}
+
+void GameObject::Update()
+{
+	for(int i=0; i<Children.size(); ++i)
+	{
+		Children[i]->Update();
+	}
+
+	for(int i=0; i<Components.size(); ++i)
+	{
+		Components[i]->Update(*this);
+	}
+}
+
+void GameObject::Init()
+{
+	for(int i=0; i<Children.size(); ++i)
+	{
+		Children[i]->Init();
+	}
+
+	for(int i=0; i<Components.size(); ++i)
+	{
+		Components[i]->Init(*this);
+	}
+}
+
+
+string GameObject::getName()
+{
+	return name;
+}
+string GameObject::getPath()
+{
+	if(Parent!=0)
+	{
+		return string(Parent->getPath() + "/" + name);
+	}
+	else
+	{
+		return string("/" + name);
+	}
 }

@@ -10,6 +10,7 @@ class ComponentBase
 public:
 	virtual ComponentType ComponentTypeID() = 0;
 
+	virtual void Init(GameObject &){};
 	virtual void Update(GameObject &){};
 };
 
