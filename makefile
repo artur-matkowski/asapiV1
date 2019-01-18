@@ -3,17 +3,23 @@ CC 		 = g++ -std=c++11
 
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
+CPPFLAGS += -Iinc/framework
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
-SRCDIR	 	= src/
 INSTALLDIR	= /usr/local/bin/
 
-SOURCES	= $(shell ls $(SRCDIR))
+SRCDIR	 	= src/
+SOURCES	= $(shell ls $(SRCDIR) | grep cpp)
 
-DEPOBJ = -lGL -lGLU -lpng -lglut -Iglm Image/obj/*
+FRAMEWORKSRCDIR	 	= src/framework/
+FRAMEWORKSOURCES	= $(shell ls $(FRAMEWORKSRCDIR) | grep cpp)
+
+DEPGL = -lGL -lGLU -lpng -lglut -Iglm
+DEPOBJ = $(DEPGL) Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
+OBJECTS += $(FRAMEWORKSOURCES:%.cpp=$(OBJDIR)%.o)
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
@@ -21,17 +27,20 @@ OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #################################################################################
 
-__Start__: $(SOURCES) $(OUT)
+__Start__: $(FRAMEWORKSOURCES) $(SOURCES) $(OUT)
 
 l:
-	echo $(SOURCES) 
+	echo $(FRAMEWORKSOURCES) 
 
 $(OUT): $(OBJECTS)
 	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPOBJ) main.cpp 
 
 
+$(FRAMEWORKSOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(FRAMEWORKSRCDIR)$@
+	$(CC) -c $(CPPFLAGS) $(FRAMEWORKSRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+	$(CC) -c $(CPPFLAGS) $(DEPGL) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
 
 test:
 	@$(MAKE) ${OUT} -B
