@@ -3,15 +3,10 @@
 #define DEBUG
 #include "../../C-Logger/inc/LOG.hpp"
 
-GameObject::GameObject(string _name, GameObject * _Parent)
+GameObject::GameObject(string _name)
 	:name(_name)
-	,Parent(_Parent)
+	,Parent(0)
 {
-	if(Parent!=0)
-	{
-		Parent->AddChild(this);
-	}
-
 	LOG_DEBUG("created GO: %s", getPath().c_str());
 }
 
@@ -43,9 +38,18 @@ void GameObject::AddComponent(ComponentBase * component)
 		Components.push_back(component);
 	}
 }
+void GameObject::SetParent(GameObject * _Parent)
+{
+	if(Parent==0)
+	{
+		Parent = _Parent;
+		LOG_DEBUG("setting parent GO: %s", getPath().c_str());
+	}
+}
 void GameObject::AddChild(GameObject * child)
 {
 	Children.push_back(child);	
+	child->SetParent(this);
 }
 GameObject* GameObject::GetChild(int i)
 {

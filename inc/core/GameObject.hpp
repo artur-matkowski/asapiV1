@@ -30,13 +30,17 @@ class GameObject
 	Transformation transform;
 	Transformation pivot;
 
+	void SetParent(GameObject * Parent);
+
 public:
 	Vector3f color;
 
-	GameObject(string name = "NaN", GameObject * Parent = 0);
+	GameObject(string name = "NaN");
 	~GameObject();
 
 	void AddComponent(ComponentBase * component);
+
+	
 
 
 	ComponentBase* GetMesh()

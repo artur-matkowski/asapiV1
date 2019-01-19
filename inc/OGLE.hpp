@@ -2,6 +2,7 @@
 #define H_OGLE
 #include <map>
 #include <vector>
+//#include <pair>
 
 #include "GameObject.hpp"
 #include "Renderer.hpp"
@@ -22,6 +23,7 @@
 
 using std::map;
 using std::vector;
+using std::pair;
 
 enum eEventType { KEYBORDEVENT, MOUSEEVENT };
 
@@ -38,24 +40,28 @@ private:
 	static void update(int value);
 	static void initRendering();
 public:
-	static void init(int argc, char ** argv, int height, int width, const char* windowName);
+	static void init(int argc, char ** argv, int width, int height, const char* windowName);
+
+	static void pushNodeTo2DHierarchy(GameObject* go);
+	static void pushNodeTo3DHierarchy(GameObject* go);
 
 	static void start(int miliseconds);
 
 ///////////////////////SYSTEMS///////////////////////
+///////////////////////EVENT///////////////////////
 	class EVENT
 	{
 	public:
 		class EVENTDATABASE
 		{};
 
-		typedef void (*eventFunc)(EVENTDATABASE &);
+		typedef void (*eventFunc)(EVENTDATABASE &, void* target);
 	protected:
-		std::map<eEventType, vector<eventFunc>> eventMap;
+		std::map<eEventType, vector<pair<eventFunc, void*>>> eventMap;
 
 	public:
 
-		void registerEvent(eEventType et, eventFunc ef );
+		void registerEvent(eEventType et, eventFunc ef, void* target);
 		void invokeEvent(eEventType e, EVENTDATABASE & data);
 	};
 	static EVENT EventSystem;

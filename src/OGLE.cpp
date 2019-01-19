@@ -9,28 +9,6 @@ void OGLESYSTEMS::initRendering() {
 	glEnable(GL_LIGHT0);
 	glEnable(GL_NORMALIZE);
 	glEnable(GL_COLOR_MATERIAL);
-
-
-	BoxBuilder builder;
-	Mesh m;
-	
-	MeshFactory::Build(&m, builder);
-	OGLESYSTEMS::getobj().root3D.AddComponent(new Mesh(m));
-	OGLESYSTEMS::getobj().root3D.GetTransformation().MoveBy(Vector3f(1.0f, 0.0f, -5.0f));
-	OGLESYSTEMS::getobj().root3D.color = Vector3f(1.0, 0.0, 0.0);
-	//root3D.GetTransformation().Rotate(Vector3f(0.0f, 45.0f, 30.0f));
-	//m.Print();
-
-	OGLESYSTEMS::getobj().root2D.AddComponent(new Mesh2D(512, 300));
-	OGLESYSTEMS::getobj().root2D.GetTransformation().Move2DBy(Vector2f(0.0f, 300.0f));
-	//root2D.GetTransformation().Rotate2DBy(45);
-	OGLESYSTEMS::getobj().root2D.color = Vector3f(0.0, 0.0, 0.0);
-
-	GameObject* toggle = new GameObject("GaugeRoot", &OGLESYSTEMS::getobj().root2D);
-	toggle->AddComponent(new Gauge());
-
-    OGLESYSTEMS::getobj().root3D.Init();
-    OGLESYSTEMS::getobj().root2D.Init();
 }
 
 
@@ -89,15 +67,17 @@ void mouseClicks(int button, int state, int x, int y)
 }
 
 
-void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef )
+void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target)
 {
-	eventMap[et].push_back(ef);
+	eventMap[et].push_back(pair<eventFunc, void*>(ef, target));
 }
 
 void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE & data)
 {
 	for(int i=0; i<eventMap[e].size(); ++i)
-		eventMap[e][i](data);
+	{
+		eventMap[e][i].first(data, eventMap[e][i].second);
+	}
 }
 
 
@@ -122,14 +102,14 @@ OGLESYSTEMS& OGLESYSTEMS::getobj()
 	return *obj;
 }
 
-void OGLESYSTEMS::init(int argc, char ** argv, int height, int width, const char* windowName)
+void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char* windowName)
 {
 	glutInit(&argc, argv);
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
-	glutInitWindowSize(1024, 600); //Set the window size
+	glutInitWindowSize(width, height); //Set the window size
 	
 	//Create the window
-	glutCreateWindow("OGLE by Artur Matkowski");
+	glutCreateWindow(windowName);
 
 
 	//Set handler functions for drawing, keypresses, and window resizes
@@ -141,9 +121,21 @@ void OGLESYSTEMS::init(int argc, char ** argv, int height, int width, const char
 	glutMouseFunc(mouseClicks);
 	
 }
+void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
+{
+	OGLESYSTEMS::getobj().root2D.AddChild(go);
+}
+void OGLESYSTEMS::pushNodeTo3DHierarchy(GameObject* go)
+{
+	OGLESYSTEMS::getobj().root3D.AddChild(go);
+}
+
 
 void OGLESYSTEMS::start(int miliseconds)
 {
+    OGLESYSTEMS::getobj().root3D.Init();
+    OGLESYSTEMS::getobj().root2D.Init();
+
 	glutTimerFunc(miliseconds, OGLESYSTEMS::update, 0); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
