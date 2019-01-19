@@ -66,7 +66,7 @@ public:
 	int GetChildCount();
 
 	void Init();
-	void Update();
+	void Update(float deltaTime);
 
 	string getName();
 	string getPath();

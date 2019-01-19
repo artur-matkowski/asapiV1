@@ -33,7 +33,12 @@ void OGLESYSTEMS::update(int value) {
 	
 	//Tell GLUT to call update again in 25 milliseconds
 
-	OGLESYSTEMS::getobj().root2D.Update();
+
+    auto newTimeStamp = std::chrono::system_clock::now();
+    std::chrono::duration<double> deltaTime = newTimeStamp - OGLESYSTEMS::getobj().timeStamp;
+    OGLESYSTEMS::getobj().timeStamp = newTimeStamp;
+
+	OGLESYSTEMS::getobj().root2D.Update(deltaTime.count());
 
 	glutTimerFunc(25, update, 0);
 }
@@ -135,6 +140,8 @@ void OGLESYSTEMS::start(int miliseconds)
 {
     OGLESYSTEMS::getobj().root3D.Init();
     OGLESYSTEMS::getobj().root2D.Init();
+
+    OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 
 	glutTimerFunc(miliseconds, OGLESYSTEMS::update, 0); //Add a timer
 	

@@ -11,7 +11,7 @@ public:
 	virtual ComponentType ComponentTypeID() = 0;
 
 	virtual void Init(GameObject &){};
-	virtual void Update(GameObject &){};
+	virtual void Update(GameObject &, float deltaTime){};
 };
 
 #endif

@@ -60,16 +60,16 @@ int GameObject::GetChildCount()
 	return Children.size();
 }
 
-void GameObject::Update()
+void GameObject::Update(float deltaTime)
 {
 	for(int i=0; i<Children.size(); ++i)
 	{
-		Children[i]->Update();
+		Children[i]->Update(deltaTime);
 	}
 
 	for(int i=0; i<Components.size(); ++i)
 	{
-		Components[i]->Update(*this);
+		Components[i]->Update(*this, deltaTime);
 	}
 }
 

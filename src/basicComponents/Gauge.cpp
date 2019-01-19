@@ -38,7 +38,7 @@ float lerp(float a, float b, float part)
 	return (a * part + b * (1.0 - part));
 }
 
-void Gauge::Update(GameObject & go)
+void Gauge::Update(GameObject & go, float deltaTime)
 {
 	float currentAngle = go.GetChild(2)->GetTransformation().Rotation2D();
 	if(targetVal - currentAngle < 1.0f && targetVal - currentAngle > -1.0f)

@@ -2,7 +2,7 @@
 #define H_OGLE
 #include <map>
 #include <vector>
-//#include <pair>
+#include <chrono>
 
 #include "GameObject.hpp"
 #include "Renderer.hpp"
@@ -31,6 +31,7 @@ class OGLESYSTEMS
 {
 private:
 	GameObject root3D, root2D;
+	std::chrono::time_point<std::chrono::system_clock> timeStamp;
 
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();
