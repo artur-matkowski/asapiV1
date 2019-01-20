@@ -66,6 +66,7 @@ gdb:
 	gdb ${OUT}
 
 install:
+	sudo apt install freeglut3-dev libpng g++
 	@$(MAKE) ${OUT}
 	sudo mv ${OUT} ${INSTALLDIR}
 

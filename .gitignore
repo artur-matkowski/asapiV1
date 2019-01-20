@@ -1,5 +1,5 @@
-obj/*
+obj/*.o
 Image/obj/*
-*out
-Image/*out
+*.out
+Image/*.out
 Logs/*.txt
