@@ -3,7 +3,6 @@
 #include <vector>
 #include "Transformation.hpp"
 #include "MeshBuilder.hpp"
-#include "Mesh2D.hpp"
 #include "Texture.hpp"
 
 
