@@ -93,9 +93,10 @@ void Renderer::Render3D(GameObject & go)
 	Render3Dgo(go);
 }
 
-void glRenderTriangles2D(Mesh2D* mesh, Vector3f color, Texture* texture = 0)
+void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 {
-	Vector2f *Vertex, *UVs;
+	Vector3f *Vertex;
+	Vector2f *UVs;
 	
 	fflush(stdout);
 
@@ -167,7 +168,7 @@ void Render2Dgo(GameObject & go)
 {
 	Transformation &transform = go.GetTransformation();
 	Transformation &pivot = go.GetPivotTransformation();
-	Mesh2D* mesh = (Mesh2D*)go.GetMesh();
+	Mesh* mesh = (Mesh*)go.GetMesh();
 	Texture* texture = (Texture*)go.GetTexture();
 
 	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 

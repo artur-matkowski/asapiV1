@@ -21,10 +21,12 @@ Mesh::Mesh(const Mesh& m)
 
 	VerteciesCount = m.VerteciesCount;
 	NormalsCount = m.NormalsCount;
+	UVsCount = m.UVsCount;
 	TrianglesCount = m.TrianglesCount;
 
 	memcpy(Vertecies, m.Vertecies, sizeof(Vector3f) * VerteciesCount);
 	memcpy(Normals, m.Normals, sizeof(Vector3f) * NormalsCount);
+	memcpy(UVs, m.UVs, sizeof(Vector2f) * TrianglesCount);
 	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
 	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TrianglesCount);
 }

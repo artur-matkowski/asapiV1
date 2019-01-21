@@ -4,9 +4,17 @@
 
 GameObject* CreateGO(float width, float height, std::string pngFilename, GameObject * parent, string name)
 {
+	FlatMesh builder(width, height);
+	Mesh* m = new Mesh;
+	MeshFactory::Build(m, builder);
+
 	GameObject* gui = new GameObject(name);
+	gui->AddComponent(m);
+
 	parent->AddChild(gui);
-	gui->AddComponent(new Mesh2D(width, height));
+
+
+	//gui->AddComponent(new Mesh2D(width, height));
 	gui->color = Vector3f(1.0, 1.0, 1.0);
 
 

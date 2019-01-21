@@ -161,7 +161,7 @@ bool FlatMesh::Build()
 			Vector3f(0.0, 0.0, 0.0),		// 0
 			Vector3f(_width, 0.0, 0.0),		// 1
 			Vector3f(_width, _height, 0.0),	// 2
-			Vector3f(0.0, _height, 0.0),		// 3
+			Vector3f(0.0, _height, 0.0),	// 3
 		};
 
 		*Vertecies = new Vector3f[4];

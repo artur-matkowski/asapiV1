@@ -17,9 +17,9 @@ public:
 
 	Vector3f * Normals = 0;
 	int NormalsCount = 0;
-	
-	Vector2f * UVs;
-	int UVsCount;  //=VerteciesCount
+
+	Vector2f * UVs = 0;
+	int UVsCount = 0;  //=VerteciesCount
 
 	int * TriangleNormals = 0;
 	int * Triangles = 0;
