@@ -18,6 +18,11 @@ public:
 	void Init(GameObject &);
 
 	void Update(GameObject &, float deltaTime);
+
+	void SetMorph0(Mesh &);
+	void SetMorph1(Mesh &);
+	void SetTargetMorph(Mesh *);
+	void DoMorph(float part);
 };
 
 

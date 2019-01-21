@@ -94,6 +94,7 @@ bool BoxBuilder::Build()
 
 		memcpy(*TriangleNormals, tmp, sizeof(int)*36);
 	} 
+	return true;
 }
 
 
@@ -143,6 +144,61 @@ bool TrapezoidBuilder::Build()
 
 		*TrianglesCount = 24;
 	} 
+	return true;
+}
+
+FlatMesh::FlatMesh(float width, float height)
+{
+	_width = width;
+	_height = height;
+}
+
+bool FlatMesh::Build()
+{
+	{
+		Vector3f tmp[] = 
+		{
+			Vector3f(0.0, 0.0, 0.0),		// 0
+			Vector3f(_width, 0.0, 0.0),		// 1
+			Vector3f(_width, _height, 0.0),	// 2
+			Vector3f(0.0, _height, 0.0),		// 3
+		};
+
+		*Vertecies = new Vector3f[4];
+
+		memcpy(*Vertecies, tmp, sizeof(Vector3f)*4);
+
+		*VerteciesCount = 4;
+	}
+	{
+		int tmp[] = 
+		{
+			0, 1, 2,
+			0, 2, 3
+		};
+
+		*Triangles = new int[6];
+
+		memcpy(*Triangles, tmp, sizeof(int)*6);
+
+		*TrianglesCount = 6;
+	} 
+	{
+		Vector2f tmp[] = 
+		{
+			Vector2f(0.0f, 1.0f),		// 0
+			Vector2f(1.0f, 1.0f),		// 1
+			Vector2f(1.0f, 0.0f),		// 2
+			Vector2f(0.0f, 0.0f),		// 3
+		};
+		
+		*UVs = new Vector2f[4];
+
+		memcpy(*UVs, tmp, sizeof(Vector2f)*4);
+
+		*UVsCount = 4;
+	}
+	return true;
 }
 
 void SphereBuilder::SplitTriangle(int a, int b, int c)
@@ -249,4 +305,6 @@ bool SphereBuilder::Build()
 	{
 		(*Vertecies)[i] = glm::normalize((*Vertecies)[i]) * radius;
 	}
+
+	return true;
 }

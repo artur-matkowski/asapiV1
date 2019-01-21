@@ -14,6 +14,9 @@ public:
 	Vector3f ** Normals;
 	int* NormalsCount;
 
+	Vector2f ** UVs;
+	int * UVsCount;
+
 	int ** TriangleNormals;
 	int ** Triangles;
 	int * TrianglesCount;
@@ -32,6 +35,9 @@ public:
 
 		builder.Normals = &(mesh->Normals);
 		builder.NormalsCount = &(mesh->NormalsCount);
+		
+		builder.UVs = &(mesh->UVs);
+		builder.UVsCount = &(mesh->UVsCount);
 
 		builder.Triangles = &(mesh->Triangles);
 		builder.TriangleNormals = &(mesh->TriangleNormals);
@@ -54,6 +60,16 @@ class TrapezoidBuilder : public MeshBuilder
 public:
 	bool Build();
 };
+
+class FlatMesh : public MeshBuilder
+{
+	float _width;
+	float _height;
+public:
+	FlatMesh(float width, float height);
+	bool Build();
+};
+
 
 class SphereBuilder : public TrapezoidBuilder
 {

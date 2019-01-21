@@ -124,18 +124,10 @@
 	"buffers":
 	[
 		{
-			"file": "inc/framework/Gauge.hpp",
-			"settings":
-			{
-				"buffer_size": 252,
-				"line_ending": "Unix"
-			}
-		},
-		{
 			"file": "makefile",
 			"settings":
 			{
-				"buffer_size": 1354,
+				"buffer_size": 1694,
 				"line_ending": "Unix"
 			}
 		},
@@ -148,18 +140,10 @@
 			}
 		},
 		{
-			"file": "inc/framework/GameObject.hpp",
+			"file": "inc/basicComponents/Gauge.hpp",
 			"settings":
 			{
-				"buffer_size": 1153,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/framework/Gauge.cpp",
-			"settings":
-			{
-				"buffer_size": 1469,
+				"buffer_size": 269,
 				"line_ending": "Unix"
 			}
 		},
@@ -167,7 +151,7 @@
 			"file": "inc/OGLE.hpp",
 			"settings":
 			{
-				"buffer_size": 1749,
+				"buffer_size": 1939,
 				"line_ending": "Unix"
 			}
 		},
@@ -175,15 +159,31 @@
 			"file": "src/OGLE.cpp",
 			"settings":
 			{
-				"buffer_size": 3190,
+				"buffer_size": 3566,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/framework/GameObject.cpp",
+			"file": "inc/core/ComponentBase.hpp",
 			"settings":
 			{
-				"buffer_size": 1580,
+				"buffer_size": 309,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/GameObject.cpp",
+			"settings":
+			{
+				"buffer_size": 1610,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/core/GameObject.hpp",
+			"settings":
+			{
+				"buffer_size": 1168,
 				"line_ending": "Unix"
 			}
 		}
@@ -240,12 +240,22 @@
 	[
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/framework",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/framework"
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Gauge.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Gauge.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/ComponentBase.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/GameObject.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/framework/GameObject.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/framework/Gauge.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/framework/GameObject.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/framework/Gauge.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/Texture.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/Texture.hpp",
@@ -365,15 +375,7 @@
 		"/home/artur/Dokumenty/systemy operacyjne/debian/HL-1110/linux-brprinter-installer-2.1.1-1",
 		"/home/artur/bin/conkystart10sec",
 		"/home/artur/.conky/conkygcalc",
-		"/home/artur/tmp/install.sh",
-		"/media/artur/D474-3922/gpio.c",
-		"/home/artur/.cache/.fr-1iDgyo/UplinkOS_ReadMe.txt",
-		"/home/artur/install.sh",
-		"/home/artur/.naga/Naga_KeypadMapper/install.sh",
-		"/home/artur/.config/autostart/Chroma NAGA.desktop",
-		"/home/artur/.config/autostart/conky.desktop",
-		"/home/artur/.naga/Naga_KeypadMapper/src/naga.cpp",
-		"/home/artur/.config/autostart/notification-daemon.desktop"
+		"/home/artur/tmp/install.sh"
 	],
 	"find":
 	{
@@ -392,6 +394,7 @@
 		"case_sensitive": true,
 		"find_history":
 		[
+			"FRAMEWORK",
 			"{\n",
 			"glColor3f",
 			"glOrtho",
@@ -421,6 +424,7 @@
 		"regex": false,
 		"replace_history":
 		[
+			"CORE",
 			"SCREEN_ATTRIBUTE",
 			"Y_BIGGEST_OFFSET",
 			"X_BIGGEST_OFFSET",
@@ -444,67 +448,39 @@
 	"groups":
 	[
 		{
-			"selected": 0,
+			"selected": 2,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "inc/framework/Gauge.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 252,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
 					"file": "makefile",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1354,
+						"buffer_size": 1694,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1040,
-								1040
+								1367,
+								1367
 							]
 						],
 						"settings":
 						{
 							"syntax": "Packages/Makefile/Makefile.tmLanguage"
 						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.x": -0.0,
+						"translation.y": 57.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 7,
 					"type": "text"
 				},
 				{
-					"buffer": 2,
+					"buffer": 1,
 					"file": "main.cpp",
 					"semi_transient": false,
 					"settings":
@@ -526,70 +502,6 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 285.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 3,
-					"type": "text"
-				},
-				{
-					"buffer": 3,
-					"file": "inc/framework/GameObject.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1153,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								632,
-								632
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 285.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				}
-			]
-		},
-		{
-			"selected": 2,
-			"sheets":
-			[
-				{
-					"buffer": 4,
-					"file": "src/framework/Gauge.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1469,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								272,
-								272
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
@@ -597,49 +509,20 @@
 					"type": "text"
 				},
 				{
-					"buffer": 5,
-					"file": "inc/OGLE.hpp",
-					"semi_transient": false,
+					"buffer": 2,
+					"file": "inc/basicComponents/Gauge.hpp",
+					"semi_transient": true,
 					"settings":
 					{
-						"buffer_size": 1749,
+						"buffer_size": 269,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								781,
-								781
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": -0.0,
-						"translation.y": 57.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 6,
-					"type": "text"
-				},
-				{
-					"buffer": 6,
-					"file": "src/OGLE.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 3190,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								281,
-								281
+								0,
+								0
 							]
 						],
 						"settings":
@@ -654,20 +537,20 @@
 					"type": "text"
 				},
 				{
-					"buffer": 7,
-					"file": "src/framework/GameObject.cpp",
+					"buffer": 3,
+					"file": "inc/OGLE.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1580,
+						"buffer_size": 1939,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								667,
-								667
+								80,
+								80
 							]
 						],
 						"settings":
@@ -676,10 +559,130 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 399.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 6,
+					"type": "text"
+				}
+			]
+		},
+		{
+			"selected": 0,
+			"sheets":
+			[
+				{
+					"buffer": 4,
+					"file": "src/OGLE.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3566,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1063,
+								1063
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 627.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "inc/core/ComponentBase.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 309,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								294,
+								294
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 5,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "src/core/GameObject.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1610,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1237,
+								1237
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": -0.0,
+						"translation.y": 456.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 7,
+					"file": "inc/core/GameObject.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1168,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1116,
+								1116
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": -0.0,
+						"translation.y": 285.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
 					"type": "text"
 				}
 			]
@@ -769,7 +772,7 @@
 		],
 		"width": 0.0
 	},
-	"selected_group": 1,
+	"selected_group": 0,
 	"settings":
 	{
 	},
