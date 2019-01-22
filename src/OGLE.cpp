@@ -1,5 +1,6 @@
 #include "OGLE.hpp"
 
+#include "../../C-Logger/inc/LOG.hpp"
 
 //Initializes 3D rendering
 void OGLESYSTEMS::initRendering() {
@@ -69,6 +70,24 @@ void mouseClicks(int button, int state, int x, int y)
 {
 	MouseEventData data(button, state, x, y);
 	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEEVENT, data);
+
+	//LOG_DEBUG("mouse clock", 0);
+}
+
+void mousePassiveMove(int x, int y)
+{
+	MouseMoutionData data(x, y);
+	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTPASSIVE, data);
+
+	//LOG_DEBUG("mouse passive move", 0);
+}
+
+void mouseDragMove(int x, int y)
+{
+	MouseMoutionData data(x, y);
+	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTACTIVE, data);
+
+	//LOG_DEBUG("mouse drag move", 0);
 }
 
 
@@ -124,6 +143,10 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	glutKeyboardFunc(handleKeypress);
 	glutReshapeFunc(handleResize);
 	glutMouseFunc(mouseClicks);
+	glutMotionFunc(mouseDragMove);
+	glutPassiveMotionFunc(mousePassiveMove);
+
+	LOG_DEBUG("OGLE init", 0);
 	
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)

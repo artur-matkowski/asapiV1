@@ -1,6 +1,5 @@
 #include "GameObject.hpp"
 
-#define DEBUG
 #include "../../C-Logger/inc/LOG.hpp"
 
 GameObject::GameObject(string _name)

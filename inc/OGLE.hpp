@@ -25,7 +25,7 @@ using std::map;
 using std::vector;
 using std::pair;
 
-enum eEventType { KEYBORDEVENT, MOUSEEVENT };
+enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE };
 
 class OGLESYSTEMS
 {
@@ -81,6 +81,18 @@ public:
 		:button(_button)
 		,state(_state)
 		,x(_x)
+		,y(_y)
+	{}
+};
+
+class MouseMoutionData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+{
+public:
+	int x;
+	int y;
+
+	MouseMoutionData(int _x, int _y)
+		:x(_x)
 		,y(_y)
 	{}
 };

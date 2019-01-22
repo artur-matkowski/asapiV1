@@ -4,6 +4,10 @@
 
 class Colider : public ComponentBase
 {
+	typedef void (*eventFunc)(EVENTDATABASE &, void* target);
+
+	std::map<eEventType, vector<pair<eventFunc, void*>>> eventMap;
+
 public:
 	ComponentType ComponentTypeID()
 	{
@@ -14,11 +18,10 @@ public:
 
 	void Update(GameObject &, float deltaTime);
 
-	void OnMouseButtonDown() = 0;
-	void OnMouseButtonUp() = 0;
-	void OnMouseDrag() = 0;
-	void OnMouseMove() = 0;
 
+	void registerEvent(eEventType et, eventFunc ef, void* target);
+
+	static void ColiverEventInvoker(EVENTDATABASE &, void* target);
 };
 
 #endif
