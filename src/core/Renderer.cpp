@@ -70,7 +70,7 @@ void Render3Dgo(GameObject & go)
 		glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 
 		glPushMatrix();
-		if(mesh!=0)
+		if(mesh!=0 && go.IsVisible())
 			glRenderTriangles3D(mesh, go.color);
 
 		for(int i=0; i<go.GetChildCount(); ++i)
@@ -178,7 +178,7 @@ void Render2Dgo(GameObject & go)
 
 	glPushMatrix();
 
-	if(mesh!=0)
+	if(mesh!=0 && go.IsVisible())
 		glRenderTriangles2D(mesh, go.color, texture);
 
 	for(int i=0; i<go.GetChildCount(); ++i)

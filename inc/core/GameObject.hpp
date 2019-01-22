@@ -31,6 +31,8 @@ class GameObject
 
 	void SetParent(GameObject * Parent);
 
+	bool visible = true;
+
 public:
 	Vector3f color;
 
@@ -69,6 +71,15 @@ public:
 
 	string getName();
 	string getPath();
+
+	void SetVisible(bool val)
+	{
+		visible = val;
+	}
+	bool IsVisible()
+	{
+		return visible;
+	}
 };
 
 #endif

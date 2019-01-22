@@ -9,7 +9,7 @@ class Gauge: public ComponentBase
 public:
 	ComponentType ComponentTypeID()
 	{
-		return TOGGLE;
+		return GAUGE;
 	}
 
 	void Init(GameObject &);

@@ -1,6 +1,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "Gauge.hpp"
+#include "Toggle.hpp"
 
 #define DEBUG
 #include "../C-Logger/inc/LOG.hpp"
@@ -48,6 +49,12 @@ int main(int argc, char** argv) {
 	GaugeRoot->AddComponent(new Gauge());
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(GaugeRoot);
+
+
+	GameObject* ToggleRoot = new GameObject("ToggleRoot");
+	ToggleRoot->AddComponent(new Toggle());
+
+	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot);
 
 
 

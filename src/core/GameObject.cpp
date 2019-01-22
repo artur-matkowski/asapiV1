@@ -25,7 +25,7 @@ GameObject::~GameObject()
 
 void GameObject::AddComponent(ComponentBase * component)
 {
-	if(component->ComponentTypeID() == MESH || component->ComponentTypeID() == MESH2D)
+	if(component->ComponentTypeID() == MESH)
 	{
 		mesh = component;
 	}

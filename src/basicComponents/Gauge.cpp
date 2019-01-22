@@ -13,8 +13,6 @@ GameObject* CreateGO(float width, float height, std::string pngFilename, GameObj
 
 	parent->AddChild(gui);
 
-
-	//gui->AddComponent(new Mesh2D(width, height));
 	gui->color = Vector3f(1.0, 1.0, 1.0);
 
 
@@ -39,11 +37,6 @@ void Gauge::Init(GameObject & go)
 
 	go.GetChild(2)->GetPivotTransformation().Move2DBy(Vector2f(128.0f, 176.0f));
 	srand (time(NULL));
-}
-
-float lerp(float a, float b, float part)
-{
-	return (a * part + b * (1.0 - part));
 }
 
 void Gauge::Update(GameObject & go, float deltaTime)
