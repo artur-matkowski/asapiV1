@@ -1,0 +1,12 @@
+IncludeDir = -ICommon
+IncludeDir += -ICore
+IncludeDir += -IComponents
+IncludeDir += -IExternalLibs/glm
+IncludeDir += -ISystems
+
+CC 		 = g++ 
+
+CPPFLAGS = -g
+CPPFLAGS += -lGL
+CPPFLAGS += -lGLU
+CPPFLAGS += -lglut
