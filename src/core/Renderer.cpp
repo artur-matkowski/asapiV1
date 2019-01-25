@@ -1,6 +1,5 @@
 #include "Renderer.hpp"
 
-
 Renderer::Renderer(float width, float height)
 	:m_height(height)
 	,m_width(width)
@@ -97,8 +96,6 @@ void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 {
 	Vector3f *Vertex;
 	Vector2f *UVs;
-	
-	fflush(stdout);
 
 	if(texture!=0)
 	{
@@ -164,12 +161,41 @@ void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 	
 }
 
+
 void Render2Dgo(GameObject & go)
 {
+
+
 	Transformation &transform = go.GetTransformation();
 	Transformation &pivot = go.GetPivotTransformation();
 	Mesh* mesh = (Mesh*)go.GetMesh();
+	Colider* colider = (Colider*)go.GetColider();
 	Texture* texture = (Texture*)go.GetTexture();
+
+/*
+	GLfloat mat[16], xOut[3], xIn[3];
+	glGetFloatv(GL_MODELVIEW_MATRIX, mat);
+
+
+	xIn[0] = transform.Position().x;
+	xIn[1] = transform.Position().y;
+	xIn[2] = 0.0f;
+
+	xOut[0] = mat[0] * xIn[0] + mat[4] * xIn[1] + mat[8] * xIn[2] + mat[12];
+	xOut[1] = mat[1] * xIn[0] + mat[5] * xIn[1] + mat[9] * xIn[2] + mat[13];
+	xOut[2] = mat[2] * xIn[0] + mat[6] * xIn[1] + mat[10] * xIn[2] + mat[14];
+	float d = mat[3] * xIn[0] + mat[7] * xIn[1] + mat[11] * xIn[2] + mat[15];
+
+	xOut[0] /= d;
+	xOut[1] /= d;
+	xOut[2] /= d;
+
+	xOut[0] = (1.0+xOut[0]) * 512.0;
+	xOut[1] = (1.0-xOut[1]) * 300.0;
+
+
+	LOG_DEBUG("position after transform %s: fec3f(%.1f,%.1f,%.1f)", go.getPath().c_str() , xOut[0], xOut[1], xOut[2]);
+*/
 
 	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
 	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
@@ -178,8 +204,14 @@ void Render2Dgo(GameObject & go)
 
 	glPushMatrix();
 
+
+	
+
 	if(mesh!=0 && go.IsVisible())
 		glRenderTriangles2D(mesh, go.color, texture);
+
+	if(colider!=0)	
+		colider->Render();
 
 	for(int i=0; i<go.GetChildCount(); ++i)
 	{

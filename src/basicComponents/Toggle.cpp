@@ -1,8 +1,11 @@
 #include "Toggle.hpp"
 
-
-void Toggle::Init(GameObject & go)
+void Toggle::Init(GameObject & _go)
 {
+	LOG_DEBUG("..................init TOGLE................",0);
+
+	go = &_go;
+
 	FlatMesh builder(128, 64);
 	Mesh* m = new Mesh;
 	MeshFactory::Build(m, builder);
@@ -10,7 +13,7 @@ void Toggle::Init(GameObject & go)
 	GameObject* goON = new GameObject("togleOn");
 	goON->AddComponent(m);
 
-	go.AddChild(goON);
+	go->AddChild(goON);
 
 	goON->color = Vector3f(1.0, 1.0, 1.0);
 
@@ -30,7 +33,7 @@ void Toggle::Init(GameObject & go)
 	GameObject* goOFF = new GameObject("togleOff");
 	goOFF->AddComponent(m);
 
-	go.AddChild(goOFF);
+	go->AddChild(goOFF);
 
 	goOFF->color = Vector3f(1.0, 1.0, 1.0);
 
@@ -44,14 +47,40 @@ void Toggle::Init(GameObject & go)
 	}
 	tex->GetTexture().PrepareTexture();
 
-	go.GetTransformation().Move2DTo(Vector2f(256,0));
+	//go.GetTransformation().Move2DTo(Vector2f(256,0));
+
+
+	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
+}
+
+void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+{
+	MouseEventData * data = (MouseEventData*)_data;
+	Toggle* _this = (Toggle*)_pointer;
+
+	if(data->state == GLUT_DOWN)
+	{
+		Colider* colider = (Colider*)_this->go->GetColider();
+		bool isPointed = colider->IsPointed((float)data->x, (float)data->y);
+
+		if(isPointed)
+		{
+			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+			_this->Flip();
+		}
+	}
 
 }
 
 
-void Toggle::Update(GameObject & go, float deltaTime)
+void Toggle::Update(float deltaTime)
 {
-	go.GetChild(0)->SetVisible(isOn);
-	go.GetChild(1)->SetVisible(!isOn);
+
+}
+
+void Toggle::Flip()
+{
+	go->GetChild(0)->SetVisible(isOn);
+	go->GetChild(1)->SetVisible(!isOn);
 	isOn = !isOn;
 }

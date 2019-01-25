@@ -55,7 +55,7 @@ void handleResize(int w, int h) {
 	glLoadIdentity(); //Reset the camera
 
 	gluPerspective(45.0,                  //The camera angle
-				   (double)1024 / (double)600, //The width-to-height ratio
+				   (double)w / (double)h, //The width-to-height ratio
 				   1.0,                   //The near z clipping coordinate
 				   200.0);  
 }
@@ -63,21 +63,19 @@ void handleResize(int w, int h) {
 void handleKeypress(unsigned char key, int x, int y)
 {
 	KeyboardEventData data(key,x,y);
-	OGLESYSTEMS::EventSystem.invokeEvent(KEYBORDEVENT, data);
+	OGLESYSTEMS::EventSystem.invokeEvent(KEYBORDEVENT, &data);
 }
 
 void mouseClicks(int button, int state, int x, int y)
 {
 	MouseEventData data(button, state, x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEEVENT, data);
-
-	//LOG_DEBUG("mouse clock", 0);
+	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEEVENT, &data);
 }
 
 void mousePassiveMove(int x, int y)
 {
 	MouseMoutionData data(x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTPASSIVE, data);
+	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTPASSIVE, &data);
 
 	//LOG_DEBUG("mouse passive move", 0);
 }
@@ -85,7 +83,7 @@ void mousePassiveMove(int x, int y)
 void mouseDragMove(int x, int y)
 {
 	MouseMoutionData data(x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTACTIVE, data);
+	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTACTIVE, &data);
 
 	//LOG_DEBUG("mouse drag move", 0);
 }
@@ -96,7 +94,7 @@ void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target
 	eventMap[et].push_back(pair<eventFunc, void*>(ef, target));
 }
 
-void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE & data)
+void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE * data)
 {
 	for(int i=0; i<eventMap[e].size(); ++i)
 	{

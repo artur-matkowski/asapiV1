@@ -32,10 +32,13 @@ void GameObject::AddComponent(ComponentBase * component)
 	{
 		texture = component;
 	}
-	else
+	else if(component->ComponentTypeID() == COLIDER)
 	{
-		Components.push_back(component);
+		colider = component;
 	}
+
+	Components.push_back(component);
+
 }
 void GameObject::SetParent(GameObject * _Parent)
 {
@@ -45,6 +48,21 @@ void GameObject::SetParent(GameObject * _Parent)
 		LOG_DEBUG("setting parent GO: %s", getPath().c_str());
 	}
 }
+
+void GameObject::glRecursiveTransform()
+{
+	if(Parent!=0)
+	{
+		Parent->glRecursiveTransform();
+	}
+
+	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
+	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
+	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
+	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
+
+}
+
 void GameObject::AddChild(GameObject * child)
 {
 	Children.push_back(child);	
@@ -68,7 +86,7 @@ void GameObject::Update(float deltaTime)
 
 	for(int i=0; i<Components.size(); ++i)
 	{
-		Components[i]->Update(*this, deltaTime);
+		Components[i]->Update(deltaTime);
 	}
 }
 

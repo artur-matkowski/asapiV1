@@ -7,11 +7,13 @@ class GameObject;
 
 class ComponentBase
 {
+protected:
+	GameObject * go = 0;
 public:
 	virtual ComponentType ComponentTypeID() = 0;
 
-	virtual void Init(GameObject &){};
-	virtual void Update(GameObject &, float deltaTime){};
+	virtual void Init(GameObject & _go) { go = &_go; };
+	virtual void Update(float deltaTime){};
 };
 
 

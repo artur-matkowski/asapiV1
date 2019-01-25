@@ -4,7 +4,9 @@
 #include "Transformation.hpp"
 #include "MeshBuilder.hpp"
 #include "Texture.hpp"
+#include "Colider.hpp"
 
+#include "../../C-Logger/inc/LOG.hpp"
 
 //Include OpenGL header files, so that we can use OpenGL
 #ifdef __APPLE__
@@ -25,6 +27,7 @@ class GameObject
 
 	ComponentBase * mesh = 0;
 	ComponentBase * texture = 0;
+	ComponentBase * colider = 0;
 
 	Transformation transform;
 	Transformation pivot;
@@ -53,6 +56,11 @@ public:
 		return texture;
 	}
 
+	ComponentBase* GetColider()
+	{
+		return colider;
+	}
+
 	Transformation& GetTransformation()
 	{
 		return transform;
@@ -61,6 +69,9 @@ public:
 	{
 		return pivot;
 	}
+
+	void glRecursiveTransform();
+
 	void AddChild(GameObject*);
 
 	GameObject* GetChild(int i);
@@ -72,6 +83,8 @@ public:
 	string getName();
 	string getPath();
 
+	
+	
 	void SetVisible(bool val)
 	{
 		visible = val;

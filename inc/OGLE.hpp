@@ -56,14 +56,14 @@ public:
 		class EVENTDATABASE
 		{};
 
-		typedef void (*eventFunc)(EVENTDATABASE &, void* target);
+		typedef void (*eventFunc)(EVENTDATABASE *, void* target);
 	protected:
 		std::map<eEventType, vector<pair<eventFunc, void*>>> eventMap;
 
 	public:
 
 		void registerEvent(eEventType et, eventFunc ef, void* target);
-		void invokeEvent(eEventType e, EVENTDATABASE & data);
+		void invokeEvent(eEventType e, EVENTDATABASE * data);
 	};
 	static EVENT EventSystem;
 
@@ -82,6 +82,16 @@ public:
 		,state(_state)
 		,x(_x)
 		,y(_y)
+	{}
+};
+
+class NestedEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+{
+public:
+	OGLESYSTEMS::EVENT::EVENTDATABASE * eventData; 
+
+	NestedEventData(OGLESYSTEMS::EVENT::EVENTDATABASE * _eventData)
+		:eventData(_eventData)
 	{}
 };
 

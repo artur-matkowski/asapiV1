@@ -14,7 +14,7 @@ public:
 
 	void Init(GameObject &);
 
-	void Update(GameObject &, float deltaTime);
+	void Update(float deltaTime);
 };
 
 #endif

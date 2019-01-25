@@ -2,6 +2,7 @@
 #define H_TOGGLE
 #include "GameObject.hpp"
 #include "morph.hpp"
+#include "OGLE.hpp"
 
 class Toggle: public ComponentBase
 {
@@ -15,7 +16,11 @@ public:
 
 	void Init(GameObject &);
 
-	void Update(GameObject &, float deltaTime);
+	void Update(float deltaTime);
+
+	void Flip();
+
+	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
 };
 
 #endif

@@ -1,27 +1,39 @@
 #ifndef H_COLIDER
 #define H_COLIDER
-#include "OGLE.hpp"
+#include "GameObject.hpp"
 
 class Colider : public ComponentBase
 {
-	typedef void (*eventFunc)(OGLESYSTEMS::EVENT::EVENTDATABASE &, void* target);
-
-	std::map<eEventType, vector<pair<eventFunc, void*>>> eventMap;
-
+protected:	
+	Vector2f World2ScreenSpace(const Vector3f &);
 public:
 	ComponentType ComponentTypeID()
 	{
 		return COLIDER;
 	}
 
-	void Init(GameObject &);
+	virtual void Init(GameObject &);
+	virtual void Update(float deltaTime) {};
 
-	void Update(GameObject &, float deltaTime);
-
-
-	void registerEvent(eEventType et, eventFunc ef, void* target);
-
-	static void ColiverEventInvoker(OGLESYSTEMS::EVENT::EVENTDATABASE & data, void* target);
+	virtual bool IsPointed(float mouseX, float mouseY) = 0;
+	virtual void Render() = 0;
 };
+
+class CircleColider : public Colider
+{
+protected:
+	Vector3f position;
+	float radius;
+	int num_segments;
+public:
+
+	void Init(GameObject &);
+	CircleColider(const Vector3f & _position, const float & _radius);
+
+	bool IsPointed(float mouseX, float mouseY);
+	void Render();
+};
+
+
 
 #endif

@@ -17,7 +17,7 @@ public:
 
 	void Init(GameObject &);
 
-	void Update(GameObject &, float deltaTime);
+	void Update(float deltaTime);
 
 	void SetMorph0(Mesh &);
 	void SetMorph1(Mesh &);

@@ -1,12 +1,12 @@
 #include "morph.hpp"
 
 
-void Morph::Init(GameObject &)
+void Morph::Init(GameObject & _go)
 {
-
+	go = &_go;
 }
 
-void Morph::Update(GameObject &, float deltaTime)
+void Morph::Update(float deltaTime)
 {
 
 }
