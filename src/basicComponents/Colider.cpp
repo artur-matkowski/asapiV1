@@ -3,15 +3,7 @@
 void Colider::Init(GameObject & _go)
 {
 	go = &_go;
-	LOG_DEBUG("><><><><> initializint CircleColider", 0);
 };
-
-void CircleColider::Init(GameObject & _go)
-{
-	go = &_go;
-	LOG_DEBUG("><><><><> initializint CircleColider", 0);
-};
-
 
 Vector2f Colider::World2ScreenSpace(const Vector3f & point)
 {
@@ -37,6 +29,11 @@ Vector2f Colider::World2ScreenSpace(const Vector3f & point)
 	return ret;
 
 }
+
+void CircleColider::Init(GameObject & _go)
+{
+	go = &_go;
+};
 
 CircleColider::CircleColider(const Vector3f & _position, const float & _radius)
 	:position(_position)
@@ -72,6 +69,8 @@ bool CircleColider::IsPointed(float mouseX, float mouseY)
 
 void CircleColider::Render()
 {
+	LOG_DEBUG("position:(%.3f : %.3f", position.x, position.y);
+
 	glBegin(GL_LINE_LOOP);
     for(int ii = 0; ii < num_segments; ii++)
     {
@@ -84,4 +83,102 @@ void CircleColider::Render()
 
     }
     glEnd();
+}
+
+
+void BoxColider::Init(GameObject & _go)
+{
+	go = &_go;
+};
+
+BoxColider::BoxColider(const Vector3f & _boxOrigin, const Vector3f & _boxEnd, const float & _boxWidth)
+{
+	boxOrigin = _boxOrigin;
+	boxEnd = _boxEnd;
+	boxWidth = _boxWidth;
+}
+
+bool BoxColider::IsPointed(float mouseX, float mouseY)
+{
+	return false;
+}
+void BoxColider::Render()
+{
+	Vector2f p0 = Vector2f(boxOrigin.x, boxOrigin.y);
+	Vector2f p1 = Vector2f(boxEnd.x, boxEnd.y);
+
+	Vector2f diff = p0 - p1;
+
+	Vector2f c1;
+	Vector2f c2;
+	Vector2f c3;
+	Vector2f c4;
+
+
+	if(diff.y == 0)
+	{
+		c2 = c1 = p0;
+		c3 = c4 = p1;
+
+		c3.y = c1.y += boxWidth;
+		c4.y = c2.y -= boxWidth;
+	}
+	else
+	{
+
+		double a = (p0.y - p1.y) / (p0.x - p1.x);
+		double b = p1.y - a * p1.x;
+		double r = boxWidth;
+
+		//////////////////////////
+
+		double b1 = p0.y + 1/a*p0.x;
+		double a1 = - 1/a;
+
+
+		//////////////////////////
+		double _a = 1.0 + a1*a1;
+		double _b = -2*p0.x + 2*a1*b1 - 2*a1*p0.y;
+		double _c = p0.x*p0.x + b1*b1 - 2*b1*p0.y + p0.y*p0.y - r*r;
+
+
+		double sqrtDelta = sqrt(_b*_b - 4*_a*_c);
+
+		double x1 = (-_b + sqrtDelta) / (2*_a);
+		double x2 = (-_b - sqrtDelta) / (2*_a);
+
+		double y1 = a1 * x1 + b1;
+		double y2 = a1 * x2 + b1;
+
+		Vector2f c1 = Vector2f(x1,y1);
+		Vector2f c2 = Vector2f(x2,y2);
+		Vector2f c3 = c1 - diff;
+		Vector2f c4 = c2 - diff;
+
+		LOG_DEBUG("boxOrigin:(%.3f : %.3f : %.3f", boxOrigin.x, boxOrigin.y, boxOrigin.z);
+		LOG_DEBUG("boxEnd:(%.3f : %.3f : %.3f", boxEnd.x, boxEnd.y, boxEnd.z);
+
+		LOG_DEBUG("p0:(%.3f : %.3f", p0.x, p0.y);
+		LOG_DEBUG("p1:(%.3f : %.3f", p1.x, p1.y);
+		LOG_DEBUG("diff:(%.3f : %.3f", diff.x, diff.y);
+		
+		LOG_DEBUG("a:%f  b:%f  r:%f  sqrtDelta:%f", a, b, r, sqrtDelta);
+		LOG_DEBUG("_a:%f _b:%f _c:%f", _a, _b, _c);
+	}
+
+	LOG_DEBUG("c1: %f/%f", c1.x, c1.y);
+	LOG_DEBUG("c2: %f/%f", c2.x, c2.y);
+	LOG_DEBUG("c3: %f/%f", c3.x, c3.y);
+	LOG_DEBUG("c4: %f/%f", c4.x, c4.y);
+
+	glBegin(GL_LINE_LOOP);
+
+    glVertex2f(c1.x, c1.y);
+    glVertex2f(c2.x, c2.y);
+    glVertex2f(c4.x, c4.y);
+	glVertex2f(c3.x, c3.y);
+    
+    
+    glEnd();
+
 }

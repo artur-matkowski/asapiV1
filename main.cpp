@@ -39,7 +39,8 @@ int main(int argc, char** argv) {
 
 	GameObject* ToggleRoot = new GameObject("ToggleRoot");
 	ToggleRoot->AddComponent(new Toggle());
-	ToggleRoot->AddComponent(new CircleColider(Vector3f(64.0, 32.0, 0.0), 30));
+	//ToggleRoot->AddComponent(new CircleColider(Vector3f(64.0, 32.0, 0.0), 30));
+	ToggleRoot->AddComponent(new BoxColider(Vector3f(0.0, 32.0, 0.0), Vector3f(128.0, 32.0, 0.0), 30));
 	ToggleRoot->GetTransformation().Move2DBy(Vector2f(500.0f, 0.0f));
 
 	GameObject* ToggleRoot2 = new GameObject("ToggleRoot2");

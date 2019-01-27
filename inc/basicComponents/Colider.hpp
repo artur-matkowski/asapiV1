@@ -26,9 +26,22 @@ protected:
 	float radius;
 	int num_segments;
 public:
-
 	void Init(GameObject &);
 	CircleColider(const Vector3f & _position, const float & _radius);
+
+	bool IsPointed(float mouseX, float mouseY);
+	void Render();
+};
+
+class BoxColider : public Colider
+{
+protected:
+	Vector3f boxOrigin;
+	Vector3f boxEnd;
+	float boxWidth;
+public:
+	void Init(GameObject &);
+	BoxColider(const Vector3f & boxOrigin, const Vector3f & boxEnd, const float & boxWidth);
 
 	bool IsPointed(float mouseX, float mouseY);
 	void Render();
