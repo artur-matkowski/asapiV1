@@ -61,12 +61,17 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	if(data->state == GLUT_DOWN)
 	{
 		Colider* colider = (Colider*)_this->go->GetColider();
+		LOG_DEBUG("path: %s", _this->go->getPath().c_str());
 		bool isPointed = colider->IsPointed((float)data->x, (float)data->y);
 
 		if(isPointed)
 		{
-			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+			LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 			_this->Flip();
+		}
+		else
+		{
+			LOG_DEBUG("togle mouse clicked event outside x:%d y:%d", data->x, data->y);
 		}
 	}
 

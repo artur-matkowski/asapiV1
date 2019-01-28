@@ -4,6 +4,14 @@
 		"selected_items":
 		[
 			[
+				"mouse",
+				"mouseY"
+			],
+			[
+				"box",
+				"boxOrigin"
+			],
+			[
 				"sqrt",
 				"sqrtDelta"
 			],
@@ -14,10 +22,6 @@
 			[
 				"Vec",
 				"Vector2f"
-			],
-			[
-				"box",
-				"_boxWidth"
 			],
 			[
 				"on",
@@ -144,19 +148,19 @@
 	"buffers":
 	[
 		{
-			"file": "inc/basicComponents/Colider.hpp",
+			"file": "src/basicComponents/Colider.cpp",
 			"settings":
 			{
-				"buffer_size": 965,
+				"buffer_size": 4456,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/basicComponents/Colider.cpp",
+			"file": "src/basicComponents/Toggle.cpp",
 			"settings":
 			{
-				"buffer_size": 3393,
+				"buffer_size": 1864,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
@@ -165,7 +169,7 @@
 			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 1372,
+				"buffer_size": 1376,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
@@ -231,6 +235,7 @@
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/OGLTE/inc/basicComponents/Colider.hpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/main.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/inc/basicComponents/morph.hpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/morph.cpp",
@@ -357,8 +362,7 @@
 		"/home/artur/Szablony/makefile",
 		"/home/artur/UdpInput.c",
 		"/home/artur/Pobrane/Crazy4TV.com - American.Gods.Season.1.S01.720p.WEBRip.x265.HEVC.Crazy4ad/Read Me.txt",
-		"/home/artur/GLE/makefile",
-		"/home/artur/PSB/UdpSenderTest.c"
+		"/home/artur/GLE/makefile"
 	],
 	"find":
 	{
@@ -429,59 +433,29 @@
 	"groups":
 	[
 		{
-			"selected": 0,
+			"sheets":
+			[
+			]
+		},
+		{
+			"selected": 1,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "inc/basicComponents/Colider.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 965,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								670,
-								670
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 270.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"type": "text"
-				}
-			]
-		},
-		{
-			"selected": 0,
-			"sheets":
-			[
-				{
-					"buffer": 1,
 					"file": "src/basicComponents/Colider.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3393,
+						"buffer_size": 4456,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2709,
-								2709
+								2438,
+								2421
 							]
 						],
 						"settings":
@@ -490,7 +464,36 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 1675.0,
+						"translation.y": 945.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "src/basicComponents/Toggle.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1864,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1666,
+								1666
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 630.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
@@ -502,15 +505,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1372,
+						"buffer_size": 1376,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1032,
-								1032
+								1116,
+								1116
 							]
 						],
 						"settings":
@@ -518,11 +521,11 @@
 							"syntax": "Packages/C++/C++.sublime-syntax",
 							"translate_tabs_to_spaces": false
 						},
-						"translation.x": 266.0,
-						"translation.y": 270.0,
+						"translation.x": 0.0,
+						"translation.y": 360.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 2,
+					"stack_index": 1,
 					"type": "text"
 				}
 			]
@@ -556,7 +559,7 @@
 		"cols":
 		[
 			0.0,
-			0.502007961597,
+			0.136656332094,
 			1.0
 		],
 		"rows":
