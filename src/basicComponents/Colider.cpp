@@ -1,4 +1,5 @@
 #include "Colider.hpp"
+#include "OGLE.hpp"
 
 void Colider::Init(GameObject & _go)
 {
@@ -23,8 +24,8 @@ Vector2f Colider::World2ScreenSpace(const Vector3f & point)
 	ret.y /= d;
 	//ret.z /= d;
 
-	ret.x = (1.0 + ret.x) * 512.0;
-	ret.y = (1.0 - ret.y) * 300.0;
+	ret.x = (1.0 + ret.x) * OGLESYSTEMS::getRenderer()->GetWidth() * 0.5;
+	ret.y = (1.0 - ret.y) * OGLESYSTEMS::getRenderer()->GetHeight() * 0.5;
 
 	return ret;
 
@@ -52,7 +53,7 @@ bool CircleColider::IsPointed(float mouseX, float mouseY)
 
 	Vector2f mouse = Vector2f(mouseX, mouseY);
 	Vector2f point = World2ScreenSpace(position);
-	LOG_DEBUG("point:%.3f : %.3f", point.x, point.y);
+	//LOG_DEBUG("point:%.3f : %.3f", point.x, point.y);
 
 	glPopMatrix(); 
 
@@ -60,7 +61,7 @@ bool CircleColider::IsPointed(float mouseX, float mouseY)
 
 	float length = sqrt(diff.x * diff.x + diff.y * diff.y);
 
-	LOG_DEBUG("TESTING HIT mouse: %f/%f   position: %f/%f", mouse.x, mouse.y, position.x, position.y);
+	//LOG_DEBUG("TESTING HIT mouse: %f/%f   position: %f/%f", mouse.x, mouse.y, position.x, position.y);
 	//LOG_DEBUG("TESTING HIT diff: %f/%f   length: %f", diff.x, diff.y, length);
 	//LOG_DEBUG("TESTING HIT radius %f", radius);
 
@@ -153,11 +154,11 @@ bool BoxColider::IsPointed(float mouseX, float mouseY)
 
 		verticlyInside = d < boxWidth;
 		horizontalyInside = d0 < dp01 && d1 < dp01;
-		LOG_DEBUG("d0:%.3f d1:%.3f", d0, d1);
+		//LOG_DEBUG("d0:%.3f d1:%.3f", d0, d1);
 	}
 
 
-	LOG_DEBUG("p0.x:%.3f y:%.3f", p0.x, p0.y);
+	//LOG_DEBUG("p0.x:%.3f y:%.3f", p0.x, p0.y);
 	//LOG_DEBUG("boxOrigin.x:%.3f y:%.3f", boxOrigin.x, boxOrigin.y);
 
 	return verticlyInside && horizontalyInside;

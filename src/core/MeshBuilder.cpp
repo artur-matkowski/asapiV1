@@ -147,10 +147,27 @@ bool TrapezoidBuilder::Build()
 	return true;
 }
 
-FlatMesh::FlatMesh(float width, float height)
+FlatMesh::FlatMesh(float width, float height, float startX, float startY)
 {
 	_width = width;
 	_height = height;
+	_startX = startX;
+	_startY = startY;
+
+	_UVstartX = 0.0;
+	_UVstartY = 0.0;
+
+	_UVstopX = 1.0;
+	_UVstopY = 1.0;
+}
+
+void FlatMesh::OverrideUvTange(float UVstartX, float UVstartY, float UVstopX, float UVstopY)
+{
+	_UVstartX = UVstartX;
+	_UVstartY = UVstartY;
+
+	_UVstopX = UVstopX;
+	_UVstopY = UVstopY;
 }
 
 bool FlatMesh::Build()
@@ -158,10 +175,10 @@ bool FlatMesh::Build()
 	{
 		Vector3f tmp[] = 
 		{
-			Vector3f(0.0, 0.0, 0.0),		// 0
-			Vector3f(_width, 0.0, 0.0),		// 1
+			Vector3f(_startX, _startY, 0.0),		// 0
+			Vector3f(_width, _startY, 0.0),		// 1
 			Vector3f(_width, _height, 0.0),	// 2
-			Vector3f(0.0, _height, 0.0),	// 3
+			Vector3f(_startX, _height, 0.0),	// 3
 		};
 
 		*Vertecies = new Vector3f[4];
@@ -186,10 +203,10 @@ bool FlatMesh::Build()
 	{
 		Vector2f tmp[] = 
 		{
-			Vector2f(0.0f, 1.0f),		// 0
-			Vector2f(1.0f, 1.0f),		// 1
-			Vector2f(1.0f, 0.0f),		// 2
-			Vector2f(0.0f, 0.0f),		// 3
+			Vector2f(_UVstartX, _UVstopY),		// 0
+			Vector2f(_UVstopX, _UVstopY),		// 1
+			Vector2f(_UVstopX, _UVstartY),		// 2
+			Vector2f(_UVstartX, _UVstartY),		// 3
 		};
 		
 		*UVs = new Vector2f[4];

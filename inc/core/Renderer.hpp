@@ -13,6 +13,21 @@ public:
 	void Render3D(GameObject & go);
 
 	void Render2D(GameObject & go);
+
+	float GetWidth()
+	{
+		return m_width;
+	}
+	float GetHeight()
+	{
+		return m_height;
+	}
+
+	void setResolution(float width, float height)
+	{
+		m_width = width;
+		m_height = height;
+	}
 };
 
 #endif

@@ -32,6 +32,7 @@ class OGLESYSTEMS
 private:
 	GameObject root3D, root2D;
 	std::chrono::time_point<std::chrono::system_clock> timeStamp;
+	Renderer* renderer = 0;
 
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();
@@ -47,6 +48,8 @@ public:
 	static void pushNodeTo3DHierarchy(GameObject* go);
 
 	static void start(int miliseconds);
+
+	static Renderer* getRenderer();
 
 ///////////////////////SYSTEMS///////////////////////
 ///////////////////////EVENT///////////////////////

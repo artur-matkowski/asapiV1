@@ -66,12 +66,12 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 		if(isPointed)
 		{
-			LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 			_this->Flip();
 		}
 		else
 		{
-			LOG_DEBUG("togle mouse clicked event outside x:%d y:%d", data->x, data->y);
+			//LOG_DEBUG("togle mouse clicked event outside x:%d y:%d", data->x, data->y);
 		}
 	}
 

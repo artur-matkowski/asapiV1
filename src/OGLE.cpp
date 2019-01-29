@@ -10,6 +10,7 @@ void OGLESYSTEMS::initRendering() {
 	glEnable(GL_LIGHT0);
 	glEnable(GL_NORMALIZE);
 	glEnable(GL_COLOR_MATERIAL);
+
 }
 
 
@@ -18,13 +19,12 @@ void OGLESYSTEMS::drawScene() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
 
-	Renderer r(1024 , 600);
 	glEnable(GL_DEPTH_TEST);
 
-	r.Render3D(OGLESYSTEMS::getobj().root3D);
+	OGLESYSTEMS::getobj().renderer->Render3D(OGLESYSTEMS::getobj().root3D);
 
 	glDisable(GL_DEPTH_TEST);
-	r.Render2D(OGLESYSTEMS::getobj().root2D);
+	OGLESYSTEMS::getobj().renderer->Render2D(OGLESYSTEMS::getobj().root2D);
 
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
@@ -58,6 +58,9 @@ void handleResize(int w, int h) {
 				   (double)w / (double)h, //The width-to-height ratio
 				   1.0,                   //The near z clipping coordinate
 				   200.0);  
+
+
+	OGLESYSTEMS::getRenderer()->setResolution(w, h);
 }
 
 void handleKeypress(unsigned char key, int x, int y)
@@ -88,6 +91,10 @@ void mouseDragMove(int x, int y)
 	//LOG_DEBUG("mouse drag move", 0);
 }
 
+Renderer* OGLESYSTEMS::getRenderer()
+{
+	return getobj().renderer;
+}
 
 void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target)
 {
@@ -146,6 +153,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 
 	LOG_DEBUG("OGLE init", 0);
 	
+	OGLESYSTEMS::getobj().renderer = new Renderer(width , height);
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
 {

@@ -4,8 +4,20 @@
 		"selected_items":
 		[
 			[
-				"mouse",
+				"st",
+				"startY"
+			],
+			[
+				"start",
+				"startX"
+			],
+			[
+				"mou",
 				"mouseY"
+			],
+			[
+				"mouse",
+				"mouseX"
 			],
 			[
 				"box",
@@ -148,10 +160,28 @@
 	"buffers":
 	[
 		{
-			"file": "src/basicComponents/Colider.cpp",
+			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 4456,
+				"buffer_size": 1376,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/MeshBuilder.cpp",
+			"settings":
+			{
+				"buffer_size": 5837,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/core/MeshBuilder.hpp",
+			"settings":
+			{
+				"buffer_size": 1801,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
@@ -160,16 +190,7 @@
 			"file": "src/basicComponents/Toggle.cpp",
 			"settings":
 			{
-				"buffer_size": 1864,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "main.cpp",
-			"settings":
-			{
-				"buffer_size": 1376,
+				"buffer_size": 1919,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
@@ -235,11 +256,13 @@
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/morph.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/inc/basicComponents/Colider.hpp",
+		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/Colider.cpp",
+		"/home/artur/Dokumenty/projekty/OGLTE/src/core/Renderer.cpp",
+		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/main.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/inc/basicComponents/morph.hpp",
-		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/morph.cpp",
-		"/home/artur/Dokumenty/projekty/OGLTE/src/basicComponents/Colider.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/src/OGLE.cpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/inc/OGLE.hpp",
 		"/home/artur/Dokumenty/projekty/OGLTE/inc/basicComponents/Gauge.hpp",
@@ -360,9 +383,7 @@
 		"/home/artur/.bashrc",
 		"/home/artur/.conky/conkyhdd",
 		"/home/artur/Szablony/makefile",
-		"/home/artur/UdpInput.c",
-		"/home/artur/Pobrane/Crazy4TV.com - American.Gods.Season.1.S01.720p.WEBRip.x265.HEVC.Crazy4ad/Read Me.txt",
-		"/home/artur/GLE/makefile"
+		"/home/artur/UdpInput.c"
 	],
 	"find":
 	{
@@ -443,64 +464,6 @@
 			[
 				{
 					"buffer": 0,
-					"file": "src/basicComponents/Colider.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 4456,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								2438,
-								2421
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 945.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "src/basicComponents/Toggle.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1864,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								1666,
-								1666
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 630.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
 					"file": "main.cpp",
 					"semi_transient": false,
 					"settings":
@@ -512,8 +475,95 @@
 						"selection":
 						[
 							[
-								1116,
-								1116
+								1038,
+								1038
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 270.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "src/core/MeshBuilder.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 5837,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2497,
+								2497
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 2700.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "inc/core/MeshBuilder.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1801,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1129,
+								1129
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 675.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "src/basicComponents/Toggle.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1919,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								218,
+								218
 							]
 						],
 						"settings":

@@ -24,6 +24,16 @@ using namespace std;
 
 
 
+void OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+{
+	KeyboardEventData * data = (KeyboardEventData*)_data;
+
+	if(data->key == 27)
+	{
+		exit(0);
+	}
+
+}
 
 
 int main(int argc, char** argv) {
@@ -50,6 +60,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot2);
 
 
+	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
 
 
 	OGLESYSTEMS::start(25);
