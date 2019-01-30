@@ -12,12 +12,12 @@ void Morph::Update(float deltaTime)
 }
 
 
-void Morph::SetMorph0(Mesh & mesh)
+void Morph::SetMorph0(const Mesh & mesh)
 {
 	morph0 = mesh;
 }
 
-void Morph::SetMorph1(Mesh & mesh)
+void Morph::SetMorph1(const Mesh & mesh)
 {
 	morph1 = mesh;
 }

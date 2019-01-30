@@ -147,10 +147,10 @@ bool TrapezoidBuilder::Build()
 	return true;
 }
 
-FlatMesh::FlatMesh(float width, float height, float startX, float startY)
+FlatMesh::FlatMesh(float stopX, float stopY, float startX, float startY)
 {
-	_width = width;
-	_height = height;
+	_width = stopX;
+	_height = stopY;
 	_startX = startX;
 	_startY = startY;
 

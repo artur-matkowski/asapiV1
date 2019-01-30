@@ -76,7 +76,7 @@ class FlatMesh : public MeshBuilder
 	float _UVstopX;
 	float _UVstopY;
 public:
-	FlatMesh(float width, float height, float startX = 0.0, float startY = 0.0);
+	FlatMesh(float stopX, float stopY, float startX = 0.0, float startY = 0.0);
 	void OverrideUvTange(float UVstartX, float UVstartY, float UVstopX, float UVstopY);
 	bool Build();
 };

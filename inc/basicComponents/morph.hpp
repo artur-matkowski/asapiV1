@@ -19,8 +19,8 @@ public:
 
 	void Update(float deltaTime);
 
-	void SetMorph0(Mesh &);
-	void SetMorph1(Mesh &);
+	void SetMorph0(const Mesh &);
+	void SetMorph1(const Mesh &);
 	void SetTargetMorph(Mesh *);
 	void DoMorph(float part);
 };

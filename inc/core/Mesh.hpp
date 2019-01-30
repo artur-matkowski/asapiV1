@@ -22,6 +22,7 @@ public:
 	int UVsCount = 0;  //=VerteciesCount
 
 	int * TriangleNormals = 0;
+	int TriangleNormalsCount = 0;
 	int * Triangles = 0;
 	int TrianglesCount = 0;
 
@@ -38,6 +39,8 @@ public:
 	{
 		return MESH;
 	}
+
+	Mesh& operator=(const Mesh& other);
 };
 
 

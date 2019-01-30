@@ -3,7 +3,6 @@
 #include "Gauge.hpp"
 #include "Toggle.hpp"
 
-#define DEBUG
 #include "../C-Logger/inc/LOG.hpp"
 
 #include <iostream>

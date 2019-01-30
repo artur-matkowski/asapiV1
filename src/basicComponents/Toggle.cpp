@@ -1,14 +1,26 @@
 #include "Toggle.hpp"
+#include "morph.hpp"
 
 void Toggle::Init(GameObject & _go)
 {
 	LOG_DEBUG("..................init TOGLE................",0);
+	Texture* tex;
 
 	go = &_go;
 
 	FlatMesh builder(128, 64);
+	FlatMesh minimalOff(128, 64, 96, 0);
+	minimalOff.OverrideUvTange(0.75, 0.0, 1.0, 1.0);
+	FlatMesh minimalOn(32, 64);
+	minimalOn.OverrideUvTange(0.0, 0.0, 0.25, 1.0);
+
 	Mesh* m = new Mesh;
+	Mesh* minOn = new Mesh;
+ 	Mesh* minOff = new Mesh;
 	MeshFactory::Build(m, builder);
+	MeshFactory::Build(minOn, minimalOn);
+	MeshFactory::Build(minOff, minimalOff);
+
 
 	GameObject* goON = new GameObject("togleOn");
 	goON->AddComponent(m);
@@ -18,7 +30,7 @@ void Toggle::Init(GameObject & _go)
 	goON->color = Vector3f(1.0, 1.0, 1.0);
 
 
-	Texture* tex = new Texture("assets/togleOn.png");
+	tex = new Texture("assets/togleOn.png");
 	goON->AddComponent(tex);
 	if(! tex->GetTexture().LoadedOk())
 	{
@@ -28,7 +40,7 @@ void Toggle::Init(GameObject & _go)
 	tex->GetTexture().PrepareTexture();
 
 
-///////////////////////
+	///////////////////////
 
 	GameObject* goOFF = new GameObject("togleOff");
 	goOFF->AddComponent(m);
@@ -49,6 +61,26 @@ void Toggle::Init(GameObject & _go)
 
 	//go.GetTransformation().Move2DTo(Vector2f(256,0));
 
+	///////////////////////
+
+	morphOff = new Morph();
+	go->AddComponent(morphOff);
+	morphOff->SetMorph0(*minOff);
+	morphOff->SetMorph1(*m);
+	morphOff->SetTargetMorph(m);
+
+
+	morphOn = new Morph();
+	go->AddComponent(morphOn);
+	morphOn->SetMorph0(*m);
+	morphOn->SetMorph1(*minOn);
+	morphOn->SetTargetMorph(m);
+	
+
+/*
+	go->GetChild(0)->SetVisible(false);
+	go->GetChild(1)->SetVisible(true);
+*/
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 }
@@ -80,12 +112,37 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 void Toggle::Update(float deltaTime)
 {
+	if(transition > 1.0 && isOn)
+	{
+		transition = 1.0;
+		isMorphing = false;
+	}
+	else if(isOn && isMorphing)
+	{
+		transition += 0.05;
+	}
+
+	if(transition < 0.00 && !isOn)
+	{
+		transition = 0.0;
+		isMorphing = false;
+	}
+	else if(!isOn && isMorphing)
+	{
+		transition -= 0.05;
+	}
+
+	if(isMorphing)
+	{
+		LOG_DEBUG("morphing to %f", transition);
+		morphOff->DoMorph(transition);
+		morphOn->DoMorph(transition);
+	}
 
 }
 
 void Toggle::Flip()
 {
-	go->GetChild(0)->SetVisible(isOn);
-	go->GetChild(1)->SetVisible(!isOn);
 	isOn = !isOn;
+	isMorphing = true;
 }

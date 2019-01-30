@@ -7,7 +7,11 @@
 class Toggle: public ComponentBase
 {
 	Morph morpher4on, morpher4off;
-	bool isOn = true;
+	bool isOn = true, isMorphing = false;
+	float transition = 0.0f;
+
+	Morph* morphOff, *morphOn;
+
 public:
 	ComponentType ComponentTypeID()
 	{

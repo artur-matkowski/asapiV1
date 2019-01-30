@@ -1,4 +1,5 @@
 #include "Mesh.hpp"
+#include "../../C-Logger/inc/LOG.hpp"
 
 #ifdef __APPLE__
 #include <OpenGL/OpenGL.h>
@@ -18,17 +19,57 @@ Mesh::Mesh(const Mesh& m)
 	Normals = new Vector3f[m.NormalsCount];
 	Triangles = new int[m.TrianglesCount];
 	TriangleNormals = new int[m.TrianglesCount];
+	UVs = new Vector2f[m.UVsCount];
 
 	VerteciesCount = m.VerteciesCount;
 	NormalsCount = m.NormalsCount;
 	UVsCount = m.UVsCount;
 	TrianglesCount = m.TrianglesCount;
+	TriangleNormalsCount = m.TriangleNormalsCount;
 
 	memcpy(Vertecies, m.Vertecies, sizeof(Vector3f) * VerteciesCount);
 	memcpy(Normals, m.Normals, sizeof(Vector3f) * NormalsCount);
-	memcpy(UVs, m.UVs, sizeof(Vector2f) * TrianglesCount);
+	memcpy(UVs, m.UVs, sizeof(Vector2f) * UVsCount);
 	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
-	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TrianglesCount);
+	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TriangleNormalsCount);
+}
+
+Mesh& Mesh::operator=(const Mesh& m)
+{
+    if(this->Vertecies!=0)
+		delete this->Vertecies;
+	
+	if(this->Normals!=0)
+		delete this->Normals;
+
+	if(this->Triangles!=0)
+		delete this->Triangles;
+
+
+	Vertecies = new Vector3f[m.VerteciesCount];
+	Normals = new Vector3f[m.NormalsCount];
+	Triangles = new int[m.TrianglesCount];
+	TriangleNormals = new int[m.TrianglesCount];
+	UVs = new Vector2f[m.UVsCount];
+
+	VerteciesCount = m.VerteciesCount;
+	NormalsCount = m.NormalsCount;
+	UVsCount = m.UVsCount;
+	TrianglesCount = m.TrianglesCount;
+	TriangleNormalsCount = m.TriangleNormalsCount;
+
+	memcpy(Vertecies, m.Vertecies, sizeof(Vector3f) * VerteciesCount);
+	memcpy(Normals, m.Normals, sizeof(Vector3f) * NormalsCount);
+	memcpy(UVs, m.UVs, sizeof(Vector2f) * UVsCount);
+	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
+	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TriangleNormalsCount);
+
+
+	LOG_DEBUG("..................copy TOGLE................Mesh::Mesh(const Mesh& m)",0);
+
+
+
+    return *this;
 }
 
 Mesh::~Mesh()
