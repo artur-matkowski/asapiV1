@@ -147,10 +147,25 @@ bool TrapezoidBuilder::Build()
 	return true;
 }
 
-FlatMesh::FlatMesh(float stopX, float stopY, float startX, float startY)
+
+FlatMesh::FlatMesh(float width, float height)
 {
-	_width = stopX;
-	_height = stopY;
+	_stopX = width;
+	_stopY = height;
+	_startX = 0.0;
+	_startY = 0.0;
+
+	_UVstartX = 0.0;
+	_UVstartY = 0.0;
+
+	_UVstopX = 1.0;
+	_UVstopY = 1.0;
+}
+
+FlatMesh::FlatMesh(float startX, float startY, float stopX, float stopY)
+{
+	_stopX = stopX;
+	_stopY = stopY;
 	_startX = startX;
 	_startY = startY;
 
@@ -176,9 +191,9 @@ bool FlatMesh::Build()
 		Vector3f tmp[] = 
 		{
 			Vector3f(_startX, _startY, 0.0),		// 0
-			Vector3f(_width, _startY, 0.0),		// 1
-			Vector3f(_width, _height, 0.0),	// 2
-			Vector3f(_startX, _height, 0.0),	// 3
+			Vector3f(_stopX, _startY, 0.0),		// 1
+			Vector3f(_stopX, _stopY, 0.0),	// 2
+			Vector3f(_startX, _stopY, 0.0),	// 3
 		};
 
 		*Vertecies = new Vector3f[4];

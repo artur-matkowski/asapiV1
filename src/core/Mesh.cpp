@@ -64,11 +64,6 @@ Mesh& Mesh::operator=(const Mesh& m)
 	memcpy(Triangles, m.Triangles, sizeof(int) * TrianglesCount);
 	memcpy(TriangleNormals, m.TriangleNormals, sizeof(int) * TriangleNormalsCount);
 
-
-	LOG_DEBUG("..................copy TOGLE................Mesh::Mesh(const Mesh& m)",0);
-
-
-
     return *this;
 }
 

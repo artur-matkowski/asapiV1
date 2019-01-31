@@ -3,27 +3,33 @@
 
 void Toggle::Init(GameObject & _go)
 {
-	LOG_DEBUG("..................init TOGLE................",0);
 	Texture* tex;
 
 	go = &_go;
 
-	FlatMesh builder(128, 64);
-	FlatMesh minimalOff(128, 64, 96, 0);
-	minimalOff.OverrideUvTange(0.75, 0.0, 1.0, 1.0);
-	FlatMesh minimalOn(32, 64);
-	minimalOn.OverrideUvTange(0.0, 0.0, 0.25, 1.0);
 
-	Mesh* m = new Mesh;
-	Mesh* minOn = new Mesh;
- 	Mesh* minOff = new Mesh;
-	MeshFactory::Build(m, builder);
-	MeshFactory::Build(minOn, minimalOn);
-	MeshFactory::Build(minOff, minimalOff);
+	FlatMesh minimalOff(96, 0, 128, 64);
+	minimalOff.OverrideUvTange(0.75, 0.0, 1.0, 1.0);
+	FlatMesh maximalOff(32, 0, 128, 64);
+	maximalOff.OverrideUvTange(0.25, 0.0, 1.0, 1.0);
+
+	FlatMesh minimalOn(0, 0, 96, 64);
+	minimalOn.OverrideUvTange(0.0, 0.0, 0.75, 1.0);
+	FlatMesh maximalOn(0, 0, 32, 64);
+	maximalOn.OverrideUvTange(0.0, 0.0, 0.25, 1.0);
+
+	Mesh* meshOn = new Mesh;
+	Mesh* meshOff = new Mesh;
+	Mesh* meshOnMin = new Mesh;
+ 	Mesh* meshOffMin = new Mesh;
+	MeshFactory::Build(meshOn, maximalOn);
+	MeshFactory::Build(meshOff, maximalOff);
+	MeshFactory::Build(meshOnMin, minimalOn);
+	MeshFactory::Build(meshOffMin, minimalOff);
 
 
 	GameObject* goON = new GameObject("togleOn");
-	goON->AddComponent(m);
+	goON->AddComponent(meshOn);
 
 	go->AddChild(goON);
 
@@ -43,7 +49,7 @@ void Toggle::Init(GameObject & _go)
 	///////////////////////
 
 	GameObject* goOFF = new GameObject("togleOff");
-	goOFF->AddComponent(m);
+	goOFF->AddComponent(meshOff);
 
 	go->AddChild(goOFF);
 
@@ -65,22 +71,45 @@ void Toggle::Init(GameObject & _go)
 
 	morphOff = new Morph();
 	go->AddComponent(morphOff);
-	morphOff->SetMorph0(*minOff);
-	morphOff->SetMorph1(*m);
-	morphOff->SetTargetMorph(m);
+	morphOff->SetMorph0(*meshOffMin);
+	morphOff->SetMorph1(*meshOff);
+	morphOff->SetTargetMorph(meshOff);
 
 
 	morphOn = new Morph();
 	go->AddComponent(morphOn);
-	morphOn->SetMorph0(*m);
-	morphOn->SetMorph1(*minOn);
-	morphOn->SetTargetMorph(m);
+	morphOn->SetMorph0(*meshOnMin);
+	morphOn->SetMorph1(*meshOn);
+	morphOn->SetTargetMorph(meshOn);
 	
+	//////////////////////////////////////////
 
-/*
-	go->GetChild(0)->SetVisible(false);
+	FlatMesh builder(32, 32);
+
+	knob = new GameObject("toggleKnob");
+ 	Mesh* meshKnob = new Mesh;
+	MeshFactory::Build(meshKnob, builder);
+	knob->AddComponent(meshKnob);
+
+	go->AddChild(knob);
+
+	knob->color = Vector3f(1.0, 1.0, 1.0);
+	knob->GetTransformation().Move2DTo(Vector2f(16,16));
+
+
+	tex = new Texture("assets/knob.png");
+	knob->AddComponent(tex);
+	if(! tex->GetTexture().LoadedOk())
+	{
+		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOn.png");
+		fflush(stderr);
+	}
+	tex->GetTexture().PrepareTexture();
+
+
+	go->GetChild(0)->SetVisible(true);
 	go->GetChild(1)->SetVisible(true);
-*/
+
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 }
@@ -112,6 +141,8 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 void Toggle::Update(float deltaTime)
 {
+	const float tempo = 5.0;
+
 	if(transition > 1.0 && isOn)
 	{
 		transition = 1.0;
@@ -119,7 +150,7 @@ void Toggle::Update(float deltaTime)
 	}
 	else if(isOn && isMorphing)
 	{
-		transition += 0.05;
+		transition += tempo * deltaTime;
 	}
 
 	if(transition < 0.00 && !isOn)
@@ -129,14 +160,18 @@ void Toggle::Update(float deltaTime)
 	}
 	else if(!isOn && isMorphing)
 	{
-		transition -= 0.05;
+		transition -= tempo * deltaTime;
 	}
 
-	if(isMorphing)
+	transition = clamp01(transition);
+
+	if(isMorphing || lastMorph)
 	{
 		LOG_DEBUG("morphing to %f", transition);
 		morphOff->DoMorph(transition);
 		morphOn->DoMorph(transition);
+
+		knob->GetTransformation().Move2DTo(Vector2f(lerp(80,16,transition),16));
 	}
 
 }

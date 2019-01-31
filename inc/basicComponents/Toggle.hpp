@@ -12,6 +12,8 @@ class Toggle: public ComponentBase
 
 	Morph* morphOff, *morphOn;
 
+	GameObject* knob;
+
 public:
 	ComponentType ComponentTypeID()
 	{
