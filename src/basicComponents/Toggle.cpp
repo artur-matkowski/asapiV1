@@ -106,11 +106,6 @@ void Toggle::Init(GameObject & _go)
 	}
 	tex->GetTexture().PrepareTexture();
 
-
-	go->GetChild(0)->SetVisible(true);
-	go->GetChild(1)->SetVisible(true);
-
-
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 }
 
@@ -122,7 +117,7 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	if(data->state == GLUT_DOWN)
 	{
 		Colider* colider = (Colider*)_this->go->GetColider();
-		LOG_DEBUG("path: %s", _this->go->getPath().c_str());
+		//LOG_DEBUG("path: %s", _this->go->getPath().c_str());
 		bool isPointed = colider->IsPointed((float)data->x, (float)data->y);
 
 		if(isPointed)
@@ -142,32 +137,26 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 void Toggle::Update(float deltaTime)
 {
 	const float tempo = 5.0;
+	bool morphing = false;
 
-	if(transition > 1.0 && isOn)
-	{
-		transition = 1.0;
-		isMorphing = false;
-	}
-	else if(isOn && isMorphing)
+	if(transition < 1.0 && isOn)
 	{
 		transition += tempo * deltaTime;
+		morphing = true;
 	}
-
-	if(transition < 0.00 && !isOn)
-	{
-		transition = 0.0;
-		isMorphing = false;
-	}
-	else if(!isOn && isMorphing)
+	else if(transition > 0.0 && !isOn)
 	{
 		transition -= tempo * deltaTime;
+		morphing = true;
 	}
 
-	transition = clamp01(transition);
+	if(transition < 0.0)
+		transition = 0.0;
+	else if(transition > 1.0)
+		transition = 1.0;
 
-	if(isMorphing || lastMorph)
+	if(morphing)
 	{
-		LOG_DEBUG("morphing to %f", transition);
 		morphOff->DoMorph(transition);
 		morphOn->DoMorph(transition);
 
@@ -179,5 +168,5 @@ void Toggle::Update(float deltaTime)
 void Toggle::Flip()
 {
 	isOn = !isOn;
-	isMorphing = true;
+	//LOG_DEBUG("togle state %s", isOn ? "true" : "false");
 }
