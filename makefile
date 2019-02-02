@@ -4,7 +4,7 @@ CC 		 = g++ -std=c++11
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
 CPPFLAGS += -Iinc/core
-CPPFLAGS += -Iinc/basicComponents
+CPPFLAGS += -Iinc/basicComponents -lfreetype -I/usr/include/freetype2
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
@@ -19,7 +19,7 @@ CORESOURCES	= $(shell ls $(CORESRCDIR) | grep cpp)
 BASICCOMPONENTSSRCDIR	 	= src/basicComponents/
 BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
 
-DEPGL = -lGL -lGLU -lpng -lglut -Iglm -lfreetype -I/usr/include/freetype2
+DEPGL = -lGL -lGLU -lpng -lglut -Iglm 
 DEPOBJ = $(DEPGL) Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 

@@ -26,6 +26,34 @@ void OGLESYSTEMS::drawScene() {
 	glDisable(GL_DEPTH_TEST);
 	OGLESYSTEMS::getobj().renderer->Render2D(OGLESYSTEMS::getobj().root2D);
 
+//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);	// Clear Screen And Depth Buffer
+
+	glPushMatrix();
+	glLoadIdentity();					// Reset The Current Modelview Matrix
+	glTranslatef(0.0f,0.0f,-1.0f);				// Move One Unit Into The Screen
+
+	// Blue Text
+	glColor3ub(0,0,0xff);
+
+	// Position The WGL Text On The Screen
+	glRasterPos2f(-0.40f, 0.35f);
+
+	// Here We Print Some Text Using Our FreeType Font
+	// The only really important command is the actual print() call,
+	// but for the sake of making the results a bit more interesting
+	// I have put in some code to rotate and scale the text.
+
+	// Red text
+	glColor3ub(0xff,0,0);
+
+	//glPushMatrix();
+	glLoadIdentity();
+	//glRotatef(cnt1,0,0,1);
+	glScalef(1,1,1);
+	glTranslatef(-180,0,0);
+	freetype::print(OGLESYSTEMS::getobj().our_font, 320, 240, "Active FreeType Text - %.2f", 4.34);
+	glPopMatrix();
+
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
 
@@ -154,6 +182,8 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	LOG_DEBUG("OGLE init", 0);
 	
 	OGLESYSTEMS::getobj().renderer = new Renderer(width , height);
+
+    OGLESYSTEMS::getobj().our_font.init("Test.ttf", 16);
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
 {

@@ -7,6 +7,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "Gauge.hpp"
+#include "Freetype.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -30,9 +31,12 @@ enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTA
 class OGLESYSTEMS
 {
 private:
-	GameObject root3D, root2D;
-	std::chrono::time_point<std::chrono::system_clock> timeStamp;
-	Renderer* renderer = 0;
+	GameObject 				root3D, 
+							root2D;
+	std::chrono::time_point<std::chrono::system_clock> 
+							timeStamp;
+	Renderer* 				renderer = 0;
+	freetype::font_data 	our_font;
 
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();
