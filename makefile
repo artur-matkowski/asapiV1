@@ -19,7 +19,7 @@ CORESOURCES	= $(shell ls $(CORESRCDIR) | grep cpp)
 BASICCOMPONENTSSRCDIR	 	= src/basicComponents/
 BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
 
-DEPGL = -lGL -lGLU -lpng -lglut -Iglm
+DEPGL = -lGL -lGLU -lpng -lglut -Iglm -lfreetype -I/usr/include/freetype2
 DEPOBJ = $(DEPGL) Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
