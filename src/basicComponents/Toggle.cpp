@@ -109,7 +109,11 @@ void Toggle::Init(GameObject & _go)
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 
 
-	Text* text = new Text();
+	TextDS* text = new TextDS();
+	text->setOffset(Vector2f(0,64));
+	text->setFont("Test.ttf", 16);
+	text->setFontDS("Test.ttf", 16);
+	text->setText("Text");
 	go->AddComponent(text);
 }
 

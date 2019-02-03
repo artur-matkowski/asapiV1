@@ -60,24 +60,117 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...) ;
 
 class Text : public ComponentBase
 {
+protected:
+	Vector3f 				color;
+	Vector2f				offset;
 	freetype::font_data 	our_font;
+	char 					text[256];
 
 public:
+	Text()
+	{
+		color = Vector3f(1.0, 1.0, 1.0);
+		offset = Vector2f(0.0, 0.0);
+	}
+
 	ComponentType ComponentTypeID()
 	{
 		return TEXT;
 	}
 
-	void Init(GameObject &)
+	void Init(GameObject & _go)
 	{
-    	our_font.init("Test.ttf", 16);
+		go = &_go;
 	};
+
+
+	void setFont(const char * path, int size)
+	{
+    	our_font.init(path, size);
+	}
+	void setOffset(const Vector2f & _offset)
+	{
+		offset = _offset;
+	}
+	void setColor(const Vector3f & _color)
+	{
+		color = _color;
+	}
+
+	void setText(const char * fmt, ...)
+	{
+		bzero(text, 256);
+
+		va_list		ap;										// Pointer To List Of Arguments
+
+		if (fmt == NULL)									// If There's No Text
+			*text=0;											// Do Nothing
+
+		else {
+		va_start(ap, fmt);									// Parses The String For Variables
+		    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
+		va_end(ap);											// Results Are Stored In Text
+		}
+	}
+
+
 
 	void Update(float deltaTime){};
 
+	virtual void Render()
+	{
+		glScalef(1.0, -1.0, 1.0);	
+		
+		glColor3f(color.x, color.y, color.z);
+		freetype::print(our_font, offset.x, offset.y, text);
+	};
+};
+
+class TextDS : public Text
+{
+protected:
+	Vector3f 				colorDS;
+	Vector2f				offsetDS;
+	freetype::font_data 	our_fontDS;
+
+public:
+	TextDS()
+	{
+		color = Vector3f(1.0, 1.0, 1.0);
+		offset = Vector2f(0.0, 0.0);
+
+
+		colorDS = Vector3f(0.0, 0.0, 0.0);
+		offsetDS = Vector2f(3.0, 3.0);
+	}
+
+	void setFontDS(const char * path, int size)
+	{
+    	our_fontDS.init(path, size);
+	}
+	void setOffsetDS(const Vector2f & _offset)
+	{
+		offsetDS = _offset;
+	}
+	void setColorDS(const Vector3f & _color)
+	{
+		colorDS = _color;
+	}
+
+
+
+	void Update(float deltaTime){};
+
+
 	void Render()
 	{
-		freetype::print(our_font, 0, 64, "Taki sgdfg- %.2f", 4.34);
+		glScalef(1.0, -1.0, 1.0);	
+
+		glColor3f(colorDS.x, colorDS.y, colorDS.z);
+		freetype::print(our_fontDS, offsetDS.x+offset.x, offsetDS.y+offset.y, text);
+
+		glColor3f(color.x, color.y, color.z);
+		freetype::print(our_font, offset.x, offset.y, text);
 	};
 };
 
