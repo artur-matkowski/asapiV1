@@ -1,12 +1,10 @@
+#include "Text.hpp"
+
 /*
 	A quick and simple opengl font library that uses GNU freetype2, written
 	and distributed as part of a tutorial for nehe.gamedev.net.
 	Sven Olsen, 2003
 */
-
-
-//Include our header file.
-#include "Freetype.hpp"
 
 namespace freetype {
 
@@ -112,6 +110,7 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
 	//oriented quite like we would like it to be,
 	//so we need to link the texture to the quad
 	//so that the result will be properly aligned.
+
 	glBegin(GL_QUADS);
 	glTexCoord2d(0,0); glVertex2f(0,bitmap.rows);
 	glTexCoord2d(0,y); glVertex2f(0,0);
@@ -165,6 +164,8 @@ void font_data::init(const char * fname, unsigned int h) {
 	list_base=glGenLists(128);
 	glGenTextures( 128, textures );
 
+
+
 	//This is where we actually create each of the fonts display lists.
 	for(unsigned char i=0;i<128;i++)
 		make_dlist(face,i,list_base,textures);
@@ -211,7 +212,9 @@ inline void pop_projection_matrix() {
 void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 	
 	// We want a coordinate system where things coresponding to window pixels.
-	pushScreenCoordinateMatrix();					
+	//pushScreenCoordinateMatrix();		
+	//glTranslatef(180,-180,5);	
+	glScalef(1.0, -1.0, 1.0);		
 	
 	GLuint font=ft_font.list_base;
 	float h=ft_font.h/.63f;						//We make the height about 1.5* that of
@@ -265,8 +268,6 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 
 	glListBase(font);
 
-	float modelview_matrix[16];	
-	glGetFloatv(GL_MODELVIEW_MATRIX, modelview_matrix);
 
 	//This is where the text display actually happens.
 	//For each line of text we reset the modelview matrix
@@ -279,9 +280,7 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 		
 
 		glPushMatrix();
-		glLoadIdentity();
-		glTranslatef(x,y-h*i,0);
-		glMultMatrixf(modelview_matrix);
+		glTranslatef(x,-y-h*i-h,0);
 
 	//  The commented out raster position stuff can be useful if you need to
 	//  know the length of the text that you are creating.
@@ -305,4 +304,8 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 	pop_projection_matrix();
 }
 
+
+
 }
+
+

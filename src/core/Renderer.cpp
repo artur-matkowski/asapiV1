@@ -1,4 +1,5 @@
 #include "Renderer.hpp"
+#include "Text.hpp"
 
 Renderer::Renderer(float width, float height)
 	:m_height(height)
@@ -218,6 +219,12 @@ void Render2Dgo(GameObject & go)
 		glPushMatrix();
 		Render2Dgo(*go.GetChild(i));
 		glPopMatrix(); 
+	}
+
+	ComponentBase* text = go.GetComponent(TEXT);
+	if(text != 0)
+	{
+		((Text*)text)->Render();
 	}
 
 	glPopMatrix(); 

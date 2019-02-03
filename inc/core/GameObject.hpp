@@ -43,6 +43,7 @@ public:
 	~GameObject();
 
 	void AddComponent(ComponentBase * component);
+	ComponentBase* GetComponent(ComponentType);
 
 	
 

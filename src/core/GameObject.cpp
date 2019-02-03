@@ -40,6 +40,24 @@ void GameObject::AddComponent(ComponentBase * component)
 	Components.push_back(component);
 
 }
+
+ComponentBase* GameObject::GetComponent(ComponentType t)
+{
+	ComponentBase* ret = 0;
+
+	for(int i=0; i<Components.size(); ++i)
+	{
+		if(Components[i]->ComponentTypeID() == t)
+		{
+			ret = Components[i];
+			break;
+		}
+	}
+
+	return ret;
+}
+
+
 void GameObject::SetParent(GameObject * _Parent)
 {
 	if(Parent==0)

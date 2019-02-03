@@ -107,6 +107,10 @@ void Toggle::Init(GameObject & _go)
 	tex->GetTexture().PrepareTexture();
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
+
+
+	Text* text = new Text();
+	go->AddComponent(text);
 }
 
 void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)

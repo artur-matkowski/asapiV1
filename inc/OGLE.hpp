@@ -7,7 +7,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "Gauge.hpp"
-#include "Freetype.hpp"
+#include "Text.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -36,7 +36,6 @@ private:
 	std::chrono::time_point<std::chrono::system_clock> 
 							timeStamp;
 	Renderer* 				renderer = 0;
-	freetype::font_data 	our_font;
 
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();

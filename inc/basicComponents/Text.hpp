@@ -1,5 +1,7 @@
-#ifndef FREE_NEHE_H
-#define FREE_NEHE_H
+#ifndef H_TEXT
+#define H_TEXT
+#include "GameObject.hpp"
+#include "OGLE.hpp"
 
 //FreeType Headers
 #include <ft2build.h>
@@ -55,5 +57,28 @@ struct font_data {
 void print(const font_data &ft_font, float x, float y, const char *fmt, ...) ;
 
 }
+
+class Text : public ComponentBase
+{
+	freetype::font_data 	our_font;
+
+public:
+	ComponentType ComponentTypeID()
+	{
+		return TEXT;
+	}
+
+	void Init(GameObject &)
+	{
+    	our_font.init("Test.ttf", 16);
+	};
+
+	void Update(float deltaTime){};
+
+	void Render()
+	{
+		freetype::print(our_font, 0, 64, "Taki sgdfg- %.2f", 4.34);
+	};
+};
 
 #endif
