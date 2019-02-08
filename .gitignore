@@ -3,3 +3,4 @@ Image/obj/*
 *.out
 Image/*.out
 Logs/*.txt
+*.sublime-*
