@@ -6,6 +6,7 @@
 
 class Toggle: public ComponentBase
 {
+protected:
 	Morph morpher4on, morpher4off;
 	bool isOn = true, isMorphing = false;
 	float transition = 0.0f;

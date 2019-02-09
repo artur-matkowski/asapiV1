@@ -51,7 +51,7 @@ void SetupRefBackground()
 	RefBG->AddComponent(tex);
 	if(! tex->GetTexture().LoadedOk())
 	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOn.png");
+		fprintf(stderr, "\nTexture loading error: %s", "assets/REF.png");
 		fflush(stderr);
 	}
 	tex->GetTexture().PrepareTexture();
@@ -60,11 +60,78 @@ void SetupRefBackground()
 }
 
 
+GameObject* SetupImage(int posX, int posY, int width, int height,const string & name,const string & filename)
+{
+	FlatMesh flatBuilder(width, height);
+	Mesh* mesh = new Mesh;
+	MeshFactory::Build(mesh, flatBuilder);
+
+	GameObject* ImageGo = new GameObject(name);
+	ImageGo->AddComponent(mesh);
+
+	ImageGo->color = Vector3f(1.0, 1.0, 1.0);
+
+	Texture* tex;
+
+	tex = new Texture("assets/GlassPanelAndSliderBG.png");
+	ImageGo->AddComponent(tex);
+	if(! tex->GetTexture().LoadedOk())
+	{
+		string path = "assets/" + filename;
+		fprintf(stderr, "\nTexture loading error: %s", path);
+		fflush(stderr);
+	}
+	tex->GetTexture().PrepareTexture();
+
+	ImageGo->GetTransformation().Move2DTo(Vector2f(posX, posY));
+
+	return ImageGo;
+}
+
+GameObject* SetupGlassPanel(int posX, int posY)
+{
+	FlatMesh flatBuilder(300, 100);
+	Mesh* mesh = new Mesh;
+	MeshFactory::Build(mesh, flatBuilder);
+
+	GameObject* GlassPanelGO = new GameObject("GlassPanel");
+	GlassPanelGO->AddComponent(mesh);
+
+	GlassPanelGO->color = Vector3f(1.0, 1.0, 1.0);
+
+	Texture* tex;
+
+	tex = new Texture("assets/GlassPanelAndSliderBG.png");
+	GlassPanelGO->AddComponent(tex);
+	if(! tex->GetTexture().LoadedOk())
+	{
+		fprintf(stderr, "\nTexture loading error: %s", "assets/GlassPanelAndSliderBG.png");
+		fflush(stderr);
+	}
+	tex->GetTexture().PrepareTexture();
+
+	GlassPanelGO->GetTransformation().Move2DTo(Vector2f(posX, posY));
+
+	return GlassPanelGO;
+}
+
+GameObject* SetupFanPanel(int posX, int posY)
+{
+
+	
+	SetupGlassPanel(0,0);
+	GameObject* glassPanel = SetupImage(0, 0, 300, 100, "GlassPanel", "GlassPanelAndSliderBG.png");
+}
+
+
 int main(int argc, char** argv) {
 
 	OGLESYSTEMS::init(argc, argv, 1024, 600, "OGLE by Artur Matkowski");
 
 	SetupRefBackground();
+
+
+	OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));
 
 	GameObject* GaugeRoot = new GameObject("GaugeRoot");
 	GaugeRoot->AddComponent(new Gauge());
