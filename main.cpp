@@ -34,10 +34,37 @@ void OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
 
 }
 
+void SetupRefBackground()
+{
+	FlatMesh flatBuilder(1024, 600);
+	Mesh* mesh = new Mesh;
+	MeshFactory::Build(mesh, flatBuilder);
+
+	GameObject* RefBG = new GameObject("RefBG");
+	RefBG->AddComponent(mesh);
+
+	RefBG->color = Vector3f(1.0, 1.0, 1.0);
+
+	Texture* tex;
+
+	tex = new Texture("assets/REF.png");
+	RefBG->AddComponent(tex);
+	if(! tex->GetTexture().LoadedOk())
+	{
+		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOn.png");
+		fflush(stderr);
+	}
+	tex->GetTexture().PrepareTexture();
+
+	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
+}
+
 
 int main(int argc, char** argv) {
 
 	OGLESYSTEMS::init(argc, argv, 1024, 600, "OGLE by Artur Matkowski");
+
+	SetupRefBackground();
 
 	GameObject* GaugeRoot = new GameObject("GaugeRoot");
 	GaugeRoot->AddComponent(new Gauge());
