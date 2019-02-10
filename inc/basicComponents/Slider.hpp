@@ -2,7 +2,7 @@
 #define H_SLIDER
 #include "GameObject.hpp"
 #include "morph.hpp"
-#include "OGLE.hpp"
+#include "OgleSystems.hpp"
 
 class Slider: public ComponentBase
 {

@@ -1,7 +1,4 @@
-#include "GameObject.hpp"
-#include "Renderer.hpp"
-#include "Gauge.hpp"
-#include "Toggle.hpp"
+
 
 #include "../C-Logger/inc/LOG.hpp"
 
@@ -10,13 +7,6 @@
 #include <unistd.h>
 #include <libgen.h>
 
-//Include OpenGL header files, so that we can use OpenGL
-#ifdef __APPLE__
-#include <OpenGL/OpenGL.h>
-#include <GLUT/glut.h>
-#else
-#include <GL/glut.h>
-#endif
 #include "OGLE.hpp"
 
 using namespace std;

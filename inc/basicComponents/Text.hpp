@@ -1,7 +1,7 @@
 #ifndef H_TEXT
 #define H_TEXT
 #include "GameObject.hpp"
-#include "OGLE.hpp"
+#include "OgleSystems.hpp"
 
 //FreeType Headers
 #include <ft2build.h>

@@ -148,24 +148,10 @@
 	"buffers":
 	[
 		{
-			"contents": "#include \"GameObject.hpp\"\n#include \"Renderer.hpp\"\n#include \"Gauge.hpp\"\n#include \"Toggle.hpp\"\n\n#include \"../C-Logger/inc/LOG.hpp\"\n\n#include <iostream>\n#include <stdlib.h> //Needed for \"exit\" function\n#include <unistd.h>\n#include <libgen.h>\n\n//Include OpenGL header files, so that we can use OpenGL\n#ifdef __APPLE__\n#include <OpenGL/OpenGL.h>\n#include <GLUT/glut.h>\n#else\n#include <GL/glut.h>\n#endif\n#include \"OGLE.hpp\"\n\nusing namespace std;\n\n\n\nvoid OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)\n{\n	KeyboardEventData * data = (KeyboardEventData*)_data;\n\n	if(data->key == 27)\n	{\n		exit(0);\n	}\n\n}\n\nvoid SetupRefBackground()\n{\n	FlatMesh flatBuilder(1024, 600);\n	Mesh* mesh = new Mesh;\n	MeshFactory::Build(mesh, flatBuilder);\n\n	GameObject* RefBG = new GameObject(\"RefBG\");\n	RefBG->AddComponent(mesh);\n\n	RefBG->color = Vector3f(1.0, 1.0, 1.0);\n\n	Texture* tex;\n\n	tex = new Texture(\"assets/REF.png\");\n	RefBG->AddComponent(tex);\n	if(! tex->GetTexture().LoadedOk())\n	{\n		fprintf(stderr, \"\\nTexture loading error: %s\", \"assets/REF.png\");\n		fflush(stderr);\n	}\n	tex->GetTexture().PrepareTexture();\n\n	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);\n}\n\n\nGameObject* SetupImage(int posX, int posY, int width, int height, string & name, string & filename)\n{\n	FlatMesh flatBuilder(width, height);\n	Mesh* mesh = new Mesh;\n	MeshFactory::Build(mesh, flatBuilder);\n\n	GameObject* ImageGo = new GameObject(name);\n	ImageGo->AddComponent(mesh);\n\n	ImageGo->color = Vector3f(1.0, 1.0, 1.0);\n\n	Texture* tex;\n\n	tex = new Texture(\"assets/GlassPanelAndSliderBG.png\");\n	ImageGo->AddComponent(tex);\n	if(! tex->GetTexture().LoadedOk())\n	{\n		string path = \"assets/\" + filename;\n		fprintf(stderr, \"\\nTexture loading error: %s\", path);\n		fflush(stderr);\n	}\n	tex->GetTexture().PrepareTexture();\n\n	ImageGo->GetTransformation().Move2DTo(Vector2f(posX, posY));\n\n	return ImageGo;\n}\n\nGameObject* SetupGlassPanel(int posX, int posY)\n{\n	FlatMesh flatBuilder(300, 100);\n	Mesh* mesh = new Mesh;\n	MeshFactory::Build(mesh, flatBuilder);\n\n	GameObject* GlassPanelGO = new GameObject(\"GlassPanel\");\n	GlassPanelGO->AddComponent(mesh);\n\n	GlassPanelGO->color = Vector3f(1.0, 1.0, 1.0);\n\n	Texture* tex;\n\n	tex = new Texture(\"assets/GlassPanelAndSliderBG.png\");\n	GlassPanelGO->AddComponent(tex);\n	if(! tex->GetTexture().LoadedOk())\n	{\n		fprintf(stderr, \"\\nTexture loading error: %s\", \"assets/GlassPanelAndSliderBG.png\");\n		fflush(stderr);\n	}\n	tex->GetTexture().PrepareTexture();\n\n	GlassPanelGO->GetTransformation().Move2DTo(Vector2f(posX, posY));\n\n	return GlassPanelGO;\n}\n\nGameObject* SetupFanPanel(int posX, int posY)\n{\n\n	\n	SetupGlassPanel(0,0);\n	GameObject* glassPanel = SetupImage(0, 0, 300, 100, \"GlassPanel\", \"GlassPanelAndSliderBG.png\");\n}\n\n\nint main(int argc, char** argv) {\n\n	OGLESYSTEMS::init(argc, argv, 1024, 600, \"OGLE by Artur Matkowski\");\n\n	SetupRefBackground();\n\n\n	OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));\n\n	GameObject* GaugeRoot = new GameObject(\"GaugeRoot\");\n	GaugeRoot->AddComponent(new Gauge());\n	GaugeRoot->GetTransformation().Move2DBy(Vector2f(800.0f, 300.0f));\n\n	OGLESYSTEMS::pushNodeTo2DHierarchy(GaugeRoot);\n\n\n	GameObject* ToggleRoot = new GameObject(\"ToggleRoot\");\n	ToggleRoot->AddComponent(new Toggle());\n	//ToggleRoot->AddComponent(new CircleColider(Vector3f(64.0, 32.0, 0.0), 30));\n	ToggleRoot->AddComponent(new BoxColider(Vector3f(0.0, 32.0, 0.0), Vector3f(128.0, 32.0, 0.0), 30));\n	ToggleRoot->GetTransformation().Move2DBy(Vector2f(0.0f, 128.0f));\n\n	GameObject* ToggleRoot2 = new GameObject(\"ToggleRoot2\");\n	ToggleRoot2->AddChild(ToggleRoot);\n	//ToggleRoot2->GetTransformation().Rotate2DBy(30.0f);\n\n	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot2);\n\n\n	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);\n\n\n	OGLESYSTEMS::start(25);\n\n	return 0;\n}\n\n\n\n\n\n\n\n\n\n",
 			"file": "main.cpp",
-			"file_size": 3691,
-			"file_write_time": 131941856176441704,
 			"settings":
 			{
-				"buffer_size": 3790,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#ifndef H_SLIDER\n#define H_SLIDER\n#include \"GameObject.hpp\"\n#include \"morph.hpp\"\n#include \"OGLE.hpp\"\n\nclass Slider: public ComponentBase\n{\nprotected:\n	Morph* morpher4fill;\n	float fill = 0.0f;\n\n\n};\n\n#endif",
-			"file": "inc/basicComponents/Slider.hpp",
-			"file_size": 201,
-			"file_write_time": 131941875832773336,
-			"settings":
-			{
-				"buffer_size": 204,
+				"buffer_size": 3550,
 				"line_ending": "Unix"
 			}
 		},
@@ -181,7 +167,7 @@
 			"file": "inc/basicComponents/Text.hpp",
 			"settings":
 			{
-				"buffer_size": 3599,
+				"buffer_size": 3606,
 				"line_ending": "Unix",
 				"name": "#ifndef H_TEXT"
 			}
@@ -195,51 +181,34 @@
 			}
 		},
 		{
-			"file": "src/OGLE.cpp",
+			"file": "inc/core/OgleSystems.hpp",
 			"settings":
 			{
-				"buffer_size": 4371,
+				"buffer_size": 2475,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/core/Renderer.cpp",
+			"file": "src/core/OgleSystems.cpp",
 			"settings":
 			{
-				"buffer_size": 5739,
+				"buffer_size": 4378,
 				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/basicComponents/Text.cpp",
-			"settings":
-			{
-				"buffer_size": 9573,
-				"line_ending": "Unix",
-				"name": "#include \"Text.hpp\""
 			}
 		},
 		{
 			"file": "inc/basicComponents/Toggle.hpp",
 			"settings":
 			{
-				"buffer_size": 521,
+				"buffer_size": 528,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/basicComponents/Toggle.cpp",
+			"file": "inc/OGLE.hpp",
 			"settings":
 			{
-				"buffer_size": 4005,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "makefile",
-			"settings":
-			{
-				"buffer_size": 1805,
+				"buffer_size": 474,
 				"line_ending": "Unix"
 			}
 		}
@@ -295,6 +264,7 @@
 	"expanded_folders":
 	[
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Logs",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core",
@@ -304,14 +274,27 @@
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/OGLE.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
+		"/home/artur/.config/sublime-text-3/Packages/User/Default (Linux).sublime-keymap",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/OgleSystems.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Types.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/makefile",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Toggle.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Text.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Renderer.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/ds18b20/main.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/README",
+		"/home/artur/Dokumenty/projekty/pioart/install",
+		"/home/artur/Dokumenty/projekty/pioart/main.cpp",
 		"/home/artur/mnt/pioart/UdpSocket/inc/Udp.hpp",
 		"/home/artur/mnt/pioart/Events/inc/EventSystem.hpp",
 		"/home/artur/mnt/pioart/CmdDispatcher/main.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Gauge.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/GameObject.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Renderer.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/ComponentBase.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/Freetype.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/MeshBuilder.cpp",
@@ -319,21 +302,17 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/MeshBuilder.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/morph.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Toggle.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/morph.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/GameObject.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Transformation.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Colider.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/OGLE.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/main.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Gauge.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Types.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Renderer.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Physix.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Physix.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/makefile",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh2D.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Mesh2D.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/framework/GameObject.cpp",
@@ -422,16 +401,7 @@
 		"/home/artur/Dokumenty/VirtualBox VMs/KVM_winC/names",
 		"/home/artur/Pobrane/Black Mirror (Channel 4)/Black Mirror (series 1)/Black.Mirror.S01E02.720p.HDTV.x264-TLA.eng.srt",
 		"/home/artur/mnt/index.php",
-		"/home/artur/mnt/OutputState.c",
-		"/home/artur/mnt/common.h",
-		"/home/artur/mnt/common.c",
-		"/home/artur/mnt/panelInput.c",
-		"/home/artur/mnt/VOLoutput.c",
-		"/home/artur/mnt/makefile",
-		"/home/artur/mnt/UdpSenderTest.c",
-		"/home/artur/mnt/UdpInput.c",
-		"/home/artur/mnt/mnt/VOLoutput.c",
-		"/home/artur/mnt/mnt/common.c"
+		"/home/artur/mnt/OutputState.c"
 	],
 	"find":
 	{
@@ -505,7 +475,7 @@
 	"groups":
 	[
 		{
-			"selected": 1,
+			"selected": 0,
 			"sheets":
 			[
 				{
@@ -514,15 +484,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3790,
+						"buffer_size": 3550,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2586,
-								2586
+								191,
+								191
 							]
 						],
 						"settings":
@@ -531,42 +501,14 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 1311.0,
+						"translation.y": 1854.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 6,
+					"stack_index": 4,
 					"type": "text"
 				},
 				{
 					"buffer": 1,
-					"file": "inc/basicComponents/Slider.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 204,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								193,
-								193
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
 					"file": "src/basicComponents/Slider.cpp",
 					"semi_transient": false,
 					"settings":
@@ -590,24 +532,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 4,
+					"stack_index": 6,
 					"type": "text"
 				},
 				{
-					"buffer": 3,
+					"buffer": 2,
 					"file": "inc/basicComponents/Text.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3599,
+						"buffer_size": 3606,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1722,
-								1722
+								82,
+								82
 							]
 						],
 						"settings":
@@ -616,14 +558,14 @@
 							"syntax": "Packages/C++/C++.tmLanguage"
 						},
 						"translation.x": 0.0,
-						"translation.y": 513.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 9,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
-					"buffer": 4,
+					"buffer": 3,
 					"file": "inc/core/GameObject.hpp",
 					"semi_transient": false,
 					"settings":
@@ -654,132 +596,45 @@
 			]
 		},
 		{
-			"selected": 5,
+			"selected": 0,
 			"sheets":
 			[
 				{
+					"buffer": 4,
+					"file": "inc/core/OgleSystems.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2475,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								607,
+								618
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 516.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
 					"buffer": 5,
-					"file": "src/OGLE.cpp",
+					"file": "src/core/OgleSystems.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4371,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 2316.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 10,
-					"type": "text"
-				},
-				{
-					"buffer": 6,
-					"file": "src/core/Renderer.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 5739,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								35,
-								35
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": -0.0,
-						"translation.y": 3247.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 8,
-					"type": "text"
-				},
-				{
-					"buffer": 7,
-					"file": "src/basicComponents/Text.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 9573,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"auto_name": "#include \"Text.hpp\"",
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 18.0,
-						"translation.y": 1157.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 5,
-					"type": "text"
-				},
-				{
-					"buffer": 8,
-					"file": "inc/basicComponents/Toggle.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 521,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								149,
-								149
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 3,
-					"type": "text"
-				},
-				{
-					"buffer": 9,
-					"file": "src/basicComponents/Toggle.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 4005,
+						"buffer_size": 4378,
 						"regions":
 						{
 						},
@@ -803,31 +658,60 @@
 					"type": "text"
 				},
 				{
-					"buffer": 10,
-					"file": "makefile",
-					"semi_transient": true,
+					"buffer": 6,
+					"file": "inc/basicComponents/Toggle.hpp",
+					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1805,
+						"buffer_size": 528,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								52,
-								62
+								81,
+								81
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/Makefile/Makefile.tmLanguage"
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 7,
+					"file": "inc/OGLE.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 474,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
 					"type": "text"
 				}
 			]

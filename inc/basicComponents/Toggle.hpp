@@ -2,7 +2,7 @@
 #define H_TOGGLE
 #include "GameObject.hpp"
 #include "morph.hpp"
-#include "OGLE.hpp"
+#include "OgleSystems.hpp"
 
 class Toggle: public ComponentBase
 {
