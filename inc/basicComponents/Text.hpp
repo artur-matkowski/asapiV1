@@ -3,12 +3,6 @@
 #include "GameObject.hpp"
 #include "OgleSystems.hpp"
 
-//FreeType Headers
-#include <ft2build.h>
-#include <freetype/freetype.h>
-#include <freetype/ftglyph.h>
-#include <freetype/ftoutln.h>
-#include <freetype/fttrigon.h>
 
 //OpenGL Headers 
 #include <GL/gl.h>
@@ -97,21 +91,7 @@ public:
 		color = _color;
 	}
 
-	void setText(const char * fmt, ...)
-	{
-		bzero(text, 256);
-
-		va_list		ap;										// Pointer To List Of Arguments
-
-		if (fmt == NULL)									// If There's No Text
-			*text=0;											// Do Nothing
-
-		else {
-		va_start(ap, fmt);									// Parses The String For Variables
-		    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
-		va_end(ap);											// Results Are Stored In Text
-		}
-	}
+	void setText(const char * fmt, ...);
 
 
 

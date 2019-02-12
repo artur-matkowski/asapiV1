@@ -1,5 +1,7 @@
-OUT		 = $(shell basename $(CURDIR)).out
-CC 		 = g++ -std=c++11
+OUT		  = $(shell basename $(CURDIR))
+EXTENSION = .out
+PREFIX = 
+CC 		  = g++ -std=c++11
 
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
@@ -20,7 +22,7 @@ BASICCOMPONENTSSRCDIR	 	= src/basicComponents/
 BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
 
 DEPGL = -lGL -lGLU -lpng -lglut -Iglm 
-DEPOBJ = $(DEPGL) Image/obj/*
+DEPOBJ = Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
@@ -38,7 +40,7 @@ l:
 	echo $(CORESOURCES) 
 
 $(OUT): $(OBJECTS)
-	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPOBJ) main.cpp 
+	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(OBJECTS) $(DEPGL) $(DEPOBJ) main.cpp 
 
 
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
@@ -73,5 +75,16 @@ install:
 submodules:
 	$(MAKE) -C ../C-Logger
 	$(MAKE) -C Image
+
+lib: CC += -fPIC
+lib: DEPOBJ += -shared
+lib: EXTENSION = .so
+lib: PREFIX = lib
+lib: __Start__
+	cp lib$(OUT).so /usr/local/lib/lib$(OUT).so
+
+libs: CC += -fPIC
+libs: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(SOURCES)
+	ar rcs lib$(OUT).a $(OBJECTS) $(DEPOBJ)
 
 all: submodules __Start__

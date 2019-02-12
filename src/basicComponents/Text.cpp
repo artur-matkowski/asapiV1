@@ -1,4 +1,10 @@
 #include "Text.hpp"
+//FreeType Headers
+#include <ft2build.h>
+#include <freetype/freetype.h>
+#include <freetype/ftglyph.h>
+#include <freetype/ftoutln.h>
+#include <freetype/fttrigon.h>
 
 /*
 	A quick and simple opengl font library that uses GNU freetype2, written
@@ -308,3 +314,18 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 }
 
 
+void Text::setText(const char * fmt, ...)
+	{
+		bzero(text, 256);
+
+		va_list		ap;										// Pointer To List Of Arguments
+
+		if (fmt == NULL)									// If There's No Text
+			*text=0;											// Do Nothing
+
+		else {
+		va_start(ap, fmt);									// Parses The String For Variables
+		    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
+		va_end(ap);											// Results Are Stored In Text
+		}
+	}
