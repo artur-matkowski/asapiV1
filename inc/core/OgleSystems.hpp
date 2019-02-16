@@ -5,10 +5,10 @@
 #include <vector>
 #include <chrono>
 
+#include "Materials.hpp"
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "Gauge.hpp"
-#include "Text.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

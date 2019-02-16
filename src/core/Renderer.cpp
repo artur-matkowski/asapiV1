@@ -1,5 +1,4 @@
 #include "Renderer.hpp"
-#include "Text.hpp"
 
 Renderer::Renderer(float width, float height)
 	:m_height(height)
@@ -165,8 +164,6 @@ void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 
 void Render2Dgo(GameObject & go)
 {
-
-
 	Transformation &transform = go.GetTransformation();
 	Transformation &pivot = go.GetPivotTransformation();
 	Mesh* mesh = (Mesh*)go.GetMesh();
@@ -199,12 +196,6 @@ void Render2Dgo(GameObject & go)
 		glPushMatrix();
 		Render2Dgo(*go.GetChild(i));
 		glPopMatrix(); 
-	}
-
-	ComponentBase* text = go.GetComponent(TEXT);
-	if(text != 0)
-	{
-		((Text*)text)->Render();
 	}
 
 	glPopMatrix(); 

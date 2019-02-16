@@ -9,7 +9,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "Gauge.hpp"
-#include "Text.hpp"
+#include "Materials.hpp"
 #include "Toggle.hpp"
 
 #include <iostream>

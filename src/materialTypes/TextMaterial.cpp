@@ -1,4 +1,5 @@
-#include "Text.hpp"
+#include "TextMaterial.hpp"
+#include "OgleSystems.hpp"
 //FreeType Headers
 #include <ft2build.h>
 #include <freetype/freetype.h>

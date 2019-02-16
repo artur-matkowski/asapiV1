@@ -1,8 +1,7 @@
 #ifndef H_TEXT
 #define H_TEXT
-#include "GameObject.hpp"
-#include "OgleSystems.hpp"
-
+#include "MaterialBase.hpp"
+#include "Types.hpp"
 
 //OpenGL Headers 
 #include <GL/gl.h>
@@ -52,7 +51,7 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...) ;
 
 }
 
-class Text : public ComponentBase
+class Text : public MaterialBase
 {
 protected:
 	Vector3f 				color;
@@ -65,11 +64,6 @@ public:
 	{
 		color = Vector3f(1.0, 1.0, 1.0);
 		offset = Vector2f(0.0, 0.0);
-	}
-
-	ComponentType ComponentTypeID()
-	{
-		return TEXT;
 	}
 
 	void Init(GameObject & _go)
@@ -99,10 +93,12 @@ public:
 
 	virtual void Render()
 	{
+		glPushMatrix();
 		glScalef(1.0, -1.0, 1.0);	
 		
 		glColor3f(color.x, color.y, color.z);
 		freetype::print(our_font, offset.x, offset.y, text);
+		glPopMatrix();
 	};
 };
 
@@ -144,6 +140,7 @@ public:
 
 	void Render()
 	{
+		glPushMatrix();
 		glScalef(1.0, -1.0, 1.0);	
 
 		glColor3f(colorDS.x, colorDS.y, colorDS.z);
@@ -151,6 +148,7 @@ public:
 
 		glColor3f(color.x, color.y, color.z);
 		freetype::print(our_font, offset.x, offset.y, text);
+		glPopMatrix();
 	};
 };
 
