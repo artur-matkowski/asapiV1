@@ -26,91 +26,29 @@ void OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
 
 void SetupRefBackground()
 {
-	FlatMesh flatBuilder(1024, 600);
-	Mesh* mesh = new Mesh;
-	MeshFactory::Build(mesh, flatBuilder);
-
+	
 	GameObject* RefBG = new GameObject("RefBG");
-	RefBG->AddComponent(mesh);
+	RefBG->AddComponent(new TexturedMaterial("assets/REF.png"));
 
 	RefBG->color = Vector3f(1.0, 1.0, 1.0);
 
-	Texture* tex;
-
-	tex = new Texture("assets/REF.png");
-	RefBG->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/REF.png");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
-
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
+	
 }
 
-
-GameObject* SetupImage(int posX, int posY, int width, int height,const string & name,const string & filename)
-{
-	FlatMesh flatBuilder(width, height);
-	Mesh* mesh = new Mesh;
-	MeshFactory::Build(mesh, flatBuilder);
-	string path = "assets/" + filename;
-
-	GameObject* ImageGo = new GameObject(name);
-	ImageGo->AddComponent(mesh);
-
-	ImageGo->color = Vector3f(1.0, 1.0, 1.0);
-
-	Texture* tex;
-
-	tex = new Texture(path);
-	ImageGo->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		
-		fprintf(stderr, "\nTexture loading error: %s", path);
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
-
-	ImageGo->GetTransformation().Move2DTo(Vector2f(posX, posY));
-
-	return ImageGo;
-}
 
 GameObject* SetupGlassPanel(int posX, int posY)
 {
-	FlatMesh flatBuilder(300, 100);
-	Mesh* mesh = new Mesh;
-	MeshFactory::Build(mesh, flatBuilder);
-
 	GameObject* GlassPanelGO = new GameObject("GlassPanel");
-	GlassPanelGO->AddComponent(mesh);
+	GlassPanelGO->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
 
 	GlassPanelGO->color = Vector3f(1.0, 1.0, 1.0);
-
-	Texture* tex;
-
-	tex = new Texture("assets/GlassPanelAndSliderBG.png");
-	GlassPanelGO->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/GlassPanelAndSliderBG.png");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
 
 	GlassPanelGO->GetTransformation().Move2DTo(Vector2f(posX, posY));
 
 	return GlassPanelGO;
 }
 
-GameObject* SetupFanPanel(int posX, int posY)
-{
-	SetupGlassPanel(0,0);
-	GameObject* glassPanel = SetupImage(0, 0, 300, 100, "GlassPanel", "GlassPanelAndSliderBG.png");
-}
 
 
 int main(int argc, char** argv) {
@@ -144,6 +82,7 @@ int main(int argc, char** argv) {
 
 	GameObject* materialTestGo = new GameObject("MaterialGO");
 	materialTestGo->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
+	materialTestGo->color = Vector3f(1.0, 1.0, 1.0);
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 

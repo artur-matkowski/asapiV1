@@ -2,14 +2,13 @@
 #define _H_MESH
 
 #include "Types.hpp"
-#include "ComponentBase.hpp"
 #include "Transformation.hpp"
 #include <iostream>
 #include <string.h>
 
 class MeshFactory;
 
-class Mesh : public ComponentBase
+class Mesh
 {
 public:
 	Vector3f * Vertecies = 0;
@@ -34,11 +33,6 @@ public:
 	~Mesh();
 
 	void Print();
-
-	ComponentType ComponentTypeID()
-	{
-		return MESH;
-	}
 
 	Mesh& operator=(const Mesh& other);
 };

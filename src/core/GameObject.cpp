@@ -42,7 +42,6 @@ void GameObject::AddComponent(ComponentBase * component)
 	}
 
 	Components.push_back(component);
-
 }
 
 ComponentBase* GameObject::GetComponent(ComponentType t)
@@ -114,15 +113,16 @@ void GameObject::Update(float deltaTime)
 
 void GameObject::Init()
 {
+	for(int i=0; i<Components.size(); ++i)
+	{
+		Components[i]->Init(*this);
+	}
+
 	for(int i=0; i<Children.size(); ++i)
 	{
 		Children[i]->Init();
 	}
 
-	for(int i=0; i<Components.size(); ++i)
-	{
-		Components[i]->Init(*this);
-	}
 }
 
 

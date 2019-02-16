@@ -13,6 +13,7 @@ Texture::Texture(std::string filename)
 	{
 		ImageConstructor* imgConstructor = new pngConstructor(filename);
 	    texture = new Image(ImageBuilder::BuildImage(imgConstructor));
+		texture->PrepareTexture();
 	    delete imgConstructor;
 	    filename2LoadedTextureMap[filename] = texture;
 	    filename2LoadedTextureCopiesCounter[path] = 0;
@@ -23,6 +24,7 @@ Texture::Texture(std::string filename)
 	}
 
 	filename2LoadedTextureCopiesCounter[path]++;
+
 }
 
 Texture::~Texture()

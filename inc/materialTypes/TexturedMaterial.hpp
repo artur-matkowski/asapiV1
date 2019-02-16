@@ -12,6 +12,7 @@ public:
 	TexturedMaterial(const char* assetPath);
 	~TexturedMaterial();
 
+	void Init(GameObject & _go){ go = &_go; };
 
 	virtual void Render();
 };

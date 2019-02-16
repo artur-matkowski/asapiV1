@@ -4,27 +4,28 @@
 
 GameObject* CreateGO(float width, float height, std::string pngFilename, GameObject * parent, string name)
 {
+	/*
 	FlatMesh builder(width, height);
 	Mesh* m = new Mesh;
 	MeshFactory::Build(m, builder);
-
+*/
 	GameObject* gui = new GameObject(name);
-	gui->AddComponent(m);
+	//gui->AddComponent(m);
 
 	parent->AddChild(gui);
 
 	gui->color = Vector3f(1.0, 1.0, 1.0);
 
 
-	Texture* tex = new Texture(pngFilename);
-	gui->AddComponent(tex);
+	//Texture* tex = new Texture(pngFilename);
+	gui->AddComponent(new TexturedMaterial(pngFilename.c_str()));
+	/*
 	if(! tex->GetTexture().LoadedOk())
 	{
 		fprintf(stderr, "\nTexture loading error: %s", pngFilename.c_str());
 		fflush(stderr);
 	}
-	tex->GetTexture().PrepareTexture();
-
+*/
 	return gui;
 }
 

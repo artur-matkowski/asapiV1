@@ -7,8 +7,6 @@
 
 Image pngConstructor::CunstructImageObject()
 {
-    LOG_DEBUG("Starting pngConstructor", 0);
-
 	png_structp png_ptr;
     png_infop info_ptr;
     unsigned int sig_read = 0;

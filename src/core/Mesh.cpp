@@ -77,6 +77,12 @@ Mesh::~Mesh()
 
 	if(this->Triangles!=0)
 		delete this->Triangles;
+
+	if(this->TriangleNormals!=0)
+		delete this->TriangleNormals;
+
+	if(this->UVs!=0)
+		delete this->UVs;
 }
 
 void Mesh::Print()

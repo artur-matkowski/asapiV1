@@ -1,5 +1,6 @@
 #include "Toggle.hpp"
 #include "morph.hpp"
+#include "Materials.hpp"
 
 void Toggle::Init(GameObject & _go)
 {
@@ -20,95 +21,50 @@ void Toggle::Init(GameObject & _go)
 
 	Mesh* meshOn = new Mesh;
 	Mesh* meshOff = new Mesh;
-	Mesh* meshOnMin = new Mesh;
- 	Mesh* meshOffMin = new Mesh;
+	Mesh meshOnMin;
+ 	Mesh meshOffMin;
 	MeshFactory::Build(meshOn, maximalOn);
 	MeshFactory::Build(meshOff, maximalOff);
-	MeshFactory::Build(meshOnMin, minimalOn);
-	MeshFactory::Build(meshOffMin, minimalOff);
+	MeshFactory::Build(&meshOnMin, minimalOn);
+	MeshFactory::Build(&meshOffMin, minimalOff);
 
 
 	GameObject* goON = new GameObject("togleOn");
-	goON->AddComponent(meshOn);
+	GameObject* goOFF = new GameObject("togleOff");
+	knob = new GameObject("toggleKnob");
 
 	go->AddChild(goON);
+	go->AddChild(goOFF);
+	go->AddChild(knob);
+
+	goON->AddComponent(new TexturedMeshMaterial("assets/togleOn.png", meshOn));
+	goOFF->AddComponent(new TexturedMeshMaterial("assets/togleOff.png", meshOff));
+	knob->AddComponent(new TexturedMaterial("assets/knob.png"));
 
 	goON->color = Vector3f(1.0, 1.0, 1.0);
-
-
-	tex = new Texture("assets/togleOn.png");
-	goON->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOn.png");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
-
-
-	///////////////////////
-
-	GameObject* goOFF = new GameObject("togleOff");
-	goOFF->AddComponent(meshOff);
-
-	go->AddChild(goOFF);
-
 	goOFF->color = Vector3f(1.0, 1.0, 1.0);
+	knob->color = Vector3f(1.0, 1.0, 1.0);
 
-
-	tex = new Texture("assets/togleOff.png");
-	goOFF->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOff.png");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
-
-	//go.GetTransformation().Move2DTo(Vector2f(256,0));
 
 	///////////////////////
 
 	morphOff = new Morph();
 	go->AddComponent(morphOff);
-	morphOff->SetMorph0(*meshOffMin);
+	morphOff->SetMorph0(meshOffMin);
 	morphOff->SetMorph1(*meshOff);
 	morphOff->SetTargetMorph(meshOff);
 
 
 	morphOn = new Morph();
 	go->AddComponent(morphOn);
-	morphOn->SetMorph0(*meshOnMin);
+	morphOn->SetMorph0(meshOnMin);
 	morphOn->SetMorph1(*meshOn);
 	morphOn->SetTargetMorph(meshOn);
 	
-	//////////////////////////////////////////
-
-	FlatMesh builder(32, 32);
-
-	knob = new GameObject("toggleKnob");
- 	Mesh* meshKnob = new Mesh;
-	MeshFactory::Build(meshKnob, builder);
-	knob->AddComponent(meshKnob);
-
-	go->AddChild(knob);
-
-	knob->color = Vector3f(1.0, 1.0, 1.0);
-	knob->GetTransformation().Move2DTo(Vector2f(16,16));
-
-
-	tex = new Texture("assets/knob.png");
-	knob->AddComponent(tex);
-	if(! tex->GetTexture().LoadedOk())
-	{
-		fprintf(stderr, "\nTexture loading error: %s", "assets/togleOn.png");
-		fflush(stderr);
-	}
-	tex->GetTexture().PrepareTexture();
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 
-
+/////////////////////////////////////
 	TextDS* text = new TextDS();
 	text->setOffset(Vector2f(0,64));
 	text->setFont("Test.ttf", 16);
