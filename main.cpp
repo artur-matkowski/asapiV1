@@ -55,6 +55,7 @@ GameObject* SetupImage(int posX, int posY, int width, int height,const string & 
 	FlatMesh flatBuilder(width, height);
 	Mesh* mesh = new Mesh;
 	MeshFactory::Build(mesh, flatBuilder);
+	string path = "assets/" + filename;
 
 	GameObject* ImageGo = new GameObject(name);
 	ImageGo->AddComponent(mesh);
@@ -63,11 +64,11 @@ GameObject* SetupImage(int posX, int posY, int width, int height,const string & 
 
 	Texture* tex;
 
-	tex = new Texture("assets/GlassPanelAndSliderBG.png");
+	tex = new Texture(path);
 	ImageGo->AddComponent(tex);
 	if(! tex->GetTexture().LoadedOk())
 	{
-		string path = "assets/" + filename;
+		
 		fprintf(stderr, "\nTexture loading error: %s", path);
 		fflush(stderr);
 	}
@@ -107,8 +108,6 @@ GameObject* SetupGlassPanel(int posX, int posY)
 
 GameObject* SetupFanPanel(int posX, int posY)
 {
-
-	
 	SetupGlassPanel(0,0);
 	GameObject* glassPanel = SetupImage(0, 0, 300, 100, "GlassPanel", "GlassPanelAndSliderBG.png");
 }
@@ -141,6 +140,12 @@ int main(int argc, char** argv) {
 	//ToggleRoot2->GetTransformation().Rotate2DBy(30.0f);
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot2);
+
+
+	GameObject* materialTestGo = new GameObject("MaterialGO");
+	materialTestGo->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
+
+	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 
 
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);

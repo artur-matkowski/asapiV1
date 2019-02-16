@@ -6,7 +6,7 @@ GameObject::GameObject(string _name)
 	:name(_name)
 	,Parent(0)
 {
-	LOG_DEBUG("created GO: %s", getPath().c_str());
+	//LOG_DEBUG("created GO: %s", getPath().c_str());
 }
 
 GameObject::~GameObject()
@@ -35,6 +35,10 @@ void GameObject::AddComponent(ComponentBase * component)
 	else if(component->ComponentTypeID() == COLIDER)
 	{
 		colider = component;
+	}
+	else if(component->ComponentTypeID() == MATERIAL)
+	{
+		mat = (MaterialBase*)component;
 	}
 
 	Components.push_back(component);

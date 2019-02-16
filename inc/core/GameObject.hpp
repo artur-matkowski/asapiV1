@@ -2,11 +2,11 @@
 #define _H_GAMEOBJECT
 #include <vector>
 #include "Transformation.hpp"
+#include "Materials.hpp"
+
 #include "MeshBuilder.hpp"
 #include "Texture.hpp"
 #include "Colider.hpp"
-
-#include "../../C-Logger/inc/LOG.hpp"
 
 //Include OpenGL header files, so that we can use OpenGL
 #ifdef __APPLE__
@@ -28,6 +28,7 @@ class GameObject
 	ComponentBase * mesh = 0;
 	ComponentBase * texture = 0;
 	ComponentBase * colider = 0;
+	MaterialBase * mat = 0;
 
 	Transformation transform;
 	Transformation pivot;
@@ -56,10 +57,13 @@ public:
 	{
 		return texture;
 	}
-
 	ComponentBase* GetColider()
 	{
 		return colider;
+	}
+	MaterialBase* GetMaterial()
+	{
+		return mat;
 	}
 
 	Transformation& GetTransformation()

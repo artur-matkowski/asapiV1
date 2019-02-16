@@ -1,6 +1,8 @@
 #ifndef _H_TYPES
 #define _H_TYPES
 #include "../ExternalLibs/glm/glm.hpp"
+#include "../../C-Logger/inc/LOG.hpp"
+
 #include <iostream>
 
 using Vector4f = glm::tvec4<float>;

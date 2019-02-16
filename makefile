@@ -6,6 +6,7 @@ CC 		  = g++ -std=c++11
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
 CPPFLAGS += -Iinc/core
+CPPFLAGS += -Iinc/materialTypes 
 CPPFLAGS += -Iinc/basicComponents -lfreetype -I/usr/include/freetype2
 
 INCDIR	 	= inc/
@@ -21,6 +22,9 @@ CORESOURCES	= $(shell ls $(CORESRCDIR) | grep cpp)
 BASICCOMPONENTSSRCDIR	 	= src/basicComponents/
 BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
 
+MATERIAL_SRC_DIR	 	= src/materialTypes/
+MATERIAL_SOURCES		= $(shell ls $(MATERIAL_SRC_DIR) | grep cpp)
+
 DEPGL = -lGL -lGLU -lpng -lglut -Iglm 
 DEPOBJ = Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
@@ -28,13 +32,14 @@ DEPOBJ += ../C-Logger/obj/*
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 OBJECTS += $(CORESOURCES:%.cpp=$(OBJDIR)%.o)
 OBJECTS += $(BASICCOMPONENTSSOURCES:%.cpp=$(OBJDIR)%.o)
+OBJECTS += $(MATERIAL_SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
 
 #################################################################################
 
-__Start__: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(SOURCES) $(OUT)
+__Start__: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(SOURCES) $(MATERIAL_SOURCES) $(OUT)
 
 l:
 	echo $(CORESOURCES) 
@@ -51,6 +56,10 @@ $(CORESOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(CORESRCDIR)$@
 
 $(BASICCOMPONENTSSOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(BASICCOMPONENTSSRCDIR)$@
 	$(CC) -c $(CPPFLAGS) $(BASICCOMPONENTSSRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+
+
+$(MATERIAL_SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(MATERIAL_SRC_DIR)$@
+	$(CC) -c $(CPPFLAGS) $(MATERIAL_SRC_DIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
 
 test:
 	@$(MAKE) ${OUT} -B

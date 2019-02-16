@@ -1,7 +1,8 @@
 #ifndef _H_COMPONENTBASE
 #define _H_COMPONENTBASE
 
-enum ComponentType {CAMERA, MESH, TOGGLE, TEXTURE, GAUGE, MORPH, COLIDER, TEXT};
+enum ComponentType {CAMERA, MESH, TOGGLE, TEXTURE, GAUGE, MORPH, COLIDER, TEXT, 
+	MATERIAL, componentsCount};
 
 class GameObject;
 
