@@ -62,7 +62,6 @@ void Render3Dgo(GameObject & go)
 	{
 		Transformation &transform = go.GetTransformation();
 
-		//printf("jestem tu %d\n", mesh->TrianglesCount);
 		glTranslatef(transform.Position().x, transform.Position().y, transform.Position().z); 
 		glRotatef(transform.Rotation().y, 0.0f, 1.0f, 0.0f);
 		glRotatef(transform.Rotation().x, 1.0f, 0.0f, 0.0f);
@@ -184,10 +183,6 @@ void Render2Dgo(GameObject & go)
 		mat->Render();
 	}
 	
-
-	if(mesh!=0 && go.IsVisible())
-		glRenderTriangles2D(mesh, go.color, texture);
-
 	if(colider!=0)	
 		colider->Render();
 

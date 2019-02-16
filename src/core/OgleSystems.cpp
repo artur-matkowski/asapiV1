@@ -156,8 +156,6 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	LOG_DEBUG("OGLE init", 0);
 	
 	OGLESYSTEMS::getobj().renderer = new Renderer(width , height);
-
-    //OGLESYSTEMS::getobj().our_font.init("Test.ttf", 16);
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
 {

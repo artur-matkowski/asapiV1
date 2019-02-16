@@ -1,7 +1,5 @@
 #include "GameObject.hpp"
 
-#include "../../C-Logger/inc/LOG.hpp"
-
 GameObject::GameObject(string _name)
 	:name(_name)
 	,Parent(0)

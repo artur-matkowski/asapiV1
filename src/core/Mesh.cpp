@@ -1,5 +1,4 @@
 #include "Mesh.hpp"
-#include "../../C-Logger/inc/LOG.hpp"
 
 #ifdef __APPLE__
 #include <OpenGL/OpenGL.h>
