@@ -8,7 +8,7 @@ ShadedMaterial::ShadedMaterial(const char* assetPath)
 {
 	tex = new Texture(assetPath);
 
-	shaderID = LoadShaders("shaders/SimpleVertexShader.vertexshader", "shaders/SimpleFragmentShader.fragmentshader");
+	shaderID = LoadShaders("shaders/SimpleVertexShader.vert.glsl", "shaders/SimpleFragmentShader.frag.glsl");
 }
 ShadedMaterial::~ShadedMaterial()
 {
