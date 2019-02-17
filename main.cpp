@@ -89,7 +89,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
 
 
-	OGLESYSTEMS::start(25);
+	OGLESYSTEMS::start(60);
 
 	return 0;
 }

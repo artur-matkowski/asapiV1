@@ -44,7 +44,7 @@ public:
 	static void pushNodeTo2DHierarchy(GameObject* go);
 	static void pushNodeTo3DHierarchy(GameObject* go);
 
-	static void start(int miliseconds);
+	static void start(float fpsLimiter);
 
 	static Renderer* getRenderer();
 
@@ -67,6 +67,15 @@ public:
 	};
 	static EVENT EventSystem;
 
+
+
+///////////////////////DEBUGINFO///////////////////////
+	class DEBUGINFO
+	{
+	public:
+		float FPS;
+	};
+	static DEBUGINFO DebugInfo;
 };
 
 class MouseEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE

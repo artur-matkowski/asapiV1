@@ -34,5 +34,6 @@ void Gauge::Update(float deltaTime)
 	{
 		targetVal = rand() % 140;
 	}
-	go->GetChild(2)->GetTransformation().Rotate2DTo(lerp(currentAngle, targetVal, 0.9f));
+
+	go->GetChild(2)->GetTransformation().Rotate2DTo(lerp(targetVal, currentAngle, deltaTime * 3.0));
 }

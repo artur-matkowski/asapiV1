@@ -29,19 +29,36 @@ void OGLESYSTEMS::drawScene() {
 	glutSwapBuffers(); //Send the 3D scene to the screen
 }
 
+int getFreeVideoMemory()
+{
+	int availableKB[4];
+#ifdef GL234
+	if(GLEW_NVX_gpu_memory_info)
+		glGetIntegerv(GL_GPU_MEMORY_INFO_CURRENT_AVAILABLE_VIDMEM_NVX,&availableKB[0]);
+	int temp=GLEW_ATI_meminfo;
+	if(GLEW_ATI_meminfo)
+		glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI,availableKB);
+	return availableKB[0];
+#endif
+	return 0;
+}
+
 void OGLESYSTEMS::update(int value) {
-	glutPostRedisplay(); //Tell GLUT that the display has changed
-	
-	//Tell GLUT to call update again in 25 milliseconds
+
 
 
     auto newTimeStamp = std::chrono::system_clock::now();
     std::chrono::duration<double> deltaTime = newTimeStamp - OGLESYSTEMS::getobj().timeStamp;
     OGLESYSTEMS::getobj().timeStamp = newTimeStamp;
 
-	OGLESYSTEMS::getobj().root2D.Update(deltaTime.count());
+    float dTime = deltaTime.count();
 
-	glutTimerFunc(25, update, 0);
+	OGLESYSTEMS::DebugInfo.FPS = 1.0/(float)dTime;
+
+	glutPostRedisplay(); 
+	OGLESYSTEMS::getobj().root2D.Update(dTime);
+
+	glutTimerFunc(value, update, value);
 }
 
 //Called when the window is resized
@@ -112,6 +129,7 @@ void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE * data)
 
 
 OGLESYSTEMS::EVENT OGLESYSTEMS::EventSystem;
+OGLESYSTEMS::DEBUGINFO OGLESYSTEMS::DebugInfo;
 OGLESYSTEMS::OGLESYSTEMS()
 	:root3D("root3D")
 	,root2D("root2D")
@@ -169,14 +187,16 @@ void OGLESYSTEMS::pushNodeTo3DHierarchy(GameObject* go)
 }
 
 
-void OGLESYSTEMS::start(int miliseconds)
+void OGLESYSTEMS::start(float fpsLimiter)
 {
+	int miliseconds = 1000.0 / fpsLimiter;
+
     OGLESYSTEMS::getobj().root3D.Init();
     OGLESYSTEMS::getobj().root2D.Init();
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 
-	glutTimerFunc(miliseconds, OGLESYSTEMS::update, 0); //Add a timer
+	glutTimerFunc(miliseconds, OGLESYSTEMS::update, miliseconds); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 }
