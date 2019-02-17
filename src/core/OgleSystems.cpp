@@ -53,7 +53,9 @@ void OGLESYSTEMS::update(int value) {
 
     float dTime = deltaTime.count();
 
-	OGLESYSTEMS::DebugInfo.FPS = 1.0/(float)dTime;
+	OGLESYSTEMS::DebugInfo.update(dTime);
+
+
 
 	glutPostRedisplay(); 
 	OGLESYSTEMS::getobj().root2D.Update(dTime);
@@ -193,6 +195,8 @@ void OGLESYSTEMS::start(float fpsLimiter)
 
     OGLESYSTEMS::getobj().root3D.Init();
     OGLESYSTEMS::getobj().root2D.Init();
+	OGLESYSTEMS::DebugInfo.init();
+
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 

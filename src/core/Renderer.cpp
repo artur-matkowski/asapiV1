@@ -1,4 +1,6 @@
 #include "Renderer.hpp"
+#include "OgleSystems.hpp"
+
 
 Renderer::Renderer(float width, float height)
 	:m_height(height)
@@ -210,5 +212,9 @@ void Renderer::Render2D(GameObject & go)
 	glTranslatef(0.0, 0.0, -5.0); 
 
 	Render2Dgo(go);
+	
+
+	OGLESYSTEMS::DebugInfo.render();
+
 }
 

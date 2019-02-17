@@ -60,12 +60,14 @@ void Toggle::Init(GameObject & _go)
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
 
 /////////////////////////////////////
+	/*
 	TextDS* text = new TextDS();
 	text->setOffset(Vector2f(0,64));
 	text->setFont("Test.ttf", 16);
 	text->setFontDS("Test.ttf", 16);
 	text->setText("Text");
 	go->AddComponent(text);
+	*/
 }
 
 void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)

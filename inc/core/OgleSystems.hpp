@@ -72,8 +72,88 @@ public:
 ///////////////////////DEBUGINFO///////////////////////
 	class DEBUGINFO
 	{
+		freetype::font_data 	our_font;
+		float timer = 0.0;
+		float refreshRate = 0.5;
+
 	public:
 		float FPS;
+		string ramTotal;
+		string vramTotal;
+		string vramMalloc_total;
+		string vramMalloc;
+		string vramReloc_total;
+		string vramReloc;
+
+
+		std::string exec(const char* cmd) {
+		    char buffer[128];
+		    std::string result;
+		    FILE* pipe = popen(cmd, "r");
+		    if (!pipe) 
+		    	throw std::runtime_error("popen() failed!");
+
+		    while (!feof(pipe)) {
+		        if (fgets(buffer, 128, pipe))
+		        {
+		          	result += buffer;
+		        }
+		    }
+		    pclose(pipe);
+		    return result;
+		}
+
+		void init()
+		{
+			our_font.init("Test.ttf", 12);
+
+			LOG_DEBUG("INITIALIZING PERFORMANCE TEXT", 0);
+
+			#ifdef __arm__
+			ramTotal = exec("vcgencmd get_mem arm");
+			vramTotal = exec("vcgencmd get_mem gpu");
+			#endif
+		}
+
+		void update(float deltaTime)
+		{
+			timer += deltaTime;
+
+			if(timer < refreshRate)
+				return;
+
+			timer -= refreshRate;
+
+			FPS = 1.0/(float)deltaTime;
+
+			#ifdef __arm__
+			vramMalloc_total = exec("vcgencmd get_mem malloc_total");
+			vramMalloc = exec("vcgencmd get_mem malloc");
+			vramReloc_total = exec("vcgencmd get_mem reloc_total");
+			vramReloc = exec("vcgencmd get_mem reloc:");
+			#endif
+		}
+
+		void render()
+		{
+			glPushMatrix();
+			glScalef(1.0, -1.0, 1.0);			
+			glColor3f(1.0, 1.0, 1.0);
+			float y = -16;
+
+			freetype::print(our_font, 5, y+=16, "FPS %.2f", FPS);
+
+			#ifdef __arm__
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.ramTotal.c_str());
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramTotal.c_str());
+
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc_total.c_str());
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc.c_str());
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc_total.c_str());
+			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc.c_str());
+			#endif
+			glPopMatrix(); 
+		}
 	};
 	static DEBUGINFO DebugInfo;
 };
