@@ -5,6 +5,8 @@ CC 		  = g++ -std=c++11
 
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
+#CPPFLAGS += -I/usr/include/GL
+#CPPFLAGS += -I/usr/include/GLES
 CPPFLAGS += -Iinc/core
 CPPFLAGS += -Iinc/materialTypes 
 CPPFLAGS += -Iinc/basicComponents -lfreetype -I/usr/include/freetype2
@@ -25,7 +27,7 @@ BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
 MATERIAL_SRC_DIR	 	= src/materialTypes/
 MATERIAL_SOURCES		= $(shell ls $(MATERIAL_SRC_DIR) | grep cpp)
 
-DEPGL = -lGL -lGLU -lpng -lglut -Iglm 
+DEPGL = -lGL -lGLU -lpng -lglut -lGLEW -Iglm 
 DEPOBJ = Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
@@ -59,7 +61,7 @@ $(BASICCOMPONENTSSOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(BASICCOMPONENTSSRCDIR)$@
 
 
 $(MATERIAL_SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(MATERIAL_SRC_DIR)$@
-	$(CC) -c $(CPPFLAGS) $(MATERIAL_SRC_DIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+	$(CC) -c $(CPPFLAGS) $(DEPGL) $(MATERIAL_SRC_DIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
 
 test:
 	@$(MAKE) ${OUT} -B

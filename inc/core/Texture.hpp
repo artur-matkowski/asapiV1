@@ -4,13 +4,7 @@
 #include "ComponentBase.hpp"
 #include <map>
 
-//Include OpenGL header files, so that we can use OpenGL
-#ifdef __APPLE__
-#include <OpenGL/OpenGL.h>
-#include <GLUT/glut.h>
-#else
-#include <GL/glut.h>
-#endif
+#include "OpenGL.hpp"
 
 
 class Texture: public ComponentBase

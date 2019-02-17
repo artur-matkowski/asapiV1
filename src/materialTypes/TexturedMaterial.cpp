@@ -25,8 +25,7 @@ void TexturedMaterial::Render()
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-	glColor3f(1.0, 1.0, 1.0);
-
+	glColor3f(maskColor.x, maskColor.y, maskColor.z);
 	glBegin(GL_QUADS);
 
 	glNormal3f(0.0, 0.0, 1.0);
@@ -50,4 +49,9 @@ void TexturedMaterial::Render()
 	glDisable(GL_TEXTURE_2D);
 
 
+}
+
+void TexturedMaterial::SetMaskColor(const Vector3f & color)
+{
+	maskColor = color;
 }

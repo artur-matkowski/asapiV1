@@ -7,9 +7,10 @@ Renderer::Renderer(float width, float height)
 
 }
 
-void glRenderTriangles3D(Mesh* mesh, Vector3f color)
+void glRenderTriangles3D(Mesh* mesh)
 {
 	Vector3f *Vertex, *Normal;
+	Vector3f color = Vector3f(1.0, 1.0, 1.0); 	//TODO move to materials when implementing 3D materials
 	
 	glBegin(GL_TRIANGLES);
 	glColor3f(color.x, color.y, color.z);
@@ -69,7 +70,7 @@ void Render3Dgo(GameObject & go)
 
 		glPushMatrix();
 		if(mesh!=0 && go.IsVisible())
-			glRenderTriangles3D(mesh, go.color);
+			glRenderTriangles3D(mesh);
 
 		for(int i=0; i<go.GetChildCount(); ++i)
 		{

@@ -41,11 +41,6 @@ void Toggle::Init(GameObject & _go)
 	goOFF->AddComponent(new TexturedMeshMaterial("assets/togleOff.png", meshOff));
 	knob->AddComponent(new TexturedMaterial("assets/knob.png"));
 
-	goON->color = Vector3f(1.0, 1.0, 1.0);
-	goOFF->color = Vector3f(1.0, 1.0, 1.0);
-	knob->color = Vector3f(1.0, 1.0, 1.0);
-
-
 	///////////////////////
 
 	morphOff = new Morph();

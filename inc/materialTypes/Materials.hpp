@@ -3,5 +3,6 @@
 #include "TexturedMaterial.hpp"
 #include "TexturedMeshMaterial.hpp"
 #include "TextMaterial.hpp"
+#include "ShadedMaterial.hpp"
 
 #endif

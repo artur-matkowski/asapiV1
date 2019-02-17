@@ -23,7 +23,6 @@ void TexturedMeshMaterial::Render()
 {
 	Vector3f *Vertex;
 	Vector2f *UVs;
-	Vector3f color = go->color;
 
 	glEnable(GL_TEXTURE_2D);
 
@@ -35,7 +34,7 @@ void TexturedMeshMaterial::Render()
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-	glColor3f(color.x, color.y, color.z);
+	glColor3f(maskColor.x, maskColor.y, maskColor.z);
 	glBegin(GL_TRIANGLES);
 
 	glNormal3f(0.0, 0.0, 1.0);
@@ -62,4 +61,9 @@ void TexturedMeshMaterial::Render()
 	glDisable(GL_BLEND);
 	glDisable(GL_TEXTURE_2D);
 	
+}
+
+void TexturedMeshMaterial::SetMaskColor(const Vector3f & color)
+{
+	maskColor = color;
 }

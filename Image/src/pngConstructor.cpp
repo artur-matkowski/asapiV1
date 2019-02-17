@@ -1,6 +1,7 @@
 #include "pngConstructor.hpp"
 #include <png.h>
 #include <cstring>
+#include <GL/glut.h>
 #define INFO
 #include "../../../C-Logger/inc/LOG.hpp"
 

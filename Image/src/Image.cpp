@@ -1,7 +1,8 @@
 #include "Image.hpp"
 #include <cstring>
+#include <GL/glut.h>
 
-GLuint Image::m_previouslyBindedTextureID = 0;
+uint Image::m_previouslyBindedTextureID = 0;
 
 Image::Image(bool hasCompletedWithNoErrors)
 	:m_hasCompletedWithNoErrors(hasCompletedWithNoErrors)
@@ -9,7 +10,7 @@ Image::Image(bool hasCompletedWithNoErrors)
 
 }
 
-Image::Image(int width, int height, bool hasAlpha, GLubyte *textureImage, int sizeOfImage)
+Image::Image(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage)
 	:m_width(width)
 	,m_height(height)
 	,m_hasAlpha(hasAlpha)
@@ -38,4 +39,27 @@ Image::~Image()
 {
 	if(m_textureImage!=0)
 		free(m_textureImage);
+}
+
+void Image::PrepareTexture()
+	{
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	
+	BindTexture();
+
+	glTexImage2D(GL_TEXTURE_2D, 0, 4, m_width,
+             m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+             m_textureImage);
+
+	free(m_textureImage);
+	m_textureImage = 0;
+}
+
+void Image::BindTexture()
+{
+	if(m_previouslyBindedTextureID != m_textureID)
+	{
+		glBindTexture(GL_TEXTURE_2D, m_textureID);
+		m_previouslyBindedTextureID = m_textureID;
+	}
 }

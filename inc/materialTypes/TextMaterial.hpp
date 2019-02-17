@@ -3,9 +3,7 @@
 #include "MaterialBase.hpp"
 #include "Types.hpp"
 
-//OpenGL Headers 
-#include <GL/gl.h>
-#include <GL/glu.h>
+#include "OpenGL.hpp"
 
 //Some STL headers
 #include <vector>

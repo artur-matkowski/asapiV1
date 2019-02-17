@@ -8,13 +8,6 @@
 #include "Texture.hpp"
 #include "Colider.hpp"
 
-//Include OpenGL header files, so that we can use OpenGL
-#ifdef __APPLE__
-#include <OpenGL/OpenGL.h>
-#include <GLUT/glut.h>
-#else
-#include <GL/glut.h>
-#endif
 
 using std::string;
 
@@ -38,7 +31,6 @@ class GameObject
 	bool visible = true;
 
 public:
-	Vector3f color;
 
 	GameObject(string name = "NaN");
 	~GameObject();

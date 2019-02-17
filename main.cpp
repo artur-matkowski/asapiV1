@@ -30,8 +30,6 @@ void SetupRefBackground()
 	GameObject* RefBG = new GameObject("RefBG");
 	RefBG->AddComponent(new TexturedMaterial("assets/REF.png"));
 
-	RefBG->color = Vector3f(1.0, 1.0, 1.0);
-
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
 	
 }
@@ -41,8 +39,6 @@ GameObject* SetupGlassPanel(int posX, int posY)
 {
 	GameObject* GlassPanelGO = new GameObject("GlassPanel");
 	GlassPanelGO->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
-
-	GlassPanelGO->color = Vector3f(1.0, 1.0, 1.0);
 
 	GlassPanelGO->GetTransformation().Move2DTo(Vector2f(posX, posY));
 
@@ -58,7 +54,7 @@ int main(int argc, char** argv) {
 	SetupRefBackground();
 
 
-	OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));
+	//OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));
 
 	GameObject* GaugeRoot = new GameObject("GaugeRoot");
 	GaugeRoot->AddComponent(new Gauge());
@@ -79,13 +75,16 @@ int main(int argc, char** argv) {
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot2);
 
-
+/*
 	GameObject* materialTestGo = new GameObject("MaterialGO");
 	materialTestGo->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
-	materialTestGo->color = Vector3f(1.0, 1.0, 1.0);
-
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
+*/
 
+
+	GameObject* materialTestGo = new GameObject("ShaderGO");
+	materialTestGo->AddComponent(new ShadedMaterial("assets/GlassPanelAndSliderBG.png"));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
 

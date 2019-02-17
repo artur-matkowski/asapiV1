@@ -15,13 +15,6 @@
 #include <unistd.h>
 #include <libgen.h>
 
-//Include OpenGL header files, so that we can use OpenGL
-#ifdef __APPLE__
-#include <OpenGL/OpenGL.h>
-#include <GLUT/glut.h>
-#else
-#include <GL/glut.h>
-#endif
 
 using std::map;
 using std::vector;
