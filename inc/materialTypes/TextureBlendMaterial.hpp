@@ -7,12 +7,13 @@
 
 class TextureBlendMaterial : public MaterialBase
 {
-	Texture* tex = 0;
+	Texture* texA = 0;
+	Texture* texB = 0;
 	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);
 	GLuint shaderID;
 
 public:
-	TextureBlendMaterial(const char* assetPath);
+	TextureBlendMaterial(const char* texAPath, const char* texBPath);
 	~TextureBlendMaterial();
 
 	void Init(GameObject & _go){ go = &_go; };

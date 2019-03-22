@@ -83,7 +83,7 @@ int main(int argc, char** argv) {
 
 
 	GameObject* materialTestGo = new GameObject("ShaderGO");
-	materialTestGo->AddComponent(new TextureBlendMaterial("assets/toggleA.png"));
+	materialTestGo->AddComponent(new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);

@@ -1,37 +1,64 @@
 #include "TextureBlendMaterial.hpp"
 
-TextureBlendMaterial::TextureBlendMaterial(const char* assetPath)
+TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
-	tex = new Texture(assetPath);
+	texA = new Texture(texAPath);
+	texB = new Texture(texBPath);
 
-	shaderID = LoadShaders("shaders/SimpleVertexShader.vert.glsl", "shaders/SimpleFragmentShader.frag.glsl");
+	shaderID = LoadShaders("shaders/TextureBlend.vert.glsl", "shaders/TextureBlend.frag.glsl");
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {
-	delete tex;
+	delete texA;
+	delete texB;
 }
 
 
 void TextureBlendMaterial::Render()
 {
-	float height = (float)tex->GetTexture().GetHeight();
-	float width = (float)tex->GetTexture().GetWidth();
+	float height = (float)texA->GetTexture().GetHeight();
+	float width = (float)texA->GetTexture().GetWidth();
 
 
-	GLint textureid = glGetUniformLocation(shaderID, "tex");
-	glUniform1i(textureid, tex->GetTexture().GetTextureID());
+	//GLint textureid = glGetUniformLocation(shaderID, "texA");
+	//glUniform1i(textureid, texA->GetTexture().GetTextureID());
 
-	
+
+
+
 	glUseProgram(shaderID);
 
-	glEnable(GL_TEXTURE_2D);
-	glActiveTexture(GL_TEXTURE0 + 0); // Texture unit 0
-	tex->GetTexture().BindTexture();
-	//glActiveTexture(GL_TEXTURE0 + 0); // Texture unit 0
 
 
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, tex->GetMinSamplerMode());
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, tex->GetMagSamplerMode());
+
+	//glEnable(GL_TEXTURE_2D);
+
+    GLuint t1Location = glGetUniformLocation(shaderID, "texA");
+    GLuint t2Location = glGetUniformLocation(shaderID, "texB");
+
+    glUniform1i(t1Location, 0);
+    glUniform1i(t2Location, 1);
+
+
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, texA->GetTexture().GetTextureID());
+	//texA->GetTexture().BindTexture();
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+
+
+	glActiveTexture(GL_TEXTURE1);
+	glBindTexture(GL_TEXTURE_2D, texB->GetTexture().GetTextureID());
+	//texB->GetTexture().BindTexture();
+
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());
 
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -56,11 +83,14 @@ void TextureBlendMaterial::Render()
 
 	glEnd();
 
+
 	glDisable(GL_BLEND);
-	glDisable(GL_TEXTURE_2D);
+	//glDisable(GL_TEXTURE_2D);
 
 
 	glUseProgram(0);
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void TextureBlendMaterial::SetMaskColor(const Vector3f & color)
