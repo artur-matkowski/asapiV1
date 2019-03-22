@@ -38,6 +38,8 @@ public:
 	void PrepareTexture();
 
 	void BindTexture();
+
+	uint GetTextureID();
 };
 
 #endif

@@ -63,3 +63,8 @@ void Image::BindTexture()
 		m_previouslyBindedTextureID = m_textureID;
 	}
 }
+
+uint Image::GetTextureID()
+{
+	return m_textureID;
+}

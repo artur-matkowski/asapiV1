@@ -4,5 +4,6 @@
 #include "TexturedMeshMaterial.hpp"
 #include "TextMaterial.hpp"
 #include "ShadedMaterial.hpp"
+#include "TextureBlendMaterial.hpp"
 
 #endif

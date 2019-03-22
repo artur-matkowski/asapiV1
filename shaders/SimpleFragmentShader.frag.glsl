@@ -2,9 +2,9 @@ uniform sampler2D tex;
 
 void main()
 {
-	//vec4 color = texture2D(tex,gl_TexCoord[0].xy);
-	vec4 color = vec4(1.0, 0.0, 0.0, 1.0);
-	gl_FragColor.rgba = color.rgba * gl_TexCoord[0].x;
+	vec4 color = texture2D(tex,gl_TexCoord[0]);
+	//vec4 color = vec4(1.0, 0.0, 0.0, 1.0);
+	gl_FragColor.rgba = color.rgba;
 }
 /*
 
