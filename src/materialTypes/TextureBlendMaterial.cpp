@@ -13,6 +13,10 @@ TextureBlendMaterial::~TextureBlendMaterial()
 	delete texB;
 }
 
+void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
+{
+	this->blendValue = blendValue;
+}
 
 void TextureBlendMaterial::Render()
 {
@@ -29,7 +33,7 @@ void TextureBlendMaterial::Render()
 	glUseProgram(shaderID);
 
 
-
+	glUniform1f(glGetUniformLocation(shaderID, "blendValue"), this->blendValue);
 
 	//glEnable(GL_TEXTURE_2D);
 
@@ -41,8 +45,8 @@ void TextureBlendMaterial::Render()
 
 
 	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, texA->GetTexture().GetTextureID());
-	//texA->GetTexture().BindTexture();
+	//glBindTexture(GL_TEXTURE_2D, texA->GetTexture().GetTextureID());
+	texA->UseTexture();
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());
@@ -53,8 +57,8 @@ void TextureBlendMaterial::Render()
 
 
 	glActiveTexture(GL_TEXTURE1);
-	glBindTexture(GL_TEXTURE_2D, texB->GetTexture().GetTextureID());
-	//texB->GetTexture().BindTexture();
+	//glBindTexture(GL_TEXTURE_2D, texB->GetTexture().GetTextureID());
+	texB->UseTexture();
 
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());

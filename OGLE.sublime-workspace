@@ -163,39 +163,63 @@
 			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 2341,
+				"buffer_size": 2355,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/OGLE.hpp",
+			"file": "inc/materialTypes/TexturedMaterial.hpp",
 			"settings":
 			{
-				"buffer_size": 322,
+				"buffer_size": 434,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/materialTypes/ShadedMaterial.cpp",
+			"file": "src/materialTypes/TexturedMaterial.cpp",
 			"settings":
 			{
-				"buffer_size": 4388,
+				"buffer_size": 1081,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "shaders/SimpleFragmentShader.frag.glsl",
+			"file": "inc/materialTypes/TextureBlendMaterial.hpp",
 			"settings":
 			{
-				"buffer_size": 332,
+				"buffer_size": 514,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "shaders/SimpleVertexShader.vert.glsl",
+			"file": "src/materialTypes/TextureBlendMaterial.cpp",
 			"settings":
 			{
-				"buffer_size": 82,
+				"buffer_size": 2195,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/materialTypes/MaterialBase.hpp",
+			"settings":
+			{
+				"buffer_size": 391,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "Image/src/Image.cpp",
+			"settings":
+			{
+				"buffer_size": 1389,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/materialTypes/MaterialBase.cpp",
+			"settings":
+			{
+				"buffer_size": 3116,
 				"line_ending": "Unix"
 			}
 		},
@@ -203,15 +227,23 @@
 			"file": "inc/materialTypes/ShadedMaterial.hpp",
 			"settings":
 			{
-				"buffer_size": 527,
+				"buffer_size": 424,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "/home/artur/Dokumenty/projekty/pioart/C-Logger/src/LOG.cpp",
+			"file": "src/materialTypes/ShadedMaterial.cpp",
 			"settings":
 			{
-				"buffer_size": 3829,
+				"buffer_size": 933,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "shaders/TextureBlend.frag.glsl",
+			"settings":
+			{
+				"buffer_size": 696,
 				"line_ending": "Unix"
 			}
 		}
@@ -270,27 +302,27 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/inc",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes"
 	],
 	"file_history":
 	[
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/Materials.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/C-Logger/inc/LOG.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Texture.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src/Image.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleFragmentShader.frag.glsl",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/inc/Image.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Texture.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/Materials.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/C-Logger/src/LOG.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/MaterialBase.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleVertexShader.vert.glsl",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/C-Logger/inc/LOG.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/OgleSystems.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OpenGL.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/inc/Image.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src/pngConstructor.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/ShadedMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
@@ -319,7 +351,6 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/MeshBuilder.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Text.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Text.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/MaterialBase.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Renderer.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/makefile",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/materialBase.cpp",
@@ -405,10 +436,7 @@
 		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/source code/main.cpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ComponentBase.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Mesh.hpp",
-		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/my code/1/1.cpp",
-		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/my code/2/2.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/glm/glm.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/glm/vec3.hpp"
+		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/my code/1/1.cpp"
 	],
 	"find":
 	{
@@ -482,7 +510,7 @@
 	"groups":
 	[
 		{
-			"selected": 4,
+			"selected": 5,
 			"sheets":
 			[
 				{
@@ -506,11 +534,11 @@
 						{
 							"syntax": "Packages/Makefile/Makefile.tmLanguage"
 						},
-						"translation.x": -0.0,
+						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 7,
+					"stack_index": 11,
 					"type": "text"
 				},
 				{
@@ -519,15 +547,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 2341,
+						"buffer_size": 2355,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2214,
-								2214
+								350,
+								350
 							]
 						],
 						"settings":
@@ -536,27 +564,84 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 655.0,
+						"translation.y": 361.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
 					"buffer": 2,
-					"file": "inc/OGLE.hpp",
+					"file": "inc/materialTypes/TexturedMaterial.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 322,
+						"buffer_size": 434,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								109,
-								109
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 9,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "src/materialTypes/TexturedMaterial.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1081,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 8,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "inc/materialTypes/TextureBlendMaterial.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 514,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								221,
+								221
 							]
 						],
 						"settings":
@@ -571,20 +656,49 @@
 					"type": "text"
 				},
 				{
-					"buffer": 3,
-					"file": "src/materialTypes/ShadedMaterial.cpp",
+					"buffer": 5,
+					"file": "src/materialTypes/TextureBlendMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4388,
+						"buffer_size": 2195,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								300,
-								300
+								2070,
+								2070
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 513.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "inc/materialTypes/MaterialBase.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 391,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								265,
+								265
 							]
 						],
 						"settings":
@@ -596,57 +710,36 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 6,
 					"type": "text"
-				},
+				}
+			]
+		},
+		{
+			"selected": 4,
+			"sheets":
+			[
 				{
-					"buffer": 4,
-					"file": "shaders/SimpleFragmentShader.frag.glsl",
+					"buffer": 7,
+					"file": "Image/src/Image.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 332,
+						"buffer_size": 1389,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								17,
-								17
+								1362,
+								1362
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
-					"type": "text"
-				},
-				{
-					"buffer": 5,
-					"file": "shaders/SimpleVertexShader.vert.glsl",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 82,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								30,
-								30
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
@@ -654,28 +747,51 @@
 					},
 					"stack_index": 2,
 					"type": "text"
-				}
-			]
-		},
-		{
-			"selected": 1,
-			"sheets":
-			[
+				},
 				{
-					"buffer": 6,
-					"file": "inc/materialTypes/ShadedMaterial.hpp",
+					"buffer": 8,
+					"file": "src/materialTypes/MaterialBase.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 527,
+						"buffer_size": 3116,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								49,
-								49
+								59,
+								59
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 9,
+					"file": "inc/materialTypes/ShadedMaterial.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 424,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								146,
+								146
 							]
 						],
 						"settings":
@@ -686,24 +802,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 6,
+					"stack_index": 7,
 					"type": "text"
 				},
 				{
-					"buffer": 7,
-					"file": "/home/artur/Dokumenty/projekty/pioart/C-Logger/src/LOG.cpp",
+					"buffer": 10,
+					"file": "src/materialTypes/ShadedMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3829,
+						"buffer_size": 933,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1769,
-								1769
+								216,
+								216
 							]
 						],
 						"settings":
@@ -712,10 +828,40 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 1290.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 5,
+					"stack_index": 10,
+					"type": "text"
+				},
+				{
+					"buffer": 11,
+					"file": "shaders/TextureBlend.frag.glsl",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 696,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								313,
+								313
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C.tmLanguage",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": -0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
 					"type": "text"
 				}
 			]
@@ -749,7 +895,7 @@
 		"cols":
 		[
 			0.0,
-			0.559700269289,
+			0.42252078211,
 			1.0
 		],
 		"rows":

@@ -42,6 +42,11 @@ public:
 		return minSamplerMode;
 	}
 
+	void UseTexture()
+	{
+		GetTexture().BindTexture();
+	}
+
 };
 
 #endif
