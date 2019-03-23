@@ -69,7 +69,7 @@ int main(int argc, char** argv) {
 	TogglePodajnikZasobnika->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikZasobnika);
-
+/*
 	GameObject* TextPodajnikZasobnika = new GameObject("TextPodajnikZasobnika");
 	TextPodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
 	textMat = new Text();
@@ -78,14 +78,14 @@ int main(int argc, char** argv) {
 	textMat->setText("Podajnik\nZasobnika");
 	TextPodajnikZasobnika->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikZasobnika);
-
+*/
 ///////////////////////////
 	GameObject* TogglePodajnikPieca = new GameObject("TogglePodajnikPieca");
 	TogglePodajnikPieca->AddComponent(new Toggle());
 	TogglePodajnikPieca->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikPieca);
-
+/*
 	GameObject* TextPodajnikPieca = new GameObject("TextPodajnikPieca");
 	TextPodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
 	textMat = new Text();
@@ -94,7 +94,7 @@ int main(int argc, char** argv) {
 	textMat->setText("Podajnik\nPieca");
 	TextPodajnikPieca->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikPieca);
-
+*/
 
 ///////////////////////////
 	GameObject* ToggleZapalarka = new GameObject("ToggleZapalarka");
@@ -102,7 +102,7 @@ int main(int argc, char** argv) {
 	ToggleZapalarka->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	ToggleZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleZapalarka);
-
+/*
 	GameObject* TextZapalarka = new GameObject("TextZapalarka");
 	TextZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
 	textMat = new Text();
@@ -111,7 +111,7 @@ int main(int argc, char** argv) {
 	textMat->setText("j J Zapalarka");
 	TextZapalarka->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextZapalarka);
-
+*/
 
 ///////////////////////////
 	GameObject* TogglePompaCO = new GameObject("TogglePompaCO");
@@ -119,7 +119,7 @@ int main(int argc, char** argv) {
 	TogglePompaCO->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePompaCO);
-
+/*
 	GameObject* TextPompaCO = new GameObject("TextPompaCO");
 	TextPompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
 	textMat = new Text();
@@ -128,7 +128,7 @@ int main(int argc, char** argv) {
 	textMat->setText("Pompa c.o.");
 	TextPompaCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPompaCO);
-
+*/
 
 /*
 	GameObject* materialTestGo = new GameObject("MaterialGO");
@@ -144,7 +144,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
 
 
-	OGLESYSTEMS::start(60);
+	OGLESYSTEMS::start(30);
 
 	return 0;
 }
