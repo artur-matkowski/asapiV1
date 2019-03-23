@@ -64,6 +64,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(GaugeRoot);
 */
 ///////////////////////////
+	
 	GameObject* TogglePodajnikZasobnika = new GameObject("TogglePodajnikZasobnika");
 	TogglePodajnikZasobnika->AddComponent(new Toggle());
 	TogglePodajnikZasobnika->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
@@ -80,6 +81,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikZasobnika);
 */
 ///////////////////////////
+	
 	GameObject* TogglePodajnikPieca = new GameObject("TogglePodajnikPieca");
 	TogglePodajnikPieca->AddComponent(new Toggle());
 	TogglePodajnikPieca->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
@@ -97,6 +99,7 @@ int main(int argc, char** argv) {
 */
 
 ///////////////////////////
+	
 	GameObject* ToggleZapalarka = new GameObject("ToggleZapalarka");
 	ToggleZapalarka->AddComponent(new Toggle());
 	ToggleZapalarka->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
@@ -114,6 +117,7 @@ int main(int argc, char** argv) {
 */
 
 ///////////////////////////
+	
 	GameObject* TogglePompaCO = new GameObject("TogglePompaCO");
 	TogglePompaCO->AddComponent(new Toggle());
 	TogglePompaCO->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));

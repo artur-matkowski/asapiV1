@@ -1,11 +1,16 @@
 #include "TextureBlendMaterial.hpp"
+#include "OgleSystems.hpp"
 
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
 	texA = new Texture(texAPath);
 	texB = new Texture(texBPath);
 
-	shaderID = LoadShaders("shaders/TextureBlend.vert.glsl", "shaders/TextureBlend.frag.glsl");
+	std::string pathVert = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.vert.glsl");
+	std::string pathFrag = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.frag.glsl");
+
+
+	shaderID = LoadShaders(pathVert.c_str(), pathFrag.c_str());
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {

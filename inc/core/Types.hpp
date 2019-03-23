@@ -5,6 +5,8 @@
 
 #include <iostream>
 
+using std::string;
+
 using Vector4f = glm::tvec4<float>;
 using Vector4i = glm::tvec4<int>;
 

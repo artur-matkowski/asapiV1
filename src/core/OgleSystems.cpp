@@ -154,6 +154,35 @@ OGLESYSTEMS& OGLESYSTEMS::getobj()
 void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char* windowName)
 {
 	glutInit(&argc, argv);
+
+	std::string msg = "Invoke Params:\n";
+	for(int i=0; i<argc; ++i)
+	{
+		msg += "\t" + string(argv[i]);
+	}
+
+	LOG_INFO(msg.c_str(), 0);
+
+
+	char buff[strlen(argv[0])];
+
+	strcpy(buff, argv[0]);
+
+	for(int i = strlen(buff); i>=0; --i)
+	{
+		if(buff[i] == '/' || buff[i] == '\\')
+		{
+			break;
+		}
+		buff[i] = 0;
+	}
+
+	OGLESYSTEMS::getobj().pathToExeFolder = string(buff);
+
+
+	LOG_DEBUG( "App home folder: %s", OGLESYSTEMS::getobj().pathToExeFolder.c_str());
+
+
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
 	glutInitWindowSize(width, height); //Set the window size
 	
@@ -203,4 +232,9 @@ void OGLESYSTEMS::start(float fpsLimiter)
 	glutTimerFunc(miliseconds, OGLESYSTEMS::update, miliseconds); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
+}
+
+string OGLESYSTEMS::getPathToExeFolder()
+{
+	return OGLESYSTEMS::getobj().pathToExeFolder;
 }

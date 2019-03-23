@@ -15,6 +15,8 @@ void Toggle::Init(GameObject & _go)
 	go->AddChild(knob);
 
 	mat = new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png");
+
+	LOG_DEBUG("jestem tu", 0);
 	mat->SetBlendValue(0.0f);
 
 	toggleBG->AddComponent(mat);

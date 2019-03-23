@@ -31,6 +31,8 @@ private:
 							timeStamp;
 	Renderer* 				renderer = 0;
 
+	string					pathToExeFolder;
+
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();
 
@@ -43,6 +45,8 @@ public:
 
 	static void pushNodeTo2DHierarchy(GameObject* go);
 	static void pushNodeTo3DHierarchy(GameObject* go);
+
+	static string getPathToExeFolder();
 
 	static void start(float fpsLimiter);
 
@@ -85,6 +89,7 @@ public:
 		string vramReloc_total;
 		string vramReloc;
 
+//#define NO_DEBUG_INFO
 
 		std::string exec(const char* cmd) {
 		    char buffer[128];
@@ -105,6 +110,7 @@ public:
 
 		void init()
 		{
+#ifdef NO_DEBUG_INFO
 			our_font.init("Test.ttf", 12);
 
 			LOG_DEBUG("INITIALIZING PERFORMANCE TEXT", 0);
@@ -113,10 +119,12 @@ public:
 			ramTotal = exec("vcgencmd get_mem arm");
 			vramTotal = exec("vcgencmd get_mem gpu");
 			#endif
+#endif
 		}
 
 		void update(float deltaTime)
 		{
+#ifdef NO_DEBUG_INFO
 			timer += deltaTime;
 
 			if(timer < refreshRate)
@@ -132,10 +140,12 @@ public:
 			vramReloc_total = exec("vcgencmd get_mem reloc_total");
 			vramReloc = exec("vcgencmd get_mem reloc:");
 			#endif
+#endif
 		}
 
 		void render()
 		{
+#ifdef NO_DEBUG_INFO
 			glPushMatrix();
 			glScalef(1.0, -1.0, 1.0);			
 			glColor3f(1.0, 1.0, 1.0);
@@ -153,6 +163,7 @@ public:
 			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc.c_str());
 			#endif
 			glPopMatrix(); 
+#endif
 		}
 	};
 	static DEBUGINFO DebugInfo;

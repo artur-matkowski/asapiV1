@@ -66,7 +66,7 @@ public:
 	{
 		return pivot;
 	}
-
+	
 	void glRecursiveTransform();
 
 	void AddChild(GameObject*);
