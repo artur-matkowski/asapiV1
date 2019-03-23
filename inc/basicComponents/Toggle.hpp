@@ -3,16 +3,14 @@
 #include "GameObject.hpp"
 #include "morph.hpp"
 #include "OgleSystems.hpp"
+#include "TextureBlendMaterial.hpp"
 
 class Toggle: public ComponentBase
 {
-protected:
-	Morph morpher4on, morpher4off;
 	bool isOn = true, isMorphing = false;
 	float transition = 0.0f;
 
-	Morph* morphOff, *morphOn;
-
+	TextureBlendMaterial* mat;
 	GameObject* knob;
 
 public:

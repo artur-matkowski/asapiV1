@@ -4,57 +4,23 @@
 
 void Toggle::Init(GameObject & _go)
 {
-	Texture* tex;
 
 	go = &_go;
 
 
-	FlatMesh minimalOff(96, 0, 128, 64);
-	minimalOff.OverrideUvTange(0.75, 0.0, 1.0, 1.0);
-	FlatMesh maximalOff(32, 0, 128, 64);
-	maximalOff.OverrideUvTange(0.25, 0.0, 1.0, 1.0);
-
-	FlatMesh minimalOn(0, 0, 96, 64);
-	minimalOn.OverrideUvTange(0.0, 0.0, 0.75, 1.0);
-	FlatMesh maximalOn(0, 0, 32, 64);
-	maximalOn.OverrideUvTange(0.0, 0.0, 0.25, 1.0);
-
-	Mesh* meshOn = new Mesh;
-	Mesh* meshOff = new Mesh;
-	Mesh meshOnMin;
- 	Mesh meshOffMin;
-	MeshFactory::Build(meshOn, maximalOn);
-	MeshFactory::Build(meshOff, maximalOff);
-	MeshFactory::Build(&meshOnMin, minimalOn);
-	MeshFactory::Build(&meshOffMin, minimalOff);
-
-
-	GameObject* goON = new GameObject("togleOn");
-	GameObject* goOFF = new GameObject("togleOff");
+	GameObject* toggleBG = new GameObject("togleOn");
 	knob = new GameObject("toggleKnob");
 
-	go->AddChild(goON);
-	go->AddChild(goOFF);
+	go->AddChild(toggleBG);
 	go->AddChild(knob);
 
-	goON->AddComponent(new TexturedMeshMaterial("assets/togleOn.png", meshOn));
-	goOFF->AddComponent(new TexturedMeshMaterial("assets/togleOff.png", meshOff));
-	knob->AddComponent(new TexturedMaterial("assets/knob.png"));
+	mat = new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png");
+	mat->SetBlendValue(0.0f);
+
+	toggleBG->AddComponent(mat);
+	knob->AddComponent(new TexturedMaterial("assets/toggleKnobb.png"));
 
 	///////////////////////
-
-	morphOff = new Morph();
-	go->AddComponent(morphOff);
-	morphOff->SetMorph0(meshOffMin);
-	morphOff->SetMorph1(*meshOff);
-	morphOff->SetTargetMorph(meshOff);
-
-
-	morphOn = new Morph();
-	go->AddComponent(morphOn);
-	morphOn->SetMorph0(meshOnMin);
-	morphOn->SetMorph1(*meshOn);
-	morphOn->SetTargetMorph(meshOn);
 	
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
@@ -118,10 +84,9 @@ void Toggle::Update(float deltaTime)
 
 	if(morphing)
 	{
-		morphOff->DoMorph(transition);
-		morphOn->DoMorph(transition);
+		mat->SetBlendValue(transition);
 
-		knob->GetTransformation().Move2DTo(Vector2f(lerp(80,16,transition),16));
+		knob->GetTransformation().Move2DTo(Vector2f(lerp(10,32,transition),0));
 	}
 
 }

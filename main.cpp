@@ -27,8 +27,9 @@ void OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
 void SetupRefBackground()
 {
 	
-	GameObject* RefBG = new GameObject("RefBG");
-	RefBG->AddComponent(new TexturedMaterial("assets/REF.png"));
+	GameObject* RefBG = new GameObject("background");
+	RefBG->AddComponent(new TexturedMaterial("assets/background.png"));
+	//RefBG->AddComponent(new TexturedMaterial("assets/REF.png"));
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
 	
@@ -52,28 +53,82 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::init(argc, argv, 1024, 600, "OGLE by Artur Matkowski");
 
 	SetupRefBackground();
-
+	Text* textMat;
 
 	//OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));
-
+/*
 	GameObject* GaugeRoot = new GameObject("GaugeRoot");
 	GaugeRoot->AddComponent(new Gauge());
 	GaugeRoot->GetTransformation().Move2DBy(Vector2f(800.0f, 300.0f));
 
 	OGLESYSTEMS::pushNodeTo2DHierarchy(GaugeRoot);
+*/
+///////////////////////////
+	GameObject* TogglePodajnikZasobnika = new GameObject("TogglePodajnikZasobnika");
+	TogglePodajnikZasobnika->AddComponent(new Toggle());
+	TogglePodajnikZasobnika->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
+	TogglePodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikZasobnika);
+
+	GameObject* TextPodajnikZasobnika = new GameObject("TextPodajnikZasobnika");
+	TextPodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setOffset(Vector2f(-128.0, -16.0f));
+	textMat->setText("Podajnik\nZasobnika");
+	TextPodajnikZasobnika->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikZasobnika);
+
+///////////////////////////
+	GameObject* TogglePodajnikPieca = new GameObject("TogglePodajnikPieca");
+	TogglePodajnikPieca->AddComponent(new Toggle());
+	TogglePodajnikPieca->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
+	TogglePodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikPieca);
+
+	GameObject* TextPodajnikPieca = new GameObject("TextPodajnikPieca");
+	TextPodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setOffset(Vector2f(-128.0, -16.0f));
+	textMat->setText("Podajnik\nPieca");
+	TextPodajnikPieca->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikPieca);
 
 
-	GameObject* ToggleRoot = new GameObject("ToggleRoot");
-	ToggleRoot->AddComponent(new Toggle());
-	//ToggleRoot->AddComponent(new CircleColider(Vector3f(64.0, 32.0, 0.0), 30));
-	ToggleRoot->AddComponent(new BoxColider(Vector3f(0.0, 32.0, 0.0), Vector3f(128.0, 32.0, 0.0), 30));
-	ToggleRoot->GetTransformation().Move2DBy(Vector2f(0.0f, 128.0f));
+///////////////////////////
+	GameObject* ToggleZapalarka = new GameObject("ToggleZapalarka");
+	ToggleZapalarka->AddComponent(new Toggle());
+	ToggleZapalarka->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
+	ToggleZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleZapalarka);
 
-	GameObject* ToggleRoot2 = new GameObject("ToggleRoot2");
-	ToggleRoot2->AddChild(ToggleRoot);
-	//ToggleRoot2->GetTransformation().Rotate2DBy(30.0f);
+	GameObject* TextZapalarka = new GameObject("TextZapalarka");
+	TextZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setOffset(Vector2f(-128.0, -8.0f));
+	textMat->setText("j J Zapalarka");
+	TextZapalarka->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextZapalarka);
 
-	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleRoot2);
+
+///////////////////////////
+	GameObject* TogglePompaCO = new GameObject("TogglePompaCO");
+	TogglePompaCO->AddComponent(new Toggle());
+	TogglePompaCO->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
+	TogglePompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePompaCO);
+
+	GameObject* TextPompaCO = new GameObject("TextPompaCO");
+	TextPompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setOffset(Vector2f(-128.0, -8.0f));
+	textMat->setText("Pompa c.o.");
+	TextPompaCO->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPompaCO);
+
 
 /*
 	GameObject* materialTestGo = new GameObject("MaterialGO");
@@ -81,11 +136,11 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 */
 
-
+/*
 	GameObject* materialTestGo = new GameObject("ShaderGO");
 	materialTestGo->AddComponent(new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
-
+*/
 	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
 
 

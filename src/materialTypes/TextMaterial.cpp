@@ -65,9 +65,17 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
 	//is the the Freetype bitmap otherwise.
 	for(int j=0; j <height;j++) {
 		for(int i=0; i < width; i++){
+
+			expanded_data[2 * (i + j * width)] = 255;
+
+	    	expanded_data[2 * (i + j * width) + 1] = 
+	        (i >= bitmap.width || j >= bitmap.rows) ? 0 : bitmap.buffer[i + bitmap.width * j];
+
+        /*
 			expanded_data[2*(i+j*width)]= expanded_data[2*(i+j*width)+1] = 
 				(i>=bitmap.width || j>=bitmap.rows) ?
 				0 : bitmap.buffer[i + bitmap.width*j];
+				*/
 		}
 	}
 
