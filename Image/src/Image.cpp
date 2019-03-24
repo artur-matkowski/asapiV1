@@ -2,8 +2,6 @@
 #include <cstring>
 #include <GL/glut.h>
 
-uint Image::m_previouslyBindedTextureID = 0;
-
 Image::Image(bool hasCompletedWithNoErrors)
 	:m_hasCompletedWithNoErrors(hasCompletedWithNoErrors)
 {
@@ -42,10 +40,10 @@ Image::~Image()
 }
 
 void Image::PrepareTexture()
-	{
+{
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	
-	BindTexture();
+	glBindTexture(GL_TEXTURE_2D, m_textureID);
 
 	glTexImage2D(GL_TEXTURE_2D, 0, 4, m_width,
              m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
@@ -53,15 +51,6 @@ void Image::PrepareTexture()
 
 	free(m_textureImage);
 	m_textureImage = 0;
-}
-
-void Image::BindTexture()
-{
-	if(m_previouslyBindedTextureID != m_textureID)
-	{
-		glBindTexture(GL_TEXTURE_2D, m_textureID);
-		m_previouslyBindedTextureID = m_textureID;
-	}
 }
 
 uint Image::GetTextureID()

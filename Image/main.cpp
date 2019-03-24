@@ -69,7 +69,7 @@ void drawScene() {
 	
 	glEnable(GL_TEXTURE_2D);
 	
-		img->BindTexture();
+		glBindTexture(GL_TEXTURE_2D, img->GetTextureID());
 
 
 	
@@ -92,7 +92,7 @@ void drawScene() {
 	glVertex3f(-2.5f, -2.5f, -2.5f);
 	
 	glEnd();
-		img2->BindTexture();
+		glBindTexture(GL_TEXTURE_2D, img2->GetTextureID());
 	
 	//Back
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
@@ -109,7 +109,7 @@ void drawScene() {
 	glVertex3f(2.5f, -2.5f, -2.5f);
 	
 	glEnd();
-		img2->BindTexture();
+		glBindTexture(GL_TEXTURE_2D, img2->GetTextureID());
 	
 	//Left
 	glDisable(GL_TEXTURE_2D);

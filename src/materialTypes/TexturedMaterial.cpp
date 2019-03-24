@@ -12,18 +12,12 @@ TexturedMaterial::~TexturedMaterial()
 
 void TexturedMaterial::Render()
 {
-	float height = (float)tex->GetTexture().GetHeight();
-	float width = (float)tex->GetTexture().GetWidth();
+	float height = (float)tex->GetHeight();
+	float width = (float)tex->GetWidth();
 
 	glEnable(GL_TEXTURE_2D);
 
-	tex->GetTexture().BindTexture();
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, tex->GetMinSamplerMode());
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, tex->GetMagSamplerMode());
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	tex->BindTexture();
 
 	glColor3f(maskColor.x, maskColor.y, maskColor.z);
 	glBegin(GL_QUADS);

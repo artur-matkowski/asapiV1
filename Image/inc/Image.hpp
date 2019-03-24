@@ -12,8 +12,6 @@ class Image
 	int m_width, m_height;
 	void *m_textureImage = 0;
 
-	static uint m_previouslyBindedTextureID;
-
 public:
 	Image(bool isOk = false);
 	Image(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage);
@@ -36,8 +34,6 @@ public:
 	}
 
 	void PrepareTexture();
-
-	void BindTexture();
 
 	uint GetTextureID();
 };
