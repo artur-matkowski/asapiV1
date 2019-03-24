@@ -103,13 +103,7 @@ void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 	{
 		glEnable(GL_TEXTURE_2D);
 
-		texture->GetTexture().BindTexture();
-
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
-		glEnable(GL_BLEND);
-		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+		texture->BindTexture();
 
 		glColor3f(color.x, color.y, color.z);
 		glBegin(GL_TRIANGLES);

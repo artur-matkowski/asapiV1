@@ -26,13 +26,7 @@ void TexturedMeshMaterial::Render()
 
 	glEnable(GL_TEXTURE_2D);
 
-	tex->GetTexture().BindTexture();
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	tex->BindTexture();
 
 	glColor3f(maskColor.x, maskColor.y, maskColor.z);
 	glBegin(GL_TRIANGLES);

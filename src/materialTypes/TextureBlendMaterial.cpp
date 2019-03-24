@@ -25,8 +25,8 @@ void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
 
 void TextureBlendMaterial::Render()
 {
-	float height = (float)texA->GetTexture().GetHeight();
-	float width = (float)texA->GetTexture().GetWidth();
+	float height = (float)texA->GetHeight();
+	float width = (float)texA->GetWidth();
 
 	glUseProgram(shaderID);
 
@@ -42,24 +42,11 @@ void TextureBlendMaterial::Render()
 
 
 	glActiveTexture(GL_TEXTURE0);
-	texA->UseTexture();
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
+	texA->BindTexture();
 
 	glActiveTexture(GL_TEXTURE1);
-	texB->UseTexture();
+	texB->BindTexture();
 
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());
-
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 	glBegin(GL_QUADS);
 

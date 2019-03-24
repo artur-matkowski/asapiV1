@@ -9,43 +9,58 @@
 
 class Texture: public ComponentBase
 {
-	Image* texture = 0;
 	std::string path;
-	static std::map<std::string, Image*> filename2LoadedTextureMap;
+	static std::map<std::string, Texture*> filename2LoadedTextureMap;
 	static std::map<std::string, int> filename2LoadedTextureCopiesCounter;
 
 	GLint magSamplerMode = GL_NEAREST;
 	GLint minSamplerMode = GL_NEAREST;
 
 
+	uint m_textureID;
+	int m_width, m_height;
+
+	static uint m_previouslyBindedTextureID;
+
 public:
 	Texture(std::string filename);
 	~Texture();
-
-	Image& GetTexture()
-	{
-
-		return *texture;
-	}
 
 	ComponentType ComponentTypeID()
 	{
 		return TEXTURE;
 	}
 
-	GLint GetMagSamplerMode()
+	void BindTexture()
 	{
-		return magSamplerMode;
+		//texture->BindTexture();
+
+		if(m_previouslyBindedTextureID != m_textureID)
+		{
+			glBindTexture(GL_TEXTURE_2D, m_textureID);
+			m_previouslyBindedTextureID = m_textureID;
+		}
+
+
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, minSamplerMode);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, magSamplerMode);
+
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	}
-	GLint GetMinSamplerMode()
+	int GetWidth()
 	{
-		return minSamplerMode;
+		return m_width;
+	}
+	int GetHeight()
+	{
+		return m_height;
+	}
+	uint GetTextureID()
+	{
+		return m_textureID;
 	}
 
-	void UseTexture()
-	{
-		GetTexture().BindTexture();
-	}
 
 };
 
