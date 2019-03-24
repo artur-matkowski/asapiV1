@@ -3,6 +3,7 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
+#include "OgleSystems.hpp"
 #include "../../C-Logger/inc/LOG.hpp"
 
 
@@ -107,8 +108,8 @@ void ShaderManager::LoadShaderProgram(const string& shaderName)
 
 	if(it == shaderProgramIDs.end())
 	{
-		string fragAddr = m_programName + string(FRAG_EXTENSION);
-		string vertAddr = m_programName + string(VERT_EXTENSION);
+		string fragAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(FRAG_EXTENSION);
+		string vertAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(VERT_EXTENSION);
 
 		m_ShaderID = LoadShaders(vertAddr.c_str(), fragAddr.c_str());
 

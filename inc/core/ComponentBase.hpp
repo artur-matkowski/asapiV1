@@ -3,7 +3,7 @@
 
 
 enum ComponentType {CAMERA, MESH, TOGGLE, TEXTURE, GAUGE, MORPH, COLIDER, 
-	MATERIAL, componentsCount};
+	MATERIAL, SLIDER, componentsCount};
 
 class GameObject;
 

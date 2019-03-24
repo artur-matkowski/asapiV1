@@ -1,5 +1,6 @@
 #include "Colider.hpp"
 #include "OGLE.hpp"
+#include <math.h> 
 
 void Colider::Init(GameObject & _go)
 {
@@ -163,6 +164,69 @@ bool BoxColider::IsPointed(float mouseX, float mouseY)
 
 	return verticlyInside && horizontalyInside;
 }
+void BoxColider::getReletivePointerCoords(float mouseX, float mouseY, float & coliderX, float coliderY)
+{
+	glPushMatrix();
+
+	go->glRecursiveTransform();
+
+	Vector2f p0 = World2ScreenSpace(boxOrigin);
+	Vector2f p1 = World2ScreenSpace(boxEnd);
+
+	glPopMatrix(); 
+
+	Vector2f diff = p0 - p1;
+
+	bool verticlyInside = false;
+	bool horizontalyInside = false;
+
+	if(diff.y == 0)
+	{
+		verticlyInside = boxWidth > abs(p0.y - mouseY);
+		horizontalyInside = mouseX > p0.x && mouseX < p1.x;
+
+
+		if(p0.x == mouseX)
+			coliderX = 0.0f;
+		else
+			coliderX = (p1.x - p0.x) / (mouseX - p0.x);
+
+		float minY = p0.y - boxWidth;
+		float maxY = p0.y + boxWidth;
+
+		if(minY == mouseX)
+			coliderY = 0.0f;
+		else
+			coliderY = (maxY - minY) / (mouseY - minY);
+
+	}
+	else
+	{
+		double a = (p0.y - p1.y) / (p0.x - p1.x);
+		double b = p0.y - a*p0.x;
+
+		double a1 = -1.0/a;
+		double b1 = mouseY - a1 * mouseX;
+
+		double x3 = (b - b1) / (a1 - a);
+		double y3 = a*x3 + b;
+
+		double d = sqrt((mouseY-y3)*(mouseY-y3) + (mouseX-x3)*(mouseX-x3));
+
+		double d0 = sqrt((p0.y-y3)*(p0.y-y3) + (p0.x-x3)*(p0.x-x3));
+		double d1 = sqrt((p1.y-y3)*(p1.y-y3) + (p1.x-x3)*(p1.x-x3));
+		double dp01 = sqrt((p1.y-p0.y)*(p1.y-p0.y) + (p1.x-p0.x)*(p1.x-p0.x));
+
+		verticlyInside = d < boxWidth;
+		horizontalyInside = d0 < dp01 && d1 < dp01;
+
+
+		//TODO
+		coliderX = nan("");
+		coliderY = nan("");
+	}
+}
+
 void BoxColider::Render()
 {
 	Vector2f p0 = Vector2f(boxOrigin.x, boxOrigin.y);

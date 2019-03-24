@@ -4,7 +4,6 @@
 
 void Toggle::Init(GameObject & _go)
 {
-
 	go = &_go;
 
 
@@ -16,26 +15,13 @@ void Toggle::Init(GameObject & _go)
 
 	mat = new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png");
 
-	LOG_DEBUG("jestem tu", 0);
 	mat->SetBlendValue(0.0f);
 
 	toggleBG->AddComponent(mat);
 	knob->AddComponent(new TexturedMaterial("assets/toggleKnobb.png"));
 
-	///////////////////////
-	
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
-
-/////////////////////////////////////
-	/*
-	TextDS* text = new TextDS();
-	text->setOffset(Vector2f(0,64));
-	text->setFont("Test.ttf", 16);
-	text->setFontDS("Test.ttf", 16);
-	text->setText("Text");
-	go->AddComponent(text);
-	*/
 }
 
 void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
@@ -59,7 +45,6 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 			//LOG_DEBUG("togle mouse clicked event outside x:%d y:%d", data->x, data->y);
 		}
 	}
-
 }
 
 
