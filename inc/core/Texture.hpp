@@ -9,7 +9,6 @@
 
 class Texture: public ComponentBase
 {
-	Image* texture = 0;
 	std::string path;
 	static std::map<std::string, Texture*> filename2LoadedTextureMap;
 	static std::map<std::string, int> filename2LoadedTextureCopiesCounter;

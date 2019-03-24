@@ -10,6 +10,7 @@ class ShadedMaterial : public MaterialBase
 	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);
 
 	GLuint shaderID;
+	ShaderManager m_shaderProgram;
 
 public:
 	ShadedMaterial(const char* assetPath);

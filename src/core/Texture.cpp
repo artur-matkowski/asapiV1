@@ -44,7 +44,4 @@ Texture::Texture(std::string filename)
 Texture::~Texture()
 {
 	filename2LoadedTextureCopiesCounter[path]--;
-
-	if(texture!=0 && filename2LoadedTextureCopiesCounter[path] <= 0)
-		delete texture;
 }

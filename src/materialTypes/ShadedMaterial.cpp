@@ -6,7 +6,8 @@
 
 ShadedMaterial::ShadedMaterial(const char* assetPath)
 {
-	shaderID = LoadShaders("shaders/SimpleVertexShader.vert.glsl", "shaders/SimpleFragmentShader.frag.glsl");
+	m_shaderProgram.LoadShaderProgram("shaders/SimpleVertexShader");
+	//shaderID = LoadShaders("shaders/SimpleVertexShader.vert.glsl", "shaders/SimpleFragmentShader.frag.glsl");
 }
 ShadedMaterial::~ShadedMaterial()
 {
@@ -16,10 +17,12 @@ ShadedMaterial::~ShadedMaterial()
 
 void ShadedMaterial::Render()
 {
+	
 	float height = 100;
 	float width = 100;
 
-	glUseProgram(shaderID);
+	//glUseProgram(shaderID);
+	m_shaderProgram.UseShaderProgram();
 
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

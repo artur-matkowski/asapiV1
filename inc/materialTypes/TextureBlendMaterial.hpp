@@ -12,6 +12,7 @@ class TextureBlendMaterial : public MaterialBase
 	GLuint shaderID;
 	GLfloat blendValue = 0.5;
 
+
 public:
 	TextureBlendMaterial(const char* texAPath, const char* texBPath);
 	~TextureBlendMaterial();

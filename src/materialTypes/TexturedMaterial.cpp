@@ -15,6 +15,8 @@ void TexturedMaterial::Render()
 	float height = (float)tex->GetHeight();
 	float width = (float)tex->GetWidth();
 
+	m_shaderProgram.ResetShaderProgram();
+	
 	glEnable(GL_TEXTURE_2D);
 
 	tex->BindTexture();

@@ -5,10 +5,12 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
-
+#include "ShaderManager.hpp"
 
 class MaterialBase : public ComponentBase
 {
+protected:
+	ShaderManager m_shaderProgram;
 public:
 	ComponentType ComponentTypeID()
 	{
@@ -19,6 +21,5 @@ public:
 	virtual void Render() = 0;
 };
 
-GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path);
 
 #endif

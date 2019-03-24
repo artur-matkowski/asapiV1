@@ -6,11 +6,14 @@ TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* tex
 	texA = new Texture(texAPath);
 	texB = new Texture(texBPath);
 
+	m_shaderProgram.LoadShaderProgram("shaders/TextureBlend");
+/*
 	std::string pathVert = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.vert.glsl");
 	std::string pathFrag = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.frag.glsl");
 
 
 	shaderID = LoadShaders(pathVert.c_str(), pathFrag.c_str());
+	*/
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {
@@ -28,14 +31,15 @@ void TextureBlendMaterial::Render()
 	float height = (float)texA->GetHeight();
 	float width = (float)texA->GetWidth();
 
-	glUseProgram(shaderID);
+	//glUseProgram(shaderID);
+	m_shaderProgram.UseShaderProgram();
 
 
-	glUniform1f(glGetUniformLocation(shaderID, "blendValue"), this->blendValue);
+	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "blendValue"), this->blendValue);
 
 
-    GLuint t1Location = glGetUniformLocation(shaderID, "texA");
-    GLuint t2Location = glGetUniformLocation(shaderID, "texB");
+    GLuint t1Location = glGetUniformLocation(m_shaderProgram.GetProgramID(), "texA");
+    GLuint t2Location = glGetUniformLocation(m_shaderProgram.GetProgramID(), "texB");
 
     glUniform1i(t1Location, 0);
     glUniform1i(t2Location, 1);
@@ -71,7 +75,7 @@ void TextureBlendMaterial::Render()
 	glDisable(GL_BLEND);
 
 
-	glUseProgram(0);
+	//glUseProgram(0);
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
