@@ -2,7 +2,6 @@
 #define H_TEXT
 #include "MaterialBase.hpp"
 #include "Types.hpp"
-
 #include "OpenGL.hpp"
 
 //Some STL headers
@@ -70,10 +69,7 @@ public:
 	};
 
 
-	void setFont(const char * path, int size)
-	{
-    	our_font.init(path, size);
-	}
+	void setFont(const char * path, int size);
 	void setOffset(const Vector2f & _offset)
 	{
 		offset = _offset;

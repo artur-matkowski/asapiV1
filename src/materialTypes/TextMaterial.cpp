@@ -32,12 +32,18 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
 
 	//Load the Glyph for our character.
 	if(FT_Load_Glyph( face, FT_Get_Char_Index( face, ch ), FT_LOAD_DEFAULT ))
-		throw std::runtime_error("FT_Load_Glyph failed");
+	{
+		LOG_WARNING("FT_Load_Glyph failed", 0);
+		return;
+	}
 
 	//Move the face's glyph into a Glyph object.
     FT_Glyph glyph;
     if(FT_Get_Glyph( face->glyph, &glyph ))
-		throw std::runtime_error("FT_Get_Glyph failed");
+    {
+		LOG_WARNING("FT_Get_Glyph failed", 0);
+		return;
+    }
 
 	//Convert the glyph to a bitmap.
 	FT_Glyph_To_Bitmap( &glyph, ft_render_mode_normal, 0, 1 );
@@ -155,7 +161,10 @@ void font_data::init(const char * fname, unsigned int h) {
 	//Create and initilize a freetype font library.
 	FT_Library library;
 	if (FT_Init_FreeType( &library )) 
-		throw std::runtime_error("FT_Init_FreeType failed");
+	{
+		LOG_WARNING("FT_Init_FreeType failed", 0);
+		return;
+	}
 
 	//The object in which Freetype holds information on a given
 	//font is called a "face".
@@ -165,7 +174,10 @@ void font_data::init(const char * fname, unsigned int h) {
 	//Of all the places where the code might die, this is the most likely,
 	//as FT_New_Face will die if the font file does not exist or is somehow broken.
 	if (FT_New_Face( library, fname, 0, &face )) 
-		throw std::runtime_error("FT_New_Face failed (there is probably a problem with your font file)");
+	{
+		LOG_WARNING("FT_New_Face failed (there is probably a problem with your font file)");
+		return;
+	}
 
 	//For some twisted reason, Freetype measures font size
 	//in terms of 1/64ths of pixels.  Thus, to make a font
@@ -323,18 +335,23 @@ void print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 }
 
 
+void Text::setFont(const char * path, int size)
+{
+	string fullPath = OGLESYSTEMS::getPathToExeFolder() + string(path);
+	our_font.init(fullPath.c_str(), size);
+}
 void Text::setText(const char * fmt, ...)
-	{
-		bzero(text, 256);
+{
+	bzero(text, 256);
 
-		va_list		ap;										// Pointer To List Of Arguments
+	va_list		ap;										// Pointer To List Of Arguments
 
-		if (fmt == NULL)									// If There's No Text
-			*text=0;											// Do Nothing
+	if (fmt == NULL)									// If There's No Text
+		*text=0;											// Do Nothing
 
-		else {
-		va_start(ap, fmt);									// Parses The String For Variables
-		    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
-		va_end(ap);											// Results Are Stored In Text
-		}
+	else {
+	va_start(ap, fmt);									// Parses The String For Variables
+	    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
+	va_end(ap);											// Results Are Stored In Text
 	}
+}

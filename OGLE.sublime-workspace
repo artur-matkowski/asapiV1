@@ -152,109 +152,42 @@
 	"buffers":
 	[
 		{
+			"file": "src/materialTypes/TexturedMaterial.cpp",
+			"settings":
+			{
+				"buffer_size": 844,
+				"line_ending": "Unix"
+			}
+		},
+		{
 			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 5081,
+				"buffer_size": 5159,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#ifndef H_TexturedMaterial\n#define H_TexturedMaterial\n#include \"MaterialBase.hpp\"\n#include \"Texture.hpp\"\n#include \"Types.hpp\"\n\n\nclass TexturedMaterial : public MaterialBase\n{\n	Texture* tex = 0;\n	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);\n\npublic:\n	TexturedMaterial(const char* assetPath);\n	~TexturedMaterial();\n\n	void Init(GameObject & _go){ go = &_go; };\n\n	virtual void Render();\n\n	void SetMaskColor(const Vector3f &);\n};\n\n#endif\n",
-			"file": "inc/materialTypes/TexturedMaterial.hpp",
-			"file_size": 434,
-			"file_write_time": 131948794800000000,
-			"settings":
-			{
-				"buffer_size": 434,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#include \"TexturedMaterial.hpp\"\n\nTexturedMaterial::TexturedMaterial(const char* assetPath)\n{\n	tex = new Texture(assetPath);\n}\nTexturedMaterial::~TexturedMaterial()\n{\n	delete tex;\n}\n\n\nvoid TexturedMaterial::Render()\n{\n	float height = (float)tex->GetTexture().GetHeight();\n	float width = (float)tex->GetTexture().GetWidth();\n\n	glEnable(GL_TEXTURE_2D);\n\n	tex->GetTexture().BindTexture();\n\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, tex->GetMinSamplerMode());\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, tex->GetMagSamplerMode());\n\n	glEnable(GL_BLEND);\n	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);\n\n	glColor3f(maskColor.x, maskColor.y, maskColor.z);\n	glBegin(GL_QUADS);\n\n	glNormal3f(0.0, 0.0, 1.0);\n\n	glTexCoord2f(0.0, 1.0);\n	glVertex2f(0.0, 0.0);\n\n	glTexCoord2f(1.0, 1.0);\n	glVertex2f(width, 0.0);\n\n	glTexCoord2f(1.0, 0.0);\n	glVertex2f(width, height);\n\n	glTexCoord2f(0.0, 0.0);\n	glVertex2f(0.0, height);\n\n\n	glEnd();\n\n	glDisable(GL_BLEND);\n	glDisable(GL_TEXTURE_2D);\n\n\n}\n\nvoid TexturedMaterial::SetMaskColor(const Vector3f & color)\n{\n	maskColor = color;\n}",
-			"file": "src/materialTypes/TexturedMaterial.cpp",
-			"file_size": 1081,
-			"file_write_time": 131948794800000000,
-			"settings":
-			{
-				"buffer_size": 1081,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#ifndef H_TextureBlendMaterial\n#define H_TextureBlendMaterial\n#include \"MaterialBase.hpp\"\n#include \"Texture.hpp\"\n#include \"Types.hpp\"\n\n\nclass TextureBlendMaterial : public MaterialBase\n{\n	Texture* texA = 0;\n	Texture* texB = 0;\n	GLuint shaderID;\n	GLfloat blendValue = 0.5;\n\npublic:\n	TextureBlendMaterial(const char* texAPath, const char* texBPath);\n	~TextureBlendMaterial();\n\n	void Init(GameObject & _go){ go = &_go; };\n\n	virtual void Render();\n\n	void SetBlendValue(const GLfloat& blendValue);\n};\n\n#endif\n",
 			"file": "inc/materialTypes/TextureBlendMaterial.hpp",
-			"file_size": 504,
-			"file_write_time": 131978076920000000,
 			"settings":
 			{
-				"buffer_size": 504,
+				"buffer_size": 505,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#include \"TextureBlendMaterial.hpp\"\n\nTextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)\n{\n	texA = new Texture(texAPath);\n	texB = new Texture(texBPath);\n\n	shaderID = LoadShaders(\"shaders/TextureBlend.vert.glsl\", \"shaders/TextureBlend.frag.glsl\");\n}\nTextureBlendMaterial::~TextureBlendMaterial()\n{\n	delete texA;\n	delete texB;\n}\n\nvoid TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)\n{\n	this->blendValue = blendValue;\n}\n\nvoid TextureBlendMaterial::Render()\n{\n	float height = (float)texA->GetTexture().GetHeight();\n	float width = (float)texA->GetTexture().GetWidth();\n\n	glUseProgram(shaderID);\n\n\n	glUniform1f(glGetUniformLocation(shaderID, \"blendValue\"), this->blendValue);\n\n\n    GLuint t1Location = glGetUniformLocation(shaderID, \"texA\");\n    GLuint t2Location = glGetUniformLocation(shaderID, \"texB\");\n\n    glUniform1i(t1Location, 0);\n    glUniform1i(t2Location, 1);\n\n\n	glActiveTexture(GL_TEXTURE0);\n	texA->UseTexture();\n\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());\n\n	glEnable(GL_BLEND);\n	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);\n\n\n	glActiveTexture(GL_TEXTURE1);\n	texB->UseTexture();\n\n\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texA->GetMinSamplerMode());\n	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texA->GetMagSamplerMode());\n\n	glEnable(GL_BLEND);\n	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);\n\n	glBegin(GL_QUADS);\n\n	glNormal3f(0.0, 0.0, 1.0);\n\n	glTexCoord2f(0.0, 1.0);\n	glVertex2f(0.0, 0.0);\n\n	glTexCoord2f(1.0, 1.0);\n	glVertex2f(width, 0.0);\n\n	glTexCoord2f(1.0, 0.0);\n	glVertex2f(width, height);\n\n	glTexCoord2f(0.0, 0.0);\n	glVertex2f(0.0, height);\n\n\n	glEnd();\n\n\n	glDisable(GL_BLEND);\n\n\n	glUseProgram(0);\n	glActiveTexture(GL_TEXTURE0);\n	glBindTexture(GL_TEXTURE_2D, 0);\n}\n",
-			"file": "src/materialTypes/TextureBlendMaterial.cpp",
-			"file_size": 2096,
-			"file_write_time": 131978263910000000,
-			"settings":
-			{
-				"buffer_size": 1885,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#ifndef H_materialBase\n#define H_materialBase\n#include \"ComponentBase.hpp\"\n#include \"Texture.hpp\"\n#include <vector>\n#include <fstream>\n#include <sstream>\n\n\nclass MaterialBase : public ComponentBase\n{\npublic:\n	ComponentType ComponentTypeID()\n	{\n		return MATERIAL;\n	}\n\n\n	virtual void Render() = 0;\n};\n\nGLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path);\n\n#endif\n",
-			"file": "inc/materialTypes/MaterialBase.hpp",
-			"file_size": 391,
-			"file_write_time": 131978076920000000,
-			"settings":
-			{
-				"buffer_size": 391,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#include \"Image.hpp\"\n#include <cstring>\n#include <GL/glut.h>\n\nuint Image::m_previouslyBindedTextureID = 0;\n\nImage::Image(bool hasCompletedWithNoErrors)\n	:m_hasCompletedWithNoErrors(hasCompletedWithNoErrors)\n{\n\n}\n\nImage::Image(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage)\n	:m_width(width)\n	,m_height(height)\n	,m_hasAlpha(hasAlpha)\n	,m_textureImage(textureImage)\n	,m_sizeOfImage(sizeOfImage)\n{\n	glGenTextures(1, &m_textureID);\n}\n\nImage::Image(const Image& cpy)\n	:m_width(cpy.m_width)\n	,m_height(cpy.m_height)\n	,m_hasAlpha(cpy.m_hasAlpha)\n	,m_sizeOfImage(cpy.m_sizeOfImage)\n	,m_hasCompletedWithNoErrors(cpy.m_hasCompletedWithNoErrors)\n{\n	if(cpy.m_textureImage!=0)\n	{\n		m_textureImage = (unsigned char*) malloc(cpy.m_sizeOfImage);\n		memcpy(m_textureImage, cpy.m_textureImage, cpy.m_sizeOfImage);\n	}\n}\n\n\nImage::~Image()\n{\n	if(m_textureImage!=0)\n		free(m_textureImage);\n}\n\nvoid Image::PrepareTexture()\n	{\n	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);\n	\n	BindTexture();\n\n	glTexImage2D(GL_TEXTURE_2D, 0, 4, m_width,\n             m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,\n             m_textureImage);\n\n	free(m_textureImage);\n	m_textureImage = 0;\n}\n\nvoid Image::BindTexture()\n{\n	if(m_previouslyBindedTextureID != m_textureID)\n	{\n		glBindTexture(GL_TEXTURE_2D, m_textureID);\n		m_previouslyBindedTextureID = m_textureID;\n	}\n}\n\nuint Image::GetTextureID()\n{\n	return m_textureID;\n}",
-			"file": "Image/src/Image.cpp",
-			"file_size": 1389,
-			"file_write_time": 131978076920000000,
-			"settings":
-			{
-				"buffer_size": 1389,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#include \"MaterialBase.hpp\"\n\n\nGLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path){\n\n	// Create the shaders\n	GLuint VertexShaderID = glCreateShader(GL_VERTEX_SHADER);\n	GLuint FragmentShaderID = glCreateShader(GL_FRAGMENT_SHADER);\n\n	// Read the Vertex Shader code from the file\n	std::string VertexShaderCode;\n	std::ifstream VertexShaderStream(vertex_file_path, std::ios::in);\n	if(VertexShaderStream.is_open()){\n		std::stringstream sstr;\n		sstr << VertexShaderStream.rdbuf();\n		VertexShaderCode = sstr.str();\n		VertexShaderStream.close();\n	}else{\n		printf(\"Impossible to open %s. Are you in the right directory ? Don't forget to read the FAQ !\\n\", vertex_file_path);\n		getchar();\n		return 0;\n	}\n\n	// Read the Fragment Shader code from the file\n	std::string FragmentShaderCode;\n	std::ifstream FragmentShaderStream(fragment_file_path, std::ios::in);\n	if(FragmentShaderStream.is_open()){\n		std::stringstream sstr;\n		sstr << FragmentShaderStream.rdbuf();\n		FragmentShaderCode = sstr.str();\n		FragmentShaderStream.close();\n	}\n\n	GLint Result = GL_FALSE;\n	int InfoLogLength;\n\n	// Compile Vertex Shader\n	printf(\"Compiling shader : %s\\n\", vertex_file_path);\n	char const * VertexSourcePointer = VertexShaderCode.c_str();\n	glShaderSource(VertexShaderID, 1, &VertexSourcePointer , NULL);\n	glCompileShader(VertexShaderID);\n\n	// Check Vertex Shader\n	glGetShaderiv(VertexShaderID, GL_COMPILE_STATUS, &Result);\n	glGetShaderiv(VertexShaderID, GL_INFO_LOG_LENGTH, &InfoLogLength);\n	if ( InfoLogLength > 0 ){\n		std::vector<char> VertexShaderErrorMessage(InfoLogLength+1);\n		glGetShaderInfoLog(VertexShaderID, InfoLogLength, NULL, &VertexShaderErrorMessage[0]);\n		printf(\"%s\\n\", &VertexShaderErrorMessage[0]);\n	}\n\n	// Compile Fragment Shader\n	printf(\"Compiling shader : %s\\n\", fragment_file_path);\n	char const * FragmentSourcePointer = FragmentShaderCode.c_str();\n	glShaderSource(FragmentShaderID, 1, &FragmentSourcePointer , NULL);\n	glCompileShader(FragmentShaderID);\n\n	// Check Fragment Shader\n	glGetShaderiv(FragmentShaderID, GL_COMPILE_STATUS, &Result);\n	glGetShaderiv(FragmentShaderID, GL_INFO_LOG_LENGTH, &InfoLogLength);\n	if ( InfoLogLength > 0 ){\n		std::vector<char> FragmentShaderErrorMessage(InfoLogLength+1);\n		glGetShaderInfoLog(FragmentShaderID, InfoLogLength, NULL, &FragmentShaderErrorMessage[0]);\n		printf(\"%s\\n\", &FragmentShaderErrorMessage[0]);\n	}\n\n	// Link the program\n	printf(\"Linking program\\n\");\n	GLuint ProgramID = glCreateProgram();\n	glAttachShader(ProgramID, VertexShaderID);\n	glAttachShader(ProgramID, FragmentShaderID);\n	glLinkProgram(ProgramID);\n\n	// Check the program\n	glGetProgramiv(ProgramID, GL_LINK_STATUS, &Result);\n	glGetProgramiv(ProgramID, GL_INFO_LOG_LENGTH, &InfoLogLength);\n	if ( InfoLogLength > 0 ){\n		std::vector<char> ProgramErrorMessage(InfoLogLength+1);\n		glGetProgramInfoLog(ProgramID, InfoLogLength, NULL, &ProgramErrorMessage[0]);\n		printf(\"%s\\n\", &ProgramErrorMessage[0]);\n	}\n	\n	glDetachShader(ProgramID, VertexShaderID);\n	glDetachShader(ProgramID, FragmentShaderID);\n	\n	glDeleteShader(VertexShaderID);\n	glDeleteShader(FragmentShaderID);\n\n	return ProgramID;\n}\n",
-			"file": "src/materialTypes/MaterialBase.cpp",
-			"file_size": 3131,
-			"file_write_time": 131978211570000000,
-			"settings":
-			{
-				"buffer_size": 3116,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"contents": "#ifndef H_ShadedMaterial\n#define H_ShadedMaterial\n#include \"MaterialBase.hpp\"\n#include \"Texture.hpp\"\n#include \"Types.hpp\"\n\n\nclass ShadedMaterial : public MaterialBase\n{\n	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);\n\n	GLuint shaderID;\n\npublic:\n	ShadedMaterial(const char* assetPath);\n	~ShadedMaterial();\n\n	void Init(GameObject & _go){ go = &_go; };\n\n	virtual void Render();\n\n	void SetMaskColor(const Vector3f &);\n};\n\n#endif\n",
 			"file": "inc/materialTypes/ShadedMaterial.hpp",
-			"file_size": 424,
-			"file_write_time": 131978076920000000,
 			"settings":
 			{
-				"buffer_size": 424,
+				"buffer_size": 456,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#include \"ShadedMaterial.hpp\"\n#include <vector>\n#include <fstream>\n#include <sstream>\n#include \"OpenGL.hpp\"\n\nShadedMaterial::ShadedMaterial(const char* assetPath)\n{\n	shaderID = LoadShaders(\"shaders/SimpleVertexShader.vert.glsl\", \"shaders/SimpleFragmentShader.frag.glsl\");\n}\nShadedMaterial::~ShadedMaterial()\n{\n\n}\n\n\nvoid ShadedMaterial::Render()\n{\n	float height = 100;\n	float width = 100;\n\n	glUseProgram(shaderID);\n\n	glEnable(GL_BLEND);\n	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);\n\n	glColor3f(maskColor.x, maskColor.y, maskColor.z);\n	glBegin(GL_QUADS);\n\n	glNormal3f(0.0, 0.0, 1.0);\n\n	glTexCoord2f(0.0, 1.0);\n	glVertex2f(0.0, 0.0);\n\n	glTexCoord2f(1.0, 1.0);\n	glVertex2f(width, 0.0);\n\n	glTexCoord2f(1.0, 0.0);\n	glVertex2f(width, height);\n\n	glTexCoord2f(0.0, 0.0);\n	glVertex2f(0.0, height);\n\n\n	glEnd();\n\n	glDisable(GL_BLEND);\n	glUseProgram(0);\n}\n\nvoid ShadedMaterial::SetMaskColor(const Vector3f & color)\n{\n	maskColor = color;\n}\n",
 			"file": "src/materialTypes/ShadedMaterial.cpp",
-			"file_size": 933,
-			"file_write_time": 131978076920000000,
 			"settings":
 			{
-				"buffer_size": 933,
+				"buffer_size": 1042,
 				"line_ending": "Unix"
 			}
 		}
@@ -309,10 +242,17 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/mnt/pioart/OGLEngine"
+		"/home/artur/mnt/OGLEngine"
 	],
 	"file_history":
 	[
+		"/home/artur/mnt/OGLEngine/main.cpp",
+		"/home/artur/mnt/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
+		"/home/artur/mnt/OGLEngine/src/materialTypes/TextureBlendMaterial.cpp",
+		"/home/artur/mnt/OGLEngine/inc/materialTypes/MaterialBase.hpp",
+		"/home/artur/mnt/OGLEngine/src/materialTypes/MaterialBase.cpp",
+		"/home/artur/mnt/OGLEngine/Logs/LOG_Sun-Mar-24-21:31:51-2019.txt",
+		"/home/artur/mnt/OGLEngine/Image/src/Image.cpp",
 		"/home/artur/mnt/pioart/OGLEngine/makefile",
 		"/home/artur/mnt/pioart/OGLEngine/shaders/TextureBlend.frag.glsl",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src/Image.cpp",
@@ -433,14 +373,7 @@
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/MeshBuilder.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/GameObject.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Transformation.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Types.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/main.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/main_pngtest.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/main_2Dtest.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/Image/main_2Dtest.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/main2.cpp",
-		"/home/artur/tmp/glTutorials/Part 1 The Basics/Lesson 2 Transformations and Timers/source code/main.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/ComponentBase.hpp"
+		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Types.hpp"
 	],
 	"find":
 	{
@@ -514,16 +447,16 @@
 	"groups":
 	[
 		{
-			"selected": 0,
+			"selected": 1,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "main.cpp",
+					"file": "src/materialTypes/TexturedMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 5081,
+						"buffer_size": 844,
 						"regions":
 						{
 						},
@@ -540,76 +473,48 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 532.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "main.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 5159,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1869,
+								1869
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 399.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
 					"type": "text"
 				},
 				{
-					"buffer": 1,
-					"file": "inc/materialTypes/TexturedMaterial.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 434,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 9,
-					"type": "text"
-				},
-				{
 					"buffer": 2,
-					"file": "src/materialTypes/TexturedMaterial.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1081,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 8,
-					"type": "text"
-				},
-				{
-					"buffer": 3,
 					"file": "inc/materialTypes/TextureBlendMaterial.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 504,
+						"buffer_size": 505,
 						"regions":
 						{
 						},
@@ -628,138 +533,22 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 5,
-					"type": "text"
-				},
-				{
-					"buffer": 4,
-					"file": "src/materialTypes/TextureBlendMaterial.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1885,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 513.0,
-						"zoom_level": 1.0
-					},
 					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 5,
-					"file": "inc/materialTypes/MaterialBase.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 391,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								265,
-								265
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 6,
 					"type": "text"
 				}
 			]
 		},
 		{
-			"selected": 3,
+			"selected": 1,
 			"sheets":
 			[
 				{
-					"buffer": 6,
-					"file": "Image/src/Image.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1389,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								1362,
-								1362
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 3,
-					"type": "text"
-				},
-				{
-					"buffer": 7,
-					"file": "src/materialTypes/MaterialBase.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 3116,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								59,
-								59
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				},
-				{
-					"buffer": 8,
+					"buffer": 3,
 					"file": "inc/materialTypes/ShadedMaterial.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 424,
+						"buffer_size": 456,
 						"regions":
 						{
 						},
@@ -778,16 +567,16 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 7,
+					"stack_index": 4,
 					"type": "text"
 				},
 				{
-					"buffer": 9,
+					"buffer": 4,
 					"file": "src/materialTypes/ShadedMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 933,
+						"buffer_size": 1042,
 						"regions":
 						{
 						},
@@ -807,7 +596,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 3,
 					"type": "text"
 				}
 			]
@@ -841,7 +630,7 @@
 		"cols":
 		[
 			0.0,
-			0.42252078211,
+			0.420139829729,
 			1.0
 		],
 		"rows":
