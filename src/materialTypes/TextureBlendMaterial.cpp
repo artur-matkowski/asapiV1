@@ -47,6 +47,7 @@ void TextureBlendMaterial::Render()
 	glActiveTexture(GL_TEXTURE1);
 	texB->BindTexture();
 
+
 	glBegin(GL_QUADS);
 
 	glNormal3f(0.0, 0.0, 1.0);
