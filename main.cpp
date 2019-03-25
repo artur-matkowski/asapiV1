@@ -144,13 +144,27 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderRuszt);
 
 
+	GameObject* Sliders = new GameObject("Sliders");
+	Sliders->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
+	Sliders->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
+	Sliders->GetTransformation().Move2DBy(Vector2f(100.0f, 449.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(Sliders);
 
-	GameObject* SliderWentylator = new GameObject("SliderWentylator");
-	SliderWentylator->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
-	SliderWentylator->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
-	SliderWentylator->GetTransformation().Move2DBy(Vector2f(100.0f, 449.0f));
-	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderWentylator);
+	GameObject* TextRuszt = new GameObject("TextRuszt");
+	TextRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 339.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setText("Ruszt");
+	TextRuszt->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextRuszt);
 
+	GameObject* TextWentylator = new GameObject("TextWentylator");
+	TextWentylator->GetTransformation().Move2DBy(Vector2f(100.0f, 419.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setText("Wentylator");
+	TextWentylator->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextWentylator);
 
 	GameObject* TempCO = new GameObject("TempCO");
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
@@ -187,6 +201,8 @@ int main(int argc, char** argv) {
 	SlimakPodajnika->AddComponent(new Slimak(0.2));
 	SlimakPodajnika->GetTransformation().Move2DBy(Vector2f(780.0f, 270.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SlimakPodajnika);
+
+
 
 
 
