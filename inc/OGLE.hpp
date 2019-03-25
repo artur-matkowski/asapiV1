@@ -12,6 +12,7 @@
 #include "Renderer.hpp"
 #include "Gauge.hpp"
 #include "Toggle.hpp"
+#include "Slider.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

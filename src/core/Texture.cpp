@@ -44,4 +44,9 @@ Texture::Texture(std::string filename)
 Texture::~Texture()
 {
 	filename2LoadedTextureCopiesCounter[path]--;
+
+	if(filename2LoadedTextureCopiesCounter[path] == 0)
+	{
+		//TODO delete texture from openGL
+	}
 }

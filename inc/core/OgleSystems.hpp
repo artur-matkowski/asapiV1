@@ -8,7 +8,6 @@
 #include "Materials.hpp"
 #include "GameObject.hpp"
 #include "Renderer.hpp"
-#include "Gauge.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

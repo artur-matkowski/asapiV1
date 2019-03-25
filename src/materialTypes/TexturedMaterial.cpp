@@ -3,6 +3,9 @@
 TexturedMaterial::TexturedMaterial(const char* assetPath)
 {
 	tex = new Texture(assetPath);
+	
+	height = (float)tex->GetHeight();
+	width = (float)tex->GetWidth();
 }
 TexturedMaterial::~TexturedMaterial()
 {
@@ -12,8 +15,6 @@ TexturedMaterial::~TexturedMaterial()
 
 void TexturedMaterial::Render()
 {
-	float height = (float)tex->GetHeight();
-	float width = (float)tex->GetWidth();
 
 	m_shaderProgram.ResetShaderProgram();
 	

@@ -75,17 +75,11 @@ int main(int argc, char** argv) {
 
 	GameObject* TextPodajnikZasobnika = new GameObject("TextPodajnikZasobnika");
 	TextPodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
-	LOG_DEBUG("QRWAAAA0", 0);
 	textMat = new Text();
-	LOG_DEBUG("QRWAAAA1", 0);
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
-	LOG_DEBUG("QRWAAAA2", 0);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
-	LOG_DEBUG("QRWAAAA3", 0);
 	textMat->setText("Podajnik\nZasobnika");
-	LOG_DEBUG("QRWAAAA4", 0);
 	TextPodajnikZasobnika->AddComponent(textMat);
-	LOG_DEBUG("QRWAAAA5", 0);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikZasobnika);
 
 ///////////////////////////
@@ -140,6 +134,14 @@ int main(int argc, char** argv) {
 	textMat->setText("Pompa c.o.");
 	TextPompaCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPompaCO);
+
+
+
+	GameObject* SliderRuszt = new GameObject("SliderRuszt");
+	SliderRuszt->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(200.0, 0.0)));
+	SliderRuszt->AddComponent(new BoxColider(Vector3f(-16.0, 16.0, 0.0), Vector3f(217.0, 16.0, 0.0), 20));
+	SliderRuszt->GetTransformation().Move2DBy(Vector2f(125.0f, 329.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderRuszt);
 
 
 /*

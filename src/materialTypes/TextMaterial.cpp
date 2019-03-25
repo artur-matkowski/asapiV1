@@ -175,7 +175,7 @@ void font_data::init(const char * fname, unsigned int h) {
 	//as FT_New_Face will die if the font file does not exist or is somehow broken.
 	if (FT_New_Face( library, fname, 0, &face )) 
 	{
-		LOG_WARNING("FT_New_Face failed (there is probably a problem with your font file)");
+		LOG_WARNING("FT_New_Face failed (there is probably a problem with your font file)", 0);
 		return;
 	}
 

@@ -11,8 +11,8 @@ class  Transformation
 	Vector3f scale;
 
 public:
-	 Transformation();
-	~ Transformation();
+	Transformation();
+	~Transformation();
 	
 	void MoveBy(Vector3f diff);
 	void RotateBy(Vector3f diff);
