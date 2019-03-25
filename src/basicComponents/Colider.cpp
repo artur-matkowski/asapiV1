@@ -7,7 +7,7 @@ void Colider::Init(GameObject & _go)
 	go = &_go;
 };
 
-Vector2f Colider::World2ScreenSpace(const Vector3f & point)
+Vector2f World2ScreenSpace(const Vector3f & point)
 {
 	GLfloat mat[16];
 
@@ -115,7 +115,7 @@ double DistancePoint2Line(Vector2f p0, Vector2f p1, Vector2f point)
 	return sqrt((point.y-y3)*(point.y-y3) + (point.x-x3)*(point.x-x3));
 }
 
-bool BoxColider::IsPointed(float mouseX, float mouseY)
+bool BoxColider::IsPointed(float mouseX, float mouseY )
 {
 	glPushMatrix();
 

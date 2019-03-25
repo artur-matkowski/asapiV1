@@ -3,10 +3,12 @@
 #include "GameObject.hpp"
 #include <math.h> 
 
+Vector2f World2ScreenSpace(const Vector3f &);
+
+
 class Colider : public ComponentBase
 {
 protected:	
-	Vector2f World2ScreenSpace(const Vector3f &);
 public:
 	ComponentType ComponentTypeID()
 	{

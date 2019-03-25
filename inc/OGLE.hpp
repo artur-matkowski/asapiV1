@@ -13,6 +13,7 @@
 #include "Gauge.hpp"
 #include "Toggle.hpp"
 #include "Slider.hpp"
+#include "Slimak.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

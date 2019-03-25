@@ -181,7 +181,9 @@ void Render2Dgo(GameObject & go)
 	}
 	
 	if(colider!=0)	
-		colider->Render();
+	{
+	//	colider->Render();
+	}
 
 	for(int i=0; i<go.GetChildCount(); ++i)
 	{

@@ -4,10 +4,13 @@
 #include <sstream>
 #include "OpenGL.hpp"
 
-ShadedMaterial::ShadedMaterial(const char* assetPath)
+ShadedMaterial::ShadedMaterial()
 {
-	m_shaderProgram.LoadShaderProgram("shaders/SimpleVertexShader");
-	//shaderID = LoadShaders("shaders/SimpleVertexShader.vert.glsl", "shaders/SimpleFragmentShader.frag.glsl");
+	m_shaderProgram.LoadShaderProgram("shaders/slimak");
+
+	color[0] = 0.74;
+	color[1] = 0.84;
+	color[2] = 1.0;
 }
 ShadedMaterial::~ShadedMaterial()
 {
@@ -17,17 +20,17 @@ ShadedMaterial::~ShadedMaterial()
 
 void ShadedMaterial::Render()
 {
-	
-	float height = 100;
-	float width = 100;
+	float height = 30;
+	float width = 90;
 
-	//glUseProgram(shaderID);
 	m_shaderProgram.UseShaderProgram();
+
+	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "state"), this->state);
+	glUniform3fv(glGetUniformLocation(m_shaderProgram.GetProgramID(), "color"), 1, this->color);
 
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-	glColor3f(maskColor.x, maskColor.y, maskColor.z);
 	glBegin(GL_QUADS);
 
 	glNormal3f(0.0, 0.0, 1.0);
@@ -48,10 +51,12 @@ void ShadedMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	glUseProgram(0);
+	m_shaderProgram.ResetShaderProgram();
 }
 
-void ShadedMaterial::SetMaskColor(const Vector3f & color)
+void ShadedMaterial::setColor(Vector3f color)
 {
-	maskColor = color;
+	color[0] = color.x;
+	color[1] = color.y;
+	color[2] = color.z;
 }

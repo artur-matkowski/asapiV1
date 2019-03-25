@@ -12,14 +12,14 @@ void Slider::Init(GameObject & _go)
 	go->AddChild(toggleBG);
 	go->AddChild(knob);
 
-	TexturedMaterial* mat = new TexturedMaterial("assets/sliderKnobb.png");
+	mat = new TexturedMaterial("assets/sliderKnobb.png");
 
 	knob->AddComponent(mat);
 
 	float texW = mat->GetWidth();
 	float texH = mat->GetHeight();
 
-	go->GetPivotTransformation().Move2DTo(Vector2f(texW, texH));
+	//go->GetPivotTransformation().Move2DTo(Vector2f(texW * 0.5, texH * 0.5));
 
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Slider::OnMouseClicked, this);
@@ -46,28 +46,35 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		if(isPointed)
 		{
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
-			Vector2f diff = _this->m_stop - _this->m_start;
+
+			glPushMatrix();
+
+			_this->go->glRecursiveTransform();
+
+			Vector2f p0 = World2ScreenSpace(Vector3f(_this->m_start.x, _this->m_start.y, 0.0));
+			Vector2f p1 = World2ScreenSpace(Vector3f(_this->m_stop.x, _this->m_stop.y, 0.0));
+
+			glPopMatrix(); 
+
+			Vector2f diff = p0 - p1;
 
 			if(diff.y == 0)
 			{
-				if(mouseX <= _this->m_start.x) //if defiding by zero
+				if(mouseX <= p0.x) //if defiding by zero
 				{
 					_this->state = 0.0f;
 				}
-				else if(mouseX >= _this->m_stop.x) //if defiding by zero
+				else if(mouseX >= p1.x) //if defiding by zero
 				{
 					_this->state = 1.0f;
 				}
 				else
 				{
-					_this->state = (mouseX - _this->m_start.x) / (_this->m_stop.x - _this->m_start.x);
+					_this->state = (mouseX - p0.x) / (p1.x - p0.x);
 				}
 			}
 			else
 			{
-				Vector2f p0 = _this->m_start;
-				Vector2f p1 = _this->m_stop;
-
 				double a = (p0.y - p1.y) / (p0.x - p1.x);
 				double b = p0.y - a*p0.x;
 
@@ -96,11 +103,11 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 					_this->state = d0 / dp01;
 				}				
 			}
-			_this->knob->GetTransformation().Move2DTo(lerp(_this->m_start, _this->m_start, _this->state));
+			_this->knob->GetTransformation().Move2DTo(lerp(_this->m_start, _this->m_stop, 1.0-_this->state));
+			_this->knob->GetTransformation().Move2DBy(Vector2f(_this->mat->GetWidth() * -0.5, 0.0));
 		}
 		else
 		{
-			//LOG_DEBUG("togle mouse clicked event outside x:%d y:%d", data->x, data->y);
 		}
 	}
 }

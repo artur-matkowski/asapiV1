@@ -138,17 +138,64 @@ int main(int argc, char** argv) {
 
 
 	GameObject* SliderRuszt = new GameObject("SliderRuszt");
-	SliderRuszt->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(200.0, 0.0)));
-	SliderRuszt->AddComponent(new BoxColider(Vector3f(-16.0, 16.0, 0.0), Vector3f(217.0, 16.0, 0.0), 20));
-	SliderRuszt->GetTransformation().Move2DBy(Vector2f(125.0f, 329.0f));
+	SliderRuszt->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
+	SliderRuszt->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
+	SliderRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 369.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderRuszt);
 
 
-/*
-	GameObject* materialTestGo = new GameObject("MaterialGO");
-	materialTestGo->AddComponent(new TexturedMaterial("assets/GlassPanelAndSliderBG.png"));
-	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
-*/
+
+	GameObject* SliderWentylator = new GameObject("SliderWentylator");
+	SliderWentylator->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
+	SliderWentylator->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
+	SliderWentylator->GetTransformation().Move2DBy(Vector2f(100.0f, 449.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderWentylator);
+
+
+	GameObject* TempCO = new GameObject("TempCO");
+	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setText("68C");
+	TempCO->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TempCO);
+
+
+
+	GameObject* TempPow = new GameObject("TempPow");
+	TempPow->GetTransformation().Move2DBy(Vector2f(470.0f, 386.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setText("68C");
+	TempPow->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPow);
+
+
+
+	GameObject* TempPieca = new GameObject("TempPieca");
+	TempPieca->GetTransformation().Move2DBy(Vector2f(600.0f, 386.0f));
+	textMat = new Text();
+	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setText("68C");
+	TempPieca->AddComponent(textMat);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPieca);
+
+
+
+
+	GameObject* SlimakPodajnika = new GameObject("SlimakPodajnika");
+	SlimakPodajnika->AddComponent(new Slimak(0.2));
+	SlimakPodajnika->GetTransformation().Move2DBy(Vector2f(780.0f, 270.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(SlimakPodajnika);
+
+
+
+	GameObject* SlimakPieca = new GameObject("SlimakPieca");
+	SlimakPieca->AddComponent(new Slimak(-0.2));
+	SlimakPieca->GetTransformation().Move2DBy(Vector2f(780.0f, 350.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(SlimakPieca);
+
+
 
 /*
 	GameObject* materialTestGo = new GameObject("ShaderGO");

@@ -11,6 +11,8 @@ protected:
 
 	GameObject* knob;
 
+	TexturedMaterial* mat;
+
 	Vector2f m_start;
 	Vector2f m_stop;
 public:

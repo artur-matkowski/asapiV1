@@ -7,20 +7,28 @@
 
 class ShadedMaterial : public MaterialBase
 {
-	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);
-
 	GLuint shaderID;
 	ShaderManager m_shaderProgram;
 
+	float state = 0.5;
+	//Vector3f color = Vector3f(1.0, 0.0, 1.0);
+	GLfloat color[3];
+
+
 public:
-	ShadedMaterial(const char* assetPath);
+	ShadedMaterial();
 	~ShadedMaterial();
 
 	void Init(GameObject & _go){ go = &_go; };
 
 	virtual void Render();
 
-	void SetMaskColor(const Vector3f &);
+	void setState(float val)
+	{
+		state = val;
+	}
+
+	void setColor(Vector3f color);
 };
 
 #endif
