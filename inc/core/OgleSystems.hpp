@@ -107,7 +107,7 @@ public:
 		    return result;
 		}
 
-		void init()
+		void OnAwake()
 		{
 #ifdef NO_DEBUG_INFO
 			our_font.init("Test.ttf", 12);

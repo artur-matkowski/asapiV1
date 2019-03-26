@@ -15,7 +15,7 @@ public:
 		return COLIDER;
 	}
 
-	virtual void Init(GameObject &);
+	virtual void OnAttach(GameObject &);
 	virtual void Update(float deltaTime) {};
 
 	virtual bool IsPointed(float mouseX, float mouseY) = 0;
@@ -29,7 +29,7 @@ protected:
 	float radius;
 	int num_segments;
 public:
-	void Init(GameObject &);
+	void OnAttach(GameObject &);
 	CircleColider(const Vector3f & _position, const float & _radius);
 
 	bool IsPointed(float mouseX, float mouseY);
@@ -43,7 +43,7 @@ protected:
 	Vector3f boxEnd;
 	float boxWidth;
 public:
-	void Init(GameObject &);
+	void OnAttach(GameObject &);
 	BoxColider(const Vector3f & boxOrigin, const Vector3f & boxEnd, const float & boxWidth);
 
 	bool IsPointed(float mouseX, float mouseY);

@@ -55,7 +55,6 @@ int main(int argc, char** argv) {
 	SetupRefBackground();
 	Text* textMat;
 
-	//OGLESYSTEMS::pushNodeTo2DHierarchy(SetupGlassPanel(16, 16));
 /*
 	GameObject* GaugeRoot = new GameObject("GaugeRoot");
 	GaugeRoot->AddComponent(new Gauge());
@@ -67,7 +66,6 @@ int main(int argc, char** argv) {
 	
 	GameObject* TogglePodajnikZasobnika = new GameObject("TogglePodajnikZasobnika");
 	TogglePodajnikZasobnika->AddComponent(new Toggle());
-	TogglePodajnikZasobnika->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
 	//TogglePodajnikZasobnika->GetTransformation().Rotate2DBy(89.0f);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikZasobnika);
@@ -86,7 +84,6 @@ int main(int argc, char** argv) {
 	
 	GameObject* TogglePodajnikPieca = new GameObject("TogglePodajnikPieca");
 	TogglePodajnikPieca->AddComponent(new Toggle());
-	TogglePodajnikPieca->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePodajnikPieca);
 
@@ -104,7 +101,6 @@ int main(int argc, char** argv) {
 	
 	GameObject* ToggleZapalarka = new GameObject("ToggleZapalarka");
 	ToggleZapalarka->AddComponent(new Toggle());
-	ToggleZapalarka->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	ToggleZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(ToggleZapalarka);
 
@@ -122,7 +118,6 @@ int main(int argc, char** argv) {
 	
 	GameObject* TogglePompaCO = new GameObject("TogglePompaCO");
 	TogglePompaCO->AddComponent(new Toggle());
-	TogglePompaCO->AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 20));
 	TogglePompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TogglePompaCO);
 
@@ -138,15 +133,13 @@ int main(int argc, char** argv) {
 
 
 	GameObject* SliderRuszt = new GameObject("SliderRuszt");
-	SliderRuszt->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
-	SliderRuszt->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
+	SliderRuszt->AddComponent(new Slider(Vector2f(180.0, 0.0)));
 	SliderRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 369.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SliderRuszt);
 
 
 	GameObject* Sliders = new GameObject("Sliders");
-	Sliders->AddComponent(new Slider(Vector2f(0.0, 0.0), Vector2f(180.0, 0.0)));
-	Sliders->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(212.0, 16.0, 0.0), 20));
+	Sliders->AddComponent(new Slider(Vector2f(180.0, 0.0)));
 	Sliders->GetTransformation().Move2DBy(Vector2f(100.0f, 449.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(Sliders);
 

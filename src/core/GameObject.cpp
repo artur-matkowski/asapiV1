@@ -40,6 +40,8 @@ void GameObject::AddComponent(ComponentBase * component)
 	}
 
 	Components.push_back(component);
+
+	component->OnAttach(*this);
 }
 
 ComponentBase* GameObject::GetComponent(ComponentType t)
@@ -59,13 +61,13 @@ ComponentBase* GameObject::GetComponent(ComponentType t)
 }
 
 
-void GameObject::SetParent(GameObject * _Parent)
+void GameObject::OnAttach(GameObject * _Parent)
 {
-	if(Parent==0)
+	if(Parent!=0)
 	{
-		Parent = _Parent;
-		LOG_DEBUG("setting parent GO: %s", getPath().c_str());
+		LOG_DEBUG("overriding parent GO: %s", getPath().c_str());
 	}
+	Parent = _Parent;
 }
 
 void GameObject::glRecursiveTransform()
@@ -85,7 +87,7 @@ void GameObject::glRecursiveTransform()
 void GameObject::AddChild(GameObject * child)
 {
 	Children.push_back(child);	
-	child->SetParent(this);
+	child->OnAttach(this);
 }
 GameObject* GameObject::GetChild(int i)
 {
@@ -109,16 +111,16 @@ void GameObject::Update(float deltaTime)
 	}
 }
 
-void GameObject::Init()
+void GameObject::OnAwake()
 {
 	for(int i=0; i<Components.size(); ++i)
 	{
-		Components[i]->Init(*this);
+		Components[i]->OnAwake();
 	}
 
 	for(int i=0; i<Children.size(); ++i)
 	{
-		Children[i]->Init();
+		Children[i]->OnAwake();
 	}
 
 }

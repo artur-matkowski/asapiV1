@@ -14,7 +14,7 @@ protected:
 public:
 	virtual ComponentType ComponentTypeID() = 0;
 
-	virtual void Init(GameObject & _go) { go = &_go; };
+	void Init(GameObject & _go) { go = &_go; };
 
 	virtual void OnAttach(GameObject & _go) { go = &_go; };
 	virtual void OnAwake(){};

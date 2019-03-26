@@ -1,7 +1,7 @@
 #include "Slider.hpp"
 #include "morph.hpp"
 
-void Slider::Init(GameObject & _go)
+void Slider::OnAttach(GameObject & _go)
 {
 	go = &_go;
 
@@ -19,14 +19,13 @@ void Slider::Init(GameObject & _go)
 	float texW = mat->GetWidth();
 	float texH = mat->GetHeight();
 
-	//go->GetPivotTransformation().Move2DTo(Vector2f(texW * 0.5, texH * 0.5));
-
-
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Slider::OnMouseClicked, this);
+
+	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 20));
 }
-Slider::Slider(Vector2f _start, Vector2f _stop)
-	:m_start(_start)
-	,m_stop(_stop)
+Slider::Slider(Vector2f span)
+	:m_start(Vector2f(0.0, 0.0))
+	,m_stop(span)
 {
 
 }

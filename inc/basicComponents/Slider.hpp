@@ -21,8 +21,8 @@ public:
 		return SLIDER;
 	}
 
-	void Init(GameObject &);
-	Slider(Vector2f start, Vector2f stop);
+	void OnAttach(GameObject &);
+	Slider(Vector2f span);
 
 	void Update(float deltaTime);
 

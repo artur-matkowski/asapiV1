@@ -1,6 +1,6 @@
 #include "Slimak.hpp"
 
-void Slimak::Init(GameObject & _go)
+void Slimak::OnAttach(GameObject & _go)
 {
 	go = &_go;
 

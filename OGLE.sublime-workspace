@@ -4,16 +4,20 @@
 		"selected_items":
 		[
 			[
+				"Vec",
+				"Vector2f"
+			],
+			[
+				"Ve",
+				"Vector2f"
+			],
+			[
 				"mesh",
 				"_mesh"
 			],
 			[
 				"mouse",
 				"mouseY"
-			],
-			[
-				"Vec",
-				"Vector3f"
 			],
 			[
 				"inc",
@@ -152,10 +156,10 @@
 	"buffers":
 	[
 		{
-			"file": "src/materialTypes/TexturedMaterial.cpp",
+			"file": "src/core/GameObject.cpp",
 			"settings":
 			{
-				"buffer_size": 844,
+				"buffer_size": 2289,
 				"line_ending": "Unix"
 			}
 		},
@@ -163,31 +167,31 @@
 			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 5159,
+				"buffer_size": 6925,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/materialTypes/TextureBlendMaterial.hpp",
+			"file": "makefile",
 			"settings":
 			{
-				"buffer_size": 505,
+				"buffer_size": 2574,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/materialTypes/ShadedMaterial.hpp",
-			"settings":
-			{
-				"buffer_size": 456,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/materialTypes/ShadedMaterial.cpp",
+			"file": "/home/artur/Dokumenty/projekty/pioart/Sternik/makefile",
 			"settings":
 			{
 				"buffer_size": 1042,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/materialTypes/TextMaterial.cpp",
+			"settings":
+			{
+				"buffer_size": 10578,
 				"line_ending": "Unix"
 			}
 		}
@@ -242,10 +246,52 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/mnt/OGLEngine"
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/MaterialBase.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/MaterialBase.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/Sternik/main.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Slider.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/OgleSystems.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TextureBlendMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Colider.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/morph.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/ComponentBase.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/GameObject.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/ComponentBase.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Gauge.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Toggle.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slimak.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Gauge.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Colider.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Slimak.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/morph.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/main.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/ShadedMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/slimak.frag.glsl",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Types.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Renderer.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/slimak.vert.glsl",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TextMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextureBlendMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TexturedMaterial.cpp",
 		"/home/artur/mnt/OGLEngine/main.cpp",
 		"/home/artur/mnt/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
 		"/home/artur/mnt/OGLEngine/src/materialTypes/TextureBlendMaterial.cpp",
@@ -261,49 +307,27 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Texture.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/Materials.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/C-Logger/src/LOG.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/MaterialBase.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleVertexShader.vert.glsl",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/C-Logger/inc/LOG.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/OgleSystems.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OpenGL.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src/pngConstructor.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/ShadedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Gauge.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Renderer.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Types.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleVertexShader.vertexshader",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleFragmentShader.fragmentshader",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/main.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TexturedMeshMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TexturedMeshMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TexturedMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/morph.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Toggle.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/GameObject.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Mesh.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/morph.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/ComponentBase.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/ComponentBase.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Texture.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TextMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/MeshBuilder.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Text.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Text.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Renderer.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/makefile",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/materialBase.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Slider.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/.gitmodules",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/OGLE.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
 		"/home/artur/.config/sublime-text-3/Packages/User/Default (Linux).sublime-keymap",
 		"/home/artur/Dokumenty/projekty/pioart/ds18b20/main.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/README",
@@ -315,9 +339,6 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/Freetype.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/MeshBuilder.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Transformation.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Colider.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Gauge.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Physix.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Physix.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh2D.hpp",
@@ -365,15 +386,7 @@
 		"/home/artur/Dokumenty/projekty/OGLEngine/.gitignore",
 		"/home/artur/Dokumenty/projekty/OGLEngine/OGLE.sublime-project",
 		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Mesh.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Types.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/GameObject.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Transformation.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/MeshBuilder.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/MeshBuilder.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Transformation.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/hpp/Types.hpp"
+		"/home/artur/Dokumenty/projekty/OGLEngine/cpp/Types.cpp"
 	],
 	"find":
 	{
@@ -447,16 +460,136 @@
 	"groups":
 	[
 		{
-			"selected": 1,
+			"selected": 2,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "src/materialTypes/TexturedMaterial.cpp",
+					"file": "src/core/GameObject.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 844,
+						"buffer_size": 2289,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								726,
+								726
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 285.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "main.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 6925,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								6925,
+								6925
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "makefile",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2574,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2505,
+								2505
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/Makefile/Makefile.tmLanguage"
+						},
+						"translation.x": -0.0,
+						"translation.y": 684.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				}
+			]
+		},
+		{
+			"selected": 1,
+			"sheets":
+			[
+				{
+					"buffer": 3,
+					"file": "/home/artur/Dokumenty/projekty/pioart/Sternik/makefile",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1042,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								262,
+								262
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/Makefile/Makefile.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "src/materialTypes/TextMaterial.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 10578,
 						"regions":
 						{
 						},
@@ -477,126 +610,6 @@
 						"zoom_level": 1.0
 					},
 					"stack_index": 1,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "main.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 5159,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								1869,
-								1869
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 399.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "inc/materialTypes/TextureBlendMaterial.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 505,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				}
-			]
-		},
-		{
-			"selected": 1,
-			"sheets":
-			[
-				{
-					"buffer": 3,
-					"file": "inc/materialTypes/ShadedMaterial.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 456,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								146,
-								146
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				},
-				{
-					"buffer": 4,
-					"file": "src/materialTypes/ShadedMaterial.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1042,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								216,
-								216
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.tmLanguage",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 3,
 					"type": "text"
 				}
 			]
@@ -630,7 +643,7 @@
 		"cols":
 		[
 			0.0,
-			0.420139829729,
+			0.478884224348,
 			1.0
 		],
 		"rows":
@@ -694,7 +707,7 @@
 	"show_open_files": false,
 	"show_tabs": true,
 	"side_bar_visible": true,
-	"side_bar_width": 220.0,
+	"side_bar_width": 330.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

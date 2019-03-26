@@ -222,9 +222,9 @@ void OGLESYSTEMS::start(float fpsLimiter)
 {
 	int miliseconds = 1000.0 / fpsLimiter;
 
-    OGLESYSTEMS::getobj().root3D.Init();
-    OGLESYSTEMS::getobj().root2D.Init();
-	OGLESYSTEMS::DebugInfo.init();
+    OGLESYSTEMS::getobj().root3D.OnAwake();
+    OGLESYSTEMS::getobj().root2D.OnAwake();
+	OGLESYSTEMS::DebugInfo.OnAwake();
 
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();

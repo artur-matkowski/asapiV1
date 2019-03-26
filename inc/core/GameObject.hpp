@@ -26,7 +26,7 @@ class GameObject
 	Transformation transform;
 	Transformation pivot;
 
-	void SetParent(GameObject * Parent);
+	void OnAttach(GameObject * Parent);
 
 	bool visible = true;
 
@@ -74,7 +74,7 @@ public:
 	GameObject* GetChild(int i);
 	int GetChildCount();
 
-	void Init();
+	void OnAwake();
 	void Update(float deltaTime);
 
 	string getName();

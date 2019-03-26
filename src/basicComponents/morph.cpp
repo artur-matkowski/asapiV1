@@ -1,7 +1,7 @@
 #include "morph.hpp"
 
 
-void Morph::Init(GameObject & _go)
+void Morph::OnAttach(GameObject & _go)
 {
 	go = &_go;
 }

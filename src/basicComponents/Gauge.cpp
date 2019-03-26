@@ -14,7 +14,7 @@ GameObject* CreateGO(float width, float height, std::string pngFilename, GameObj
 	return gui;
 }
 
-void Gauge::Init(GameObject & _go)
+void Gauge::OnAttach(GameObject & _go)
 {
 	go = &_go;
 

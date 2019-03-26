@@ -95,7 +95,8 @@ lib: __Start__
 	cp lib$(OUT).so /usr/local/lib/lib$(OUT).so
 
 libs: CC += -fPIC
-libs: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(SOURCES)
+libs: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(MATERIAL_SOURCES) $(SOURCES)
+	rm lib$(OUT).a
 	ar rcs lib$(OUT).a $(OBJECTS) $(DEPOBJ)
 
 all: submodules __Start__

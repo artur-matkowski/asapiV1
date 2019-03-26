@@ -19,7 +19,7 @@ public:
 		return TOGGLE;
 	}
 
-	void Init(GameObject &);
+	void OnAttach(GameObject &);
 
 	void Update(float deltaTime);
 

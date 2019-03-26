@@ -2,7 +2,7 @@
 #include "OGLE.hpp"
 #include <math.h> 
 
-void Colider::Init(GameObject & _go)
+void Colider::OnAttach(GameObject & _go)
 {
 	go = &_go;
 };
@@ -32,7 +32,7 @@ Vector2f World2ScreenSpace(const Vector3f & point)
 
 }
 
-void CircleColider::Init(GameObject & _go)
+void CircleColider::OnAttach(GameObject & _go)
 {
 	go = &_go;
 };
@@ -89,7 +89,7 @@ void CircleColider::Render()
 }
 
 
-void BoxColider::Init(GameObject & _go)
+void BoxColider::OnAttach(GameObject & _go)
 {
 	go = &_go;
 };
