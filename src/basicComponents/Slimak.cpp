@@ -6,14 +6,17 @@ void Slimak::OnAttach(GameObject & _go)
 
 	mat = new ShadedMaterial();
 	go->AddComponent(mat);
-
-	SetSlimakState(false);
 }
 
 
+Slimak::Slimak(float _tempo)
+{
+	tempo = _tempo;
+}
 
 void Slimak::Update(float deltaTime)
 {
+	mut.lock();
 	state += deltaTime * tempo;
 	if(state > 1.0)
 		state -= 1.0;	
@@ -21,11 +24,17 @@ void Slimak::Update(float deltaTime)
 		state += 1.0;
 
 	mat->setState(state);
+	mut.unlock();
 }
 
-void Slimak::SetSlimakState(bool active)
+
+void Slimak::SetSlimakTempo_ThSafe(float _tempo)
 {
-	if(active)
+	mut.lock();
+	tempo = _tempo;
+	mut.unlock();
+
+	if(_tempo!=0.0)
 	{
 		mat->setColor(Vector3f(0.4, 0.62, 1.0));
 	}
@@ -33,9 +42,4 @@ void Slimak::SetSlimakState(bool active)
 	{
 		mat->setColor(Vector3f(0.1, 0.3, 0.5));
 	}
-}
-
-Slimak::Slimak(float _tempo)
-{
-	tempo = _tempo;
 }

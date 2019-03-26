@@ -61,15 +61,15 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 			{
 				if(mouseX <= p0.x) //if defiding by zero
 				{
-					_this->state = 0.0f;
+					_this->SetState_ThSafe(0.0f);
 				}
 				else if(mouseX >= p1.x) //if defiding by zero
 				{
-					_this->state = 1.0f;
+					_this->SetState_ThSafe(1.0f);
 				}
 				else
 				{
-					_this->state = (mouseX - p0.x) / (p1.x - p0.x);
+					_this->SetState_ThSafe( (mouseX - p0.x) / (p1.x - p0.x) );
 				}
 			}
 			else
@@ -91,19 +91,22 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 				if(d0 >= dp01)
 				{
-					_this->state = 1.0f;
+					_this->SetState_ThSafe(1.0f);
 				}
 				else if(d1 >= dp01) // length from cursor to max greater/equal to length min to max
 				{
-					_this->state = 0.0f;
+					_this->SetState_ThSafe(0.0f);
 				}
 				else
 				{
-					_this->state = d0 / dp01;
+					_this->SetState_ThSafe(d0 / dp01);
 				}				
 			}
 			_this->knob->GetTransformation().Move2DTo(lerp(_this->m_start, _this->m_stop, 1.0-_this->state));
 			_this->knob->GetTransformation().Move2DBy(Vector2f(_this->mat->GetWidth() * -0.5, 0.0));
+
+			if(_this->OnChangeValue!=0)
+				_this->OnChangeValue(_this->state);
 		}
 		else
 		{
@@ -114,9 +117,37 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 void Slider::Update(float deltaTime)
 {
+	mut.lock();
+	bool dirty = isdirty;
+	isdirty = false;
+	mut.unlock();
+
+	if(dirty)
+	{
+		this->knob->GetTransformation().Move2DTo(lerp(this->m_start, this->m_stop, 1.0-this->state));
+		this->knob->GetTransformation().Move2DBy(Vector2f(this->mat->GetWidth() * -0.5, 0.0));
+	}
+
 }
 
-void Slider::SetSlider(float val)
+void Slider::SetOnChangeValueFunc(OnChangeValueFunc func)
 {
-	this->state = val;
+	OnChangeValue = func;
+}
+void Slider::SetState_ThSafe(float _state)
+{
+	mut.lock();
+	state = _state;
+	isdirty = true;
+	mut.unlock();
+}
+
+float Slider::GetState_ThSafe()
+{
+	float ret;
+	mut.lock();
+	ret = state;
+	mut.unlock();
+
+	return ret;
 }

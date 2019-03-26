@@ -4,6 +4,11 @@
 #include "morph.hpp"
 #include "OgleSystems.hpp"
 #include "TextureBlendMaterial.hpp"
+#include <mutex>
+
+using std::mutex;
+
+typedef void (*OnFlipFunc)(bool state);
 
 class Toggle: public ComponentBase
 {
@@ -12,6 +17,10 @@ class Toggle: public ComponentBase
 
 	TextureBlendMaterial* mat;
 	GameObject* knob;
+
+	OnFlipFunc onFlip = 0;
+
+	mutex mut;
 
 public:
 	ComponentType ComponentTypeID()
@@ -23,9 +32,11 @@ public:
 
 	void Update(float deltaTime);
 
-	void Flip();
-
 	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
+
+	void SetOnFlipFunc(OnFlipFunc func);
+	void SetState_ThSafe(bool state);
+	bool GetState_ThSafe();
 };
 
 #endif

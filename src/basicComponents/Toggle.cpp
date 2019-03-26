@@ -41,7 +41,12 @@ void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		if(isPointed)
 		{
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
-			_this->Flip();
+			_this->mut.lock();
+			bool state = _this->isOn = !_this->isOn;
+			_this->mut.unlock();
+
+			if(_this->onFlip!=0)
+				_this->onFlip(state);
 		}
 		else
 		{
@@ -81,8 +86,24 @@ void Toggle::Update(float deltaTime)
 
 }
 
-void Toggle::Flip()
+
+void Toggle::SetOnFlipFunc(OnFlipFunc func)
 {
-	isOn = !isOn;
-	//LOG_DEBUG("togle state %s", isOn ? "true" : "false");
+	onFlip = func;
+}
+void Toggle::SetState_ThSafe(bool state)
+{
+	mut.lock();
+	isOn = state;
+	mut.unlock();
+}
+
+bool Toggle::GetState_ThSafe()
+{
+	bool ret;
+	mut.lock();
+	ret = isOn;
+	mut.unlock();
+
+	return ret;
 }

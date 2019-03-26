@@ -76,7 +76,7 @@ int main(int argc, char** argv) {
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
-	textMat->setText("Podajnik\nZasobnika");
+	textMat->setText_ThSafe("Podajnik\nZasobnika");
 	TextPodajnikZasobnika->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikZasobnika);
 
@@ -92,7 +92,7 @@ int main(int argc, char** argv) {
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
-	textMat->setText("Podajnik\nPieca");
+	textMat->setText_ThSafe("Podajnik\nPieca");
 	TextPodajnikPieca->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPodajnikPieca);
 
@@ -109,7 +109,7 @@ int main(int argc, char** argv) {
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -8.0f));
-	textMat->setText("j J Zapalarka");
+	textMat->setText_ThSafe("j J Zapalarka");
 	TextZapalarka->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextZapalarka);
 
@@ -126,7 +126,7 @@ int main(int argc, char** argv) {
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -8.0f));
-	textMat->setText("Pompa c.o.");
+	textMat->setText_ThSafe("Pompa c.o.");
 	TextPompaCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextPompaCO);
 
@@ -147,7 +147,7 @@ int main(int argc, char** argv) {
 	TextRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 339.0f));
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
-	textMat->setText("Ruszt");
+	textMat->setText_ThSafe("Ruszt");
 	TextRuszt->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextRuszt);
 
@@ -155,7 +155,7 @@ int main(int argc, char** argv) {
 	TextWentylator->GetTransformation().Move2DBy(Vector2f(100.0f, 419.0f));
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
-	textMat->setText("Wentylator");
+	textMat->setText_ThSafe("Wentylator");
 	TextWentylator->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextWentylator);
 
@@ -163,7 +163,7 @@ int main(int argc, char** argv) {
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
-	textMat->setText("68C");
+	textMat->setText_ThSafe("68C");
 	TempCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempCO);
 
@@ -173,7 +173,7 @@ int main(int argc, char** argv) {
 	TempPow->GetTransformation().Move2DBy(Vector2f(470.0f, 386.0f));
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
-	textMat->setText("68C");
+	textMat->setText_ThSafe("68C");
 	TempPow->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPow);
 
@@ -183,7 +183,7 @@ int main(int argc, char** argv) {
 	TempPieca->GetTransformation().Move2DBy(Vector2f(600.0f, 386.0f));
 	textMat = new Text();
 	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
-	textMat->setText("68C");
+	textMat->setText_ThSafe("68C");
 	TempPieca->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPieca);
 

@@ -7,12 +7,15 @@
 //Some STL headers
 #include <vector>
 #include <string>
+#include <mutex>
 
 //Using the STL exception library increases the
 //chances that someone else using our code will corretly
 //catch any exceptions that we throw.
 #include <stdexcept>
 
+
+using std::mutex;
 
 ///Wrap everything in a namespace, that we can use common
 ///function names like "print" without worrying about
@@ -56,6 +59,8 @@ protected:
 	freetype::font_data 	our_font;
 	char 					text[256];
 
+	mutex mut;
+
 public:
 	Text()
 	{
@@ -79,7 +84,7 @@ public:
 		color = _color;
 	}
 
-	void setText(const char * fmt, ...);
+	void setText_ThSafe(const char * fmt, ...);
 
 
 
@@ -94,7 +99,9 @@ public:
 		glScalef(1.0, -1.0, 1.0);	
 		
 		glColor3f(color.x, color.y, color.z);
+		mut.lock();
 		freetype::print(our_font, offset.x, offset.y, text);
+		mut.unlock();
 		glPopMatrix();
 	};
 };

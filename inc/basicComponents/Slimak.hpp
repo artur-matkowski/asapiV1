@@ -3,6 +3,9 @@
 #include "GameObject.hpp"
 #include "OgleSystems.hpp"
 #include "Types.hpp"
+#include <mutex>
+
+using std::mutex;
 
 class Slimak: public ComponentBase
 {
@@ -13,7 +16,9 @@ protected:
 
 	ShadedMaterial* mat;
 
-	float tempo =  0.2;
+	float tempo =  0.0;
+
+	mutex mut;
 public:
 	ComponentType ComponentTypeID()
 	{
@@ -26,7 +31,7 @@ public:
 
 	void Update(float deltaTime);
 
-	void SetSlimakState(bool active);
+	void SetSlimakTempo_ThSafe(float tempo);
 
 };
 

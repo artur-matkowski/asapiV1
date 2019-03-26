@@ -3,6 +3,12 @@
 #include "GameObject.hpp"
 #include "OgleSystems.hpp"
 #include "Types.hpp"
+#include <mutex>
+
+using std::mutex;
+
+
+typedef void (*OnChangeValueFunc)(float state);
 
 class Slider: public ComponentBase
 {
@@ -15,6 +21,12 @@ protected:
 
 	Vector2f m_start;
 	Vector2f m_stop;
+
+	OnChangeValueFunc OnChangeValue = 0;
+	bool isdirty = false;
+
+	mutex mut;
+
 public:
 	ComponentType ComponentTypeID()
 	{
@@ -26,9 +38,12 @@ public:
 
 	void Update(float deltaTime);
 
-	void SetSlider(float val);
-
 	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
+
+
+	void SetOnChangeValueFunc(OnChangeValueFunc func);
+	void SetState_ThSafe(float state);
+	float GetState_ThSafe();
 };
 
 #endif

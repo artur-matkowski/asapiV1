@@ -340,8 +340,9 @@ void Text::setFont(const char * path, int size)
 	string fullPath = OGLESYSTEMS::getPathToExeFolder() + string(path);
 	our_font.init(fullPath.c_str(), size);
 }
-void Text::setText(const char * fmt, ...)
+void Text::setText_ThSafe(const char * fmt, ...)
 {
+	mut.lock();
 	bzero(text, 256);
 
 	va_list		ap;										// Pointer To List Of Arguments
@@ -354,4 +355,5 @@ void Text::setText(const char * fmt, ...)
 	    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
 	va_end(ap);											// Results Are Stored In Text
 	}
+	mut.unlock();
 }
