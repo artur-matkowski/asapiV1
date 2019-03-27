@@ -205,6 +205,13 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SlimakPieca);
 
 
+	GameObject* FlameGO = new GameObject("FlameGO");
+	FlameGO->AddComponent(new Flame());
+	//FlameGO->GetTransformation().Move2DBy(Vector2f(640.0f, 360.0f));
+	FlameGO->GetTransformation().Move2DBy(Vector2f(800.0f, 360.0f));
+	OGLESYSTEMS::pushNodeTo2DHierarchy(FlameGO);
+
+
 
 /*
 	GameObject* materialTestGo = new GameObject("ShaderGO");

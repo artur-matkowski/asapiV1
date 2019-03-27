@@ -96,7 +96,7 @@ lib: __Start__
 
 libs: CC += -fPIC
 libs: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(MATERIAL_SOURCES) $(SOURCES)
-	rm lib$(OUT).a
+	#rm lib$(OUT).a
 	ar rcs lib$(OUT).a $(OBJECTS) $(DEPOBJ)
 
 all: submodules __Start__

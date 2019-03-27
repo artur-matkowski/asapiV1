@@ -1,0 +1,62 @@
+#include "FlameMaterial.hpp"
+#include <vector>
+#include <fstream>
+#include <sstream>
+#include "OpenGL.hpp"
+
+FlameMaterial::FlameMaterial()
+{
+	m_shaderProgram.LoadShaderProgram("shaders/flame");
+
+	resolution[0] = 80.0;
+	resolution[1] = 150.0;
+}
+FlameMaterial::~FlameMaterial()
+{
+
+}
+
+
+void FlameMaterial::Render()
+{
+	float width = resolution[0];
+	float height = resolution[1];
+
+	m_shaderProgram.UseShaderProgram();
+
+	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "time"), this->time);
+	glUniform2fv(glGetUniformLocation(m_shaderProgram.GetProgramID(), "resolution"), 1, this->resolution);
+
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+	glBegin(GL_QUADS);
+
+	glNormal3f(0.0, 0.0, 1.0);
+
+	glTexCoord2f(0.0, 1.0);
+	glVertex2f(0.0, 0.0);
+
+	glTexCoord2f(1.0, 1.0);
+	glVertex2f(width, 0.0);
+
+	glTexCoord2f(1.0, 0.0);
+	glVertex2f(width, height);
+
+	glTexCoord2f(0.0, 0.0);
+	glVertex2f(0.0, height);
+
+
+	glEnd();
+
+	glDisable(GL_BLEND);
+	m_shaderProgram.ResetShaderProgram();
+}
+
+
+void FlameMaterial::Update(float deltaTime)
+{
+	time += deltaTime;
+}
+

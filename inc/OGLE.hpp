@@ -14,6 +14,7 @@
 #include "Toggle.hpp"
 #include "Slider.hpp"
 #include "Slimak.hpp"
+#include "Flame.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

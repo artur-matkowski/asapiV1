@@ -5,5 +5,7 @@
 #include "TextMaterial.hpp"
 #include "ShadedMaterial.hpp"
 #include "TextureBlendMaterial.hpp"
+#include "FlameMaterial.hpp"
+
 
 #endif
