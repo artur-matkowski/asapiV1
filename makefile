@@ -3,7 +3,7 @@ EXTENSION = .out
 PREFIX = 
 CC 		  = g++ -std=c++11
 
-CPPFLAGS += -g
+CPPFLAGS += -g -rdynamic
 CPPFLAGS += -Iinc
 #CPPFLAGS += -I/usr/include/GL
 #CPPFLAGS += -I/usr/include/GLES

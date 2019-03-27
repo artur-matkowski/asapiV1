@@ -1,6 +1,40 @@
 #include "OgleSystems.hpp"
+#include <execinfo.h>
+#include <signal.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 #include "../../C-Logger/inc/LOG.hpp"
+
+
+void segmentatinFoultHendler(int sig) {
+
+	int j, nptrs;
+#define SIZE 128
+	void *buffer[SIZE];
+	char **strings;
+	std::string buff;
+
+	nptrs = backtrace(buffer, SIZE);
+
+	buff = string("SEGMENTATION FOULT: backtrace() returned ") + std::to_string(nptrs) + string(" addresses\n");
+
+
+	strings = backtrace_symbols(buffer, nptrs);
+	if (strings == NULL) {
+	    buff += string("no backtrace_symbols");
+	    exit(EXIT_FAILURE);
+	}
+
+	for (j = 0; j < nptrs; j++)
+	    buff += string("\t") + string(strings[j]) + string("\n");
+
+	LOG_ERROR("\n%s", buff.c_str());
+
+	free(strings);
+  	exit(1);
+}
+
 
 //Initializes 3D rendering
 void OGLESYSTEMS::initRendering() {
@@ -12,7 +46,6 @@ void OGLESYSTEMS::initRendering() {
 	glEnable(GL_COLOR_MATERIAL);
 
 }
-
 
 
 void OGLESYSTEMS::drawScene() {
@@ -153,6 +186,8 @@ OGLESYSTEMS& OGLESYSTEMS::getobj()
 
 void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char* windowName)
 {
+  	signal(SIGSEGV, segmentatinFoultHendler);
+
 	glutInit(&argc, argv);
 
 	std::string msg = "Invoke Params:\n";
