@@ -14,6 +14,7 @@ class Slider: public ComponentBase
 {
 protected:
 	float state = 0.0f;
+	float targetState = 0.0f;
 
 	GameObject* knob;
 

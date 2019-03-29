@@ -78,8 +78,6 @@ int getFreeVideoMemory()
 
 void OGLESYSTEMS::update(int value) {
 
-
-
     auto newTimeStamp = std::chrono::system_clock::now();
     std::chrono::duration<double> deltaTime = newTimeStamp - OGLESYSTEMS::getobj().timeStamp;
     OGLESYSTEMS::getobj().timeStamp = newTimeStamp;
@@ -87,8 +85,6 @@ void OGLESYSTEMS::update(int value) {
     float dTime = deltaTime.count();
 
 	OGLESYSTEMS::DebugInfo.update(dTime);
-
-
 
 	glutPostRedisplay(); 
 	OGLESYSTEMS::getobj().root2D.Update(dTime);
