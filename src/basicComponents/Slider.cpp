@@ -98,9 +98,6 @@ void Slider::OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 			_this->SetState_ThSafe(d0 / dp01);
 		}				
 	}
-
-	if(_this->OnChangeValue!=0)
-		_this->OnChangeValue(_this->state);
 	
 }
 void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
@@ -108,9 +105,16 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	MouseEventData * data = (MouseEventData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
-	if(data->state == GLUT_UP)
+	if(data->button != GLUT_LEFT_BUTTON)
+		return;
+
+	if(data->state == GLUT_UP && isDragRegistered)
 	{
 		OGLESYSTEMS::EventSystem.unRegisterEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
+		isDragRegistered = false;
+
+		if(_this->OnChangeValue!=0)
+			_this->OnChangeValue(_this->state);
 	}
 
 	if(data->state == GLUT_DOWN)
@@ -123,6 +127,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		if(isPointed)
 		{
 			OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
+			isDragRegistered = true;
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 			glPushMatrix();
@@ -182,8 +187,10 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 				}				
 			}
 
+
 			if(_this->OnChangeValue!=0)
 				_this->OnChangeValue(_this->state);
+
 		}
 		else
 		{

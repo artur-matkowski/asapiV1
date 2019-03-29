@@ -25,7 +25,7 @@ protected:
 
 	OnChangeValueFunc OnChangeValue = 0;
 	bool isdirty = false;
-	//bool isDragRegistered = false;
+	bool isDragRegistered = false;
 
 	mutex mut;
 
