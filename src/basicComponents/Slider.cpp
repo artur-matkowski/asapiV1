@@ -40,7 +40,7 @@ void Slider::OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	float mouseX = (float)data->x;
 	float mouseY = (float)data->y;
 
-	LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+	//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 	glPushMatrix();
 
@@ -123,7 +123,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		if(isPointed)
 		{
 			OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
-			LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 			glPushMatrix();
 
