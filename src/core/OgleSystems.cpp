@@ -153,6 +153,19 @@ void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target
 	eventMap[et].push_back(pair<eventFunc, void*>(ef, target));
 }
 
+void OGLESYSTEMS::EVENT::unRegisterEvent(eEventType et, eventFunc ef, void* target)
+{
+	for (vector<pair<eventFunc, void*>>::iterator it = eventMap[et].begin() ; it != eventMap[et].end(); ++it)
+	{
+		if(it->first == ef && it->second == target)
+		{
+			eventMap[et].erase(it);
+			LOG_DEBUG("unRegisterEvent", 0);
+			break;
+		}
+	}
+}
+
 void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE * data)
 {
 	for(int i=0; i<eventMap[e].size(); ++i)

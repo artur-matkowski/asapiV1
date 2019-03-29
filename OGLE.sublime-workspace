@@ -162,6 +162,22 @@
 				"buffer_size": 66,
 				"line_ending": "Unix"
 			}
+		},
+		{
+			"file": "inc/core/OgleSystems.hpp",
+			"settings":
+			{
+				"buffer_size": 4570,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/OgleSystems.cpp",
+			"settings":
+			{
+				"buffer_size": 6031,
+				"line_ending": "Unix"
+			}
 		}
 	],
 	"build_system": "",
@@ -214,7 +230,11 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine"
+		"/home/artur/mnt/pioart/OGLEngine",
+		"/home/artur/mnt/pioart/OGLEngine/inc",
+		"/home/artur/mnt/pioart/OGLEngine/inc/core",
+		"/home/artur/mnt/pioart/OGLEngine/src",
+		"/home/artur/mnt/pioart/OGLEngine/src/core"
 	],
 	"file_history":
 	[
@@ -447,14 +467,73 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 2,
 					"type": "text"
 				}
 			]
 		},
 		{
+			"selected": 1,
 			"sheets":
 			[
+				{
+					"buffer": 1,
+					"file": "inc/core/OgleSystems.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4570,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								715,
+								715
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 112.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "src/core/OgleSystems.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 6031,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2098,
+								2098
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.tmLanguage",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 910.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				}
 			]
 		}
 	],

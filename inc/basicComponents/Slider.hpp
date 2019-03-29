@@ -24,6 +24,7 @@ protected:
 
 	OnChangeValueFunc OnChangeValue = 0;
 	bool isdirty = false;
+	//bool isDragRegistered = false;
 
 	mutex mut;
 
@@ -39,6 +40,7 @@ public:
 	void Update(float deltaTime);
 
 	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
+	static void OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
 
 
 	void SetOnChangeValueFunc(OnChangeValueFunc func);

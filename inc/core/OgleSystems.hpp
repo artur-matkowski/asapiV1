@@ -19,7 +19,7 @@ using std::map;
 using std::vector;
 using std::pair;
 
-enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE };
+enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE, eventCounter };
 
 class OGLESYSTEMS
 {
@@ -66,6 +66,7 @@ public:
 	public:
 
 		void registerEvent(eEventType et, eventFunc ef, void* target);
+		void unRegisterEvent(eEventType et, eventFunc ef, void* target);
 		void invokeEvent(eEventType e, EVENTDATABASE * data);
 	};
 	static EVENT EventSystem;
