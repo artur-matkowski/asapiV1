@@ -22,7 +22,7 @@ void Slider::OnAttach(GameObject & _go)
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Slider::OnMouseClicked, this);
 
-	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 20));
+	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 35));
 }
 Slider::Slider(Vector2f span)
 	:m_start(Vector2f(0.0, 0.0))
