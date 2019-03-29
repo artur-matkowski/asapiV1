@@ -108,10 +108,10 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	if(data->button != GLUT_LEFT_BUTTON)
 		return;
 
-	if(data->state == GLUT_UP && isDragRegistered)
+	if(data->state == GLUT_UP && _this->isDragRegistered)
 	{
 		OGLESYSTEMS::EventSystem.unRegisterEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
-		isDragRegistered = false;
+		_this->isDragRegistered = false;
 
 		if(_this->OnChangeValue!=0)
 			_this->OnChangeValue(_this->state);
@@ -127,7 +127,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		if(isPointed)
 		{
 			OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
-			isDragRegistered = true;
+			_this->isDragRegistered = true;
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 			glPushMatrix();
