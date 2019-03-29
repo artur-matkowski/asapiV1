@@ -233,7 +233,7 @@ float Slider::GetState_ThSafe()
 {
 	float ret;
 	mut.lock();
-	ret = state;
+	ret = targetState;
 	mut.unlock();
 
 	return ret;
