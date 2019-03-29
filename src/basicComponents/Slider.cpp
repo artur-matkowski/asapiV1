@@ -33,14 +33,14 @@ Slider::Slider(Vector2f span)
 
 void Slider::OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
 {
-	MouseEventData * data = (MouseEventData*)_data;
+	MouseMoutionData * data = (MouseMoutionData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
 
 	float mouseX = (float)data->x;
 	float mouseY = (float)data->y;
 
-	//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+	LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 	glPushMatrix();
 
@@ -110,11 +110,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	MouseEventData * data = (MouseEventData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
-	if(data->state == GLUT_DOWN)
-	{
-		OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
-	}
-	else if(data->state == GLUT_UP)
+	if(data->state == GLUT_UP)
 	{
 		OGLESYSTEMS::EventSystem.unRegisterEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
 	}
@@ -128,7 +124,8 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 		if(isPointed)
 		{
-			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+			OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
+			LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
 			glPushMatrix();
 

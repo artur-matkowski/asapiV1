@@ -218,7 +218,7 @@ int main(int argc, char** argv) {
 	materialTestGo->AddComponent(new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(materialTestGo);
 */
-	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0x0);
+	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0);
 
 
 	OGLESYSTEMS::start(30);

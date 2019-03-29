@@ -151,6 +151,8 @@ Renderer* OGLESYSTEMS::getRenderer()
 void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target)
 {
 	eventMap[et].push_back(pair<eventFunc, void*>(ef, target));
+	if(target!=0)
+		LOG_DEBUG("registerEvent on GO: %s", ((ComponentBase*)target)->getGoName().c_str() );
 }
 
 void OGLESYSTEMS::EVENT::unRegisterEvent(eEventType et, eventFunc ef, void* target)
@@ -160,7 +162,8 @@ void OGLESYSTEMS::EVENT::unRegisterEvent(eEventType et, eventFunc ef, void* targ
 		if(it->first == ef && it->second == target)
 		{
 			eventMap[et].erase(it);
-			LOG_DEBUG("unRegisterEvent", 0);
+			if(target!=0)
+				LOG_DEBUG("unRegisterEvent on GO: %s", ((ComponentBase*)target)->getGoName().c_str() );
 			break;
 		}
 	}

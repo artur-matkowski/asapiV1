@@ -167,7 +167,7 @@
 			"file": "inc/core/OgleSystems.hpp",
 			"settings":
 			{
-				"buffer_size": 4570,
+				"buffer_size": 4651,
 				"line_ending": "Unix"
 			}
 		},
@@ -175,7 +175,7 @@
 			"file": "src/core/OgleSystems.cpp",
 			"settings":
 			{
-				"buffer_size": 6031,
+				"buffer_size": 6360,
 				"line_ending": "Unix"
 			}
 		}
@@ -230,11 +230,7 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/mnt/pioart/OGLEngine",
-		"/home/artur/mnt/pioart/OGLEngine/inc",
-		"/home/artur/mnt/pioart/OGLEngine/inc/core",
-		"/home/artur/mnt/pioart/OGLEngine/src",
-		"/home/artur/mnt/pioart/OGLEngine/src/core"
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine"
 	],
 	"file_history":
 	[
@@ -482,15 +478,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4570,
+						"buffer_size": 4651,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								715,
-								715
+								0,
+								0
 							]
 						],
 						"settings":
@@ -511,15 +507,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 6031,
+						"buffer_size": 6360,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2098,
-								2098
+								0,
+								0
 							]
 						],
 						"settings":
