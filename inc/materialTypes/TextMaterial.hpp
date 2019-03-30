@@ -147,10 +147,14 @@ public:
 		glPushMatrix();
 		glScalef(1.0, -1.0, 1.0);	
 
-		glColor3f(colorDS.x, colorDS.y, colorDS.z);
+		glColor3f(m_opacity * m_maskColor.x * colorDS.x
+			, m_opacity * m_maskColor.y * colorDS.y
+			, m_opacity * m_maskColor.z * colorDS.z);
 		freetype::print(our_fontDS, offsetDS.x+offset.x, offsetDS.y+offset.y, text);
 
-		glColor3f(color.x, color.y, color.z);
+		glColor3f(m_opacity * m_maskColor.x * color.x
+			, m_opacity * m_maskColor.y * color.y
+			, m_opacity * m_maskColor.z * color.z);
 		freetype::print(our_font, offset.x, offset.y, text);
 		glPopMatrix();
 	};

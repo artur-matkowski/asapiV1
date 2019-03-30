@@ -36,6 +36,7 @@ void TextureBlendMaterial::Render()
 
 
 	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "blendValue"), this->blendValue);
+	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "opacity"), this->m_opacity);
 
 
     GLuint t1Location = glGetUniformLocation(m_shaderProgram.GetProgramID(), "texA");
@@ -50,7 +51,6 @@ void TextureBlendMaterial::Render()
 
 	glActiveTexture(GL_TEXTURE1);
 	texB->BindTexture();
-
 
 	glBegin(GL_QUADS);
 

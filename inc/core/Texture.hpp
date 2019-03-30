@@ -32,23 +32,8 @@ public:
 		return TEXTURE;
 	}
 
-	void BindTexture()
-	{
-		//texture->BindTexture();
-
-		if(m_previouslyBindedTextureID != m_textureID)
-		{
-			glBindTexture(GL_TEXTURE_2D, m_textureID);
-			m_previouslyBindedTextureID = m_textureID;
-		}
-
-
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, minSamplerMode);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, magSamplerMode);
-
-		glEnable(GL_BLEND);
-		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	}
+	void BindTexture();
+	
 	int GetWidth()
 	{
 		return m_width;

@@ -1,3 +1,11 @@
 #include "MaterialBase.hpp"
-#include "Types.hpp"
 
+
+void MaterialBase::setMaskColor(const Vector3f& maskColor)
+{
+	m_maskColor = maskColor;
+}
+void MaterialBase::setOpacity(const float & opacity)
+{
+	m_opacity = opacity;
+}

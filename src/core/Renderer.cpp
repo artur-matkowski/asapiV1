@@ -167,6 +167,9 @@ void Render2Dgo(GameObject & go)
 	Texture* texture = (Texture*)go.GetTexture();
 	MaterialBase * mat = go.GetMaterial();
 
+	if(!go.IsVisible())
+		return;
+
 
 	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
 	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 

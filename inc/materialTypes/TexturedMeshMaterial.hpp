@@ -8,7 +8,6 @@ class TexturedMeshMaterial : public MaterialBase
 {
 	Texture* tex = 0;
 	Mesh* mesh = 0;
-	Vector3f maskColor = Vector3f(1.0, 1.0, 1.0);
 public:
 	TexturedMeshMaterial(const char * assetPath, Mesh* mesh);
 	~TexturedMeshMaterial();
@@ -17,7 +16,6 @@ public:
 
 	virtual void Render();
 
-	void SetMaskColor(const Vector3f &);
 };
 
 #endif

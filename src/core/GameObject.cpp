@@ -141,3 +141,25 @@ string GameObject::getPath()
 		return string("/" + name);
 	}
 }
+
+void GameObject::SetOpacityRecursive(const float& opacity)
+{
+	m_reccusriveOpacity = opacity;
+
+
+	for(int i=0; i<Children.size(); ++i)
+	{
+		Children[i]->SetOpacityRecursive(opacity);
+	}
+
+	if(mat!=0)
+		mat->setOpacity(m_ownOpacity * m_reccusriveOpacity);
+}
+
+void GameObject::SetOpacityLocal(const float& opacity)
+{
+	m_ownOpacity = opacity;
+
+	if(mat!=0)
+		mat->setOpacity(m_ownOpacity * m_reccusriveOpacity);
+}

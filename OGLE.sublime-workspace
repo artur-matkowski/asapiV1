@@ -156,18 +156,38 @@
 	"buffers":
 	[
 		{
-			"file": ".gitignore",
+			"file": "inc/basicComponents/Slider.hpp",
 			"settings":
 			{
-				"buffer_size": 66,
+				"buffer_size": 912,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/core/OgleSystems.hpp",
+			"file": "src/basicComponents/Slider.cpp",
 			"settings":
 			{
-				"buffer_size": 4651,
+				"buffer_size": 5274,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/Renderer.cpp",
+			"settings":
+			{
+				"buffer_size": 4784,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/basicComponents/Toggle.cpp",
+			"settings":
+			{
+				"buffer_size": 2145,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
@@ -175,7 +195,8 @@
 			"file": "src/core/OgleSystems.cpp",
 			"settings":
 			{
-				"buffer_size": 6360,
+				"buffer_size": 6532,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		}
@@ -230,10 +251,24 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine"
+		"/home/artur/Dokumenty/pioart/OGLEngine",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/core",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/basicComponents",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/core",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/materialTypes"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents/Slimak.hpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/core/Renderer.cpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/core/GameObject.hpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/src/core/OgleSystems.cpp",
+		"/home/artur/Dokumenty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/main.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/GameObject.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TextMaterial.cpp",
@@ -354,18 +389,11 @@
 		"/home/artur/Dokumenty/projekty/OGLEngine/inc/Mesh2D.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/inc/ComponentBase.hpp",
 		"/home/artur/Dokumenty/projekty/OGLEngine/inc/Transformation.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/src/Transformation.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/tmp/glTutorials/Part 1 The Basics/Lesson 3 Color/source code/main.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/tmp/glTutorials/Part 1 The Basics/Lesson 1 Basic Shapes/source code/main.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/inc/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/src/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/src/MeshBuilder.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/src/Renderer.cpp",
-		"/home/artur/Dokumenty/projekty/OGLEngine/inc/Renderer.hpp"
+		"/home/artur/Dokumenty/projekty/OGLEngine/src/Transformation.cpp"
 	],
 	"find":
 	{
-		"height": 35.0
+		"height": 24.0
 	},
 	"find_in_files":
 	{
@@ -380,7 +408,7 @@
 		"case_sensitive": true,
 		"find_history":
 		[
-			"		\n",
+			"\t\t\n",
 			"FRAMEWORK",
 			"{\n",
 			"glColor3f",
@@ -435,99 +463,152 @@
 	"groups":
 	[
 		{
-			"selected": 0,
-			"sheets":
-			[
-				{
-					"buffer": 0,
-					"file": ".gitignore",
-					"semi_transient": true,
-					"settings":
-					{
-						"buffer_size": 66,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				}
-			]
-		},
-		{
 			"selected": 1,
 			"sheets":
 			[
 				{
-					"buffer": 1,
-					"file": "inc/core/OgleSystems.hpp",
+					"buffer": 0,
+					"file": "inc/basicComponents/Slider.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4651,
+						"buffer_size": 912,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								0,
-								0
+								290,
+								290
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.tmLanguage",
+							"syntax": "Packages/C++/C++.sublime-syntax",
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 112.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 1,
 					"type": "text"
 				},
 				{
-					"buffer": 2,
-					"file": "src/core/OgleSystems.cpp",
+					"buffer": 1,
+					"file": "src/basicComponents/Slider.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 6360,
+						"buffer_size": 5274,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								0,
-								0
+								2265,
+								2265
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.tmLanguage",
+							"syntax": "Packages/C++/C++.sublime-syntax",
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 910.0,
+						"translation.y": 1124.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "src/core/Renderer.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 4784,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								3732,
+								3732
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 2430.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "src/basicComponents/Toggle.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2145,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								642,
+								642
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "src/core/OgleSystems.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 6532,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2033,
+								2033
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 1092.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 2,
 					"type": "text"
 				}
 			]
@@ -535,7 +616,7 @@
 	],
 	"incremental_find":
 	{
-		"height": 22.0
+		"height": 24.0
 	},
 	"input":
 	{
@@ -550,18 +631,11 @@
 				0,
 				1,
 				1
-			],
-			[
-				1,
-				0,
-				2,
-				1
 			]
 		],
 		"cols":
 		[
 			0.0,
-			0.478884224348,
 			1.0
 		],
 		"rows":
@@ -583,7 +657,7 @@
 	"project": "OGLE.sublime-project",
 	"replace":
 	{
-		"height": 40.0
+		"height": 44.0
 	},
 	"save_all_on_build": true,
 	"select_file":
@@ -617,7 +691,7 @@
 		],
 		"width": 0.0
 	},
-	"selected_group": 1,
+	"selected_group": 0,
 	"settings":
 	{
 	},
@@ -625,7 +699,7 @@
 	"show_open_files": false,
 	"show_tabs": true,
 	"side_bar_visible": true,
-	"side_bar_width": 330.0,
+	"side_bar_width": 208.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

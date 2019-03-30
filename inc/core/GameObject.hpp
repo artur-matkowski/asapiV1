@@ -29,7 +29,10 @@ class GameObject
 	void OnAttach(GameObject * Parent);
 
 	bool visible = true;
+	float m_ownOpacity = 1.0f;
+	float m_reccusriveOpacity = 1.0f;
 
+	
 public:
 
 	GameObject(string name = "NaN");
@@ -90,6 +93,9 @@ public:
 	{
 		return visible;
 	}
+
+	void SetOpacityRecursive(const float& opacity);
+	void SetOpacityLocal(const float& opacity);
 };
 
 #endif
