@@ -3,72 +3,47 @@ EXTENSION = .out
 PREFIX = 
 CC 		  = g++ -std=c++11
 
-CPPFLAGS += -g -rdynamic
-CPPFLAGS += -Iinc
-#CPPFLAGS += -I/usr/include/GL
-#CPPFLAGS += -I/usr/include/GLES
-CPPFLAGS += -Iinc/core
-CPPFLAGS += -Iinc/materialTypes 
-CPPFLAGS += -Iinc/basicComponents -lfreetype -I/usr/include/freetype2
+CPPFLAGS += -g -rdynamic -lfreetype -Iglm -I/usr/include/freetype2
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
 INSTALLDIR	= /usr/local/bin/
 
 SRCDIR	 	= src/
-SOURCES	= $(shell ls $(SRCDIR) | grep cpp)
+SOURCES	= $(shell find $(SRCDIR) -type f | grep cpp | cut -f 1 -d '.')
+DIRSTRUCTURE = $(shell find $(INCDIR) -type d)
+INCSTRUCTURE = $(patsubst %, -I%, $(DIRSTRUCTURE))
 
-CORESRCDIR	 	= src/core/
-CORESOURCES	= $(shell ls $(CORESRCDIR) | grep cpp)
-
-BASICCOMPONENTSSRCDIR	 	= src/basicComponents/
-BASICCOMPONENTSSOURCES	= $(shell ls $(BASICCOMPONENTSSRCDIR) | grep cpp)
-
-MATERIAL_SRC_DIR	 	= src/materialTypes/
-MATERIAL_SOURCES		= $(shell ls $(MATERIAL_SRC_DIR) | grep cpp)
-
-DEPGL = -lGL -lGLU -lpng -lglut -lGLEW -Iglm 
+DEPGL = -lGL -lGLU -lpng -lglut -lGLEW 
 DEPOBJ = Image/obj/*
 DEPOBJ += ../C-Logger/obj/*
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
-OBJECTS += $(CORESOURCES:%.cpp=$(OBJDIR)%.o)
-OBJECTS += $(BASICCOMPONENTSSOURCES:%.cpp=$(OBJDIR)%.o)
-OBJECTS += $(MATERIAL_SOURCES:%.cpp=$(OBJDIR)%.o)
+OBJECTS2 = $(patsubst %, %.o, $(SOURCES))
+OBJECTS = $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
 
 #################################################################################
 
-__Start__: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(SOURCES) $(MATERIAL_SOURCES) $(OUT)
+__Start__: $(SOURCES) $(OUT)
+
+$(OUT):
+	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(OBJDIR)* $(DEPGL) $(DEPOBJ) main.cpp 
 
 l:
-	echo $(CORESOURCES) 
+	echo $(OBJECTS)
 
-$(OUT): $(OBJECTS)
-	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(OBJECTS) $(DEPGL) $(DEPOBJ) main.cpp 
-
-
-$(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(DEPGL) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+$(SOURCES): $(INCDIR)$(@.hpp) $(SRCDIR)$@
+	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o
 	
-$(CORESOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(CORESRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(CORESRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
-
-$(BASICCOMPONENTSSOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(BASICCOMPONENTSSRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(BASICCOMPONENTSSRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
-
-
-$(MATERIAL_SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(MATERIAL_SRC_DIR)$@
-	$(CC) -c $(CPPFLAGS) $(DEPGL) $(MATERIAL_SRC_DIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
-
 test:
 	@$(MAKE) ${OUT} -B
 	@$(MAKE) r
 
 clean: 
-	rm -f $(OUT) $(OBJDIR)*
+	rm -f $(OUT)$(EXTENSION) $(OBJDIR)*
 
 r:
 	./${OUT}	
@@ -95,8 +70,8 @@ lib: __Start__
 	cp lib$(OUT).so /usr/local/lib/lib$(OUT).so
 
 libs: CC += -fPIC
-libs: $(CORESOURCES) $(BASICCOMPONENTSSOURCES) $(MATERIAL_SOURCES) $(SOURCES)
+libs: $(SOURCES)
 	#rm lib$(OUT).a
-	ar rcs lib$(OUT).a $(OBJECTS) $(DEPOBJ)
+	ar rcs lib$(OUT).a  $(DEPOBJ) $(OBJDIR)* 
 
 all: submodules __Start__
