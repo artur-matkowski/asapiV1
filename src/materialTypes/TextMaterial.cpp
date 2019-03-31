@@ -114,7 +114,7 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
 	//bitmap extends past the bottom of the line 
 	//(this is only true for characters like 'g' or 'y'.
 	glPushMatrix();
-	glTranslatef(0,bitmap_glyph->top-bitmap.rows,0);
+	glTranslatef(0.0 ,(float)bitmap_glyph->top - (float)bitmap.rows, 0.0);
 
 	//Now we need to account for the fact that many of
 	//our textures are filled with empty padding space.
@@ -347,13 +347,9 @@ void Text::setText_ThSafe(const char * fmt, ...)
 
 	va_list		ap;										// Pointer To List Of Arguments
 
-	if (fmt == NULL)									// If There's No Text
-		*text=0;											// Do Nothing
-
-	else {
 	va_start(ap, fmt);									// Parses The String For Variables
-	    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
+    vsprintf(text, fmt, ap);						// And Converts Symbols To Actual Numbers
 	va_end(ap);											// Results Are Stored In Text
-	}
+
 	mut.unlock();
 }

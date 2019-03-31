@@ -39,7 +39,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextPodajnikZasobnika = new GameObject("TextPodajnikZasobnika");
 	TextPodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
 	textMat->setText_ThSafe("Podajnik\nZasobnika");
 	TextPodajnikZasobnika->AddComponent(textMat);
@@ -57,7 +57,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextPodajnikPieca = new GameObject("TextPodajnikPieca");
 	TextPodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
 	textMat->setText_ThSafe("Podajnik\nPieca");
 	TextPodajnikPieca->AddComponent(textMat);
@@ -76,9 +76,9 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextZapalarka = new GameObject("TextZapalarka");
 	TextZapalarka->GetTransformation().Move2DBy(Vector2f(225.0f, 209.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -8.0f));
-	textMat->setText_ThSafe("j J Zapalarka");
+	textMat->setText_ThSafe("Zapalarka");
 	TextZapalarka->AddComponent(textMat);
 	periferalMenu->AddChild(TextZapalarka);
 	//OGLESYSTEMS::pushNodeTo2DHierarchy(TextZapalarka);
@@ -95,7 +95,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextPompaCO = new GameObject("TextPompaCO");
 	TextPompaCO->GetTransformation().Move2DBy(Vector2f(225.0f, 269.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setOffset(Vector2f(-128.0, -8.0f));
 	textMat->setText_ThSafe("Pompa c.o.");
 	TextPompaCO->AddComponent(textMat);
@@ -120,7 +120,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextRuszt = new GameObject("TextRuszt");
 	TextRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 339.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setText_ThSafe("Ruszt");
 	TextRuszt->AddComponent(textMat);
 	periferalMenu->AddChild(TextRuszt);
@@ -129,10 +129,10 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TextWentylator = new GameObject("TextWentylator");
 	TextWentylator->GetTransformation().Move2DBy(Vector2f(100.0f, 419.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 14);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 14);
 	textMat->setText_ThSafe("Wentylator");
 	TextWentylator->AddComponent(textMat);
-	periferalMenu->AddChild(TogglePodajnikZasobnika);
+	periferalMenu->AddChild(TextWentylator);
 	//OGLESYSTEMS::pushNodeTo2DHierarchy(TextWentylator);
 }
 
@@ -155,10 +155,10 @@ int main(int argc, char** argv) {
 */
 
 
-	//GameObject* periferalMenu = new GameObject("periferalMenu");
-	//OGLESYSTEMS::pushNodeTo2DHierarchy(periferalMenu);
+	GameObject* periferalMenu = new GameObject("periferalMenu");
+	OGLESYSTEMS::pushNodeTo2DHierarchy(periferalMenu);
 
-	//SetupPeriferalMenu(periferalMenu);
+	SetupPeriferalMenu(periferalMenu);
 
 
 /*
@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
 	GameObject* TempCO = new GameObject("TempCO");
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 20);
 	textMat->setText_ThSafe("68C");
 	TempCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempCO);
@@ -186,7 +186,7 @@ int main(int argc, char** argv) {
 	GameObject* TempPow = new GameObject("TempPow");
 	TempPow->GetTransformation().Move2DBy(Vector2f(470.0f, 386.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 20);
 	textMat->setText_ThSafe("68C");
 	TempPow->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPow);
@@ -196,7 +196,7 @@ int main(int argc, char** argv) {
 	GameObject* TempPieca = new GameObject("TempPieca");
 	TempPieca->GetTransformation().Move2DBy(Vector2f(600.0f, 386.0f));
 	textMat = new Text();
-	textMat->setFont("assets/ubuntu/Ubuntu-C.ttf", 20);
+	textMat->setFont("assets/fonts/Lato-Regular.ttf", 20);
 	textMat->setText_ThSafe("68C");
 	TempPieca->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempPieca);
