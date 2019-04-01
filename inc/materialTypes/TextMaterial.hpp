@@ -102,6 +102,8 @@ public:
 
 	void Render()
 	{
+		m_shaderProgram->ResetShaderProgram();
+
 		glPushMatrix();
 		glScalef(1.0, -1.0, 1.0);	
 

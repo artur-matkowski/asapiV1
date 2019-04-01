@@ -53,7 +53,6 @@ void ShadedMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	m_shaderProgram->ResetShaderProgram();
 }
 
 void ShadedMaterial::setColor(Vector3f color)

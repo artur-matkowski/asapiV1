@@ -54,7 +54,6 @@ void FlameMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	m_shaderProgram->ResetShaderProgram();
 }
 
 
