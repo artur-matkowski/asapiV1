@@ -1,14 +1,15 @@
 #ifndef H_TextureBlendMaterial
 #define H_TextureBlendMaterial
 #include "MaterialBase.hpp"
+#include "SharedPtr.hpp"
 #include "Texture.hpp"
 #include "Types.hpp"
 
 
 class TextureBlendMaterial : public MaterialBase
 {
-	Texture* texA = 0;
-	Texture* texB = 0;
+	SharedPtr<Texture> texA;
+	SharedPtr<Texture> texB;
 	GLuint shaderID;
 	GLfloat blendValue = 0.5;
 

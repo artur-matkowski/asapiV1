@@ -1,12 +1,13 @@
 #ifndef H_TexturedMeshMaterial
 #define H_TexturedMeshMaterial
 #include "MaterialBase.hpp"
+#include "SharedPtr.hpp"
 #include "Texture.hpp"
 #include "Mesh.hpp"
 
 class TexturedMeshMaterial : public MaterialBase
 {
-	Texture* tex = 0;
+	SharedPtr<Texture> tex;
 	Mesh* mesh = 0;
 public:
 	TexturedMeshMaterial(const char * assetPath, Mesh* mesh);

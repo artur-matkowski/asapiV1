@@ -1,4 +1,4 @@
-#include "ShaderManager.hpp"
+#include "Shader.hpp"
 #include "OpenGL.hpp"
 #include <vector>
 #include <fstream>
@@ -7,8 +7,8 @@
 #include "../../C-Logger/inc/LOG.hpp"
 
 
-map<string, uint>  ShaderManager::shaderProgramIDs;
-uint ShaderManager::lastUsedProgram = 0;
+map<string, uint>  Shader::shaderProgramIDs;
+uint Shader::lastUsedProgram = 0;
 
 GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path){
 
@@ -99,7 +99,7 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 
 
 
-void ShaderManager::LoadShaderProgram(const string& shaderName)
+void Shader::LoadShaderProgram(const string& shaderName)
 {
 	m_programName = shaderName;
 	std::map<string, uint>::iterator it;
@@ -122,7 +122,7 @@ void ShaderManager::LoadShaderProgram(const string& shaderName)
 
 }
 
-void ShaderManager::UseShaderProgram()
+void Shader::UseShaderProgram()
 {
 	if(lastUsedProgram != m_ShaderID)
 	{
@@ -132,7 +132,7 @@ void ShaderManager::UseShaderProgram()
 }
 
 
-void ShaderManager::ResetShaderProgram()
+void Shader::ResetShaderProgram()
 {
 	if(lastUsedProgram != 0)
 	{

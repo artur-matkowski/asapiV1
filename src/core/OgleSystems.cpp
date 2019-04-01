@@ -6,7 +6,6 @@
 
 #include "../../C-Logger/inc/LOG.hpp"
 
-
 void segmentatinFoultHendler(int sig) {
 
 	int j, nptrs;
@@ -181,6 +180,7 @@ void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE * data)
 
 OGLESYSTEMS::EVENT OGLESYSTEMS::EventSystem;
 OGLESYSTEMS::DEBUGINFO OGLESYSTEMS::DebugInfo;
+ResourceManagerSystem OGLESYSTEMS::resourceManagerSystem;
 OGLESYSTEMS::OGLESYSTEMS()
 	:root3D("root3D")
 	,root2D("root2D")

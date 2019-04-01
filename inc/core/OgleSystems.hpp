@@ -8,6 +8,8 @@
 #include "Materials.hpp"
 #include "GameObject.hpp"
 #include "Renderer.hpp"
+#include "ResourceManagerSystem.hpp"
+
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -31,6 +33,7 @@ private:
 	Renderer* 				renderer = 0;
 
 	string					pathToExeFolder;
+
 
 	OGLESYSTEMS();
 	static OGLESYSTEMS& getobj();
@@ -76,11 +79,11 @@ public:
 ///////////////////////DEBUGINFO///////////////////////
 	class DEBUGINFO
 	{
-		freetype::font_data 	our_font;
+		SharedPtr<font_data> 	our_font;
 		float timer = 0.0;
 		float refreshRate = 0.5;
 
-	public:
+		public:
 		float FPS;
 		string ramTotal;
 		string vramTotal;
@@ -111,7 +114,7 @@ public:
 		void OnAwake()
 		{
 #ifdef NO_DEBUG_INFO
-			our_font.init("Test.ttf", 12);
+			our_font = resourceManagerSystem.ObtainFontData("Test.ttf", 12);
 
 			LOG_DEBUG("INITIALIZING PERFORMANCE TEXT", 0);
 
@@ -151,22 +154,23 @@ public:
 			glColor3f(1.0, 1.0, 1.0);
 			float y = -16;
 
-			freetype::print(our_font, 5, y+=16, "FPS %.2f", FPS);
+			freetype::print(*our_font, 5, y+=16, "FPS %.2f", FPS);
 
 			#ifdef __arm__
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.ramTotal.c_str());
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramTotal.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.ramTotal.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramTotal.c_str());
 
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc_total.c_str());
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc.c_str());
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc_total.c_str());
-			freetype::print(our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc_total.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramMalloc.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc_total.c_str());
+			freetype::print(*our_font, 5, y+=16, OGLESYSTEMS::DebugInfo.vramReloc.c_str());
 			#endif
 			glPopMatrix(); 
 #endif
 		}
 	};
 	static DEBUGINFO DebugInfo;
+	static ResourceManagerSystem resourceManagerSystem;
 };
 
 class MouseEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE

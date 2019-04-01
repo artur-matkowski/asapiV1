@@ -10,8 +10,6 @@
 class Texture: public ComponentBase
 {
 	std::string path;
-	static std::map<std::string, Texture*> filename2LoadedTextureMap;
-	static std::map<std::string, int> filename2LoadedTextureCopiesCounter;
 
 	GLint magSamplerMode = GL_NEAREST;
 	GLint minSamplerMode = GL_NEAREST;
@@ -23,8 +21,9 @@ class Texture: public ComponentBase
 	static uint m_previouslyBindedTextureID;
 
 
-public:
 	Texture(std::string filename);
+	friend class ResourceManagerSystem;
+public:
 	~Texture();
 
 	ComponentType ComponentTypeID()

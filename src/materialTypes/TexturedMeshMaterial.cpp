@@ -1,16 +1,16 @@
 #include "TexturedMeshMaterial.hpp"
 #include "GameObject.hpp"
+#include "OgleSystems.hpp"
 
 
 TexturedMeshMaterial::TexturedMeshMaterial(const char * assetPath, Mesh* _mesh)
 {
-	tex = new Texture(assetPath);
+	tex = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(assetPath);
 	mesh = _mesh;
 }
 
 TexturedMeshMaterial::~TexturedMeshMaterial()
 {
-	delete tex;
 	delete mesh;
 }
 

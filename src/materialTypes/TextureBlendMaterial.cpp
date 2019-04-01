@@ -3,8 +3,8 @@
 
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
-	texA = new Texture(texAPath);
-	texB = new Texture(texBPath);
+	texA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
+	texB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
 	m_shaderProgram.LoadShaderProgram("shaders/TextureBlend");
 /*
@@ -17,8 +17,6 @@ TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* tex
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {
-	delete texA;
-	delete texB;
 }
 
 void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)

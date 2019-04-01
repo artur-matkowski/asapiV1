@@ -1,5 +1,5 @@
-#ifndef H_ShaderManager
-#define H_ShaderManager
+#ifndef H_Shader
+#define H_Shader
 #include <map>
 #include <string>
 
@@ -9,7 +9,7 @@ using std::string;
 #define FRAG_EXTENSION ".frag.glsl"
 #define VERT_EXTENSION ".vert.glsl"
 
-class ShaderManager
+class Shader
 {
 	static map<string, uint>  shaderProgramIDs;
 	static uint lastUsedProgram;

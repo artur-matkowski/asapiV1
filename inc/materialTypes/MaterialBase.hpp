@@ -5,13 +5,13 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
-#include "ShaderManager.hpp"
+#include "Shader.hpp"
 #include "Types.hpp"
 
 class MaterialBase : public ComponentBase
 {
 protected:
-	ShaderManager m_shaderProgram;
+	Shader m_shaderProgram;
 	Vector3f m_maskColor = Vector3f(1.0, 1.0, 1.0);
 	float m_opacity = 1.0f;
 public:

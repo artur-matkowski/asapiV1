@@ -7,6 +7,9 @@
 #include <unistd.h>
 #include <libgen.h>
 
+#include "SharedPtr.hpp"
+
+
 #include "OGLE.hpp"
 
 using namespace std;

@@ -8,7 +8,7 @@
 class FlameMaterial : public MaterialBase
 {
 	GLuint shaderID;
-	ShaderManager m_shaderProgram;
+	Shader m_shaderProgram;
 
 	float time = 0.0;
 	GLfloat resolution[2];

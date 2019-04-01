@@ -1,15 +1,15 @@
 #include "TexturedMaterial.hpp"
+#include "OgleSystems.hpp"
 
 TexturedMaterial::TexturedMaterial(const char* assetPath)
 {
-	tex = new Texture(assetPath);
+	tex = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(assetPath);
 	
 	height = (float)tex->GetHeight();
 	width = (float)tex->GetWidth();
 }
 TexturedMaterial::~TexturedMaterial()
 {
-	delete tex;
 }
 
 
