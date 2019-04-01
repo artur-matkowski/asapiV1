@@ -2,11 +2,12 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
+#include "OgleSystems.hpp"
 #include "OpenGL.hpp"
 
 ShadedMaterial::ShadedMaterial()
 {
-	m_shaderProgram.LoadShaderProgram("shaders/slimak");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/slimak");
 
 	color[0] = 0.74;
 	color[1] = 0.84;
@@ -23,10 +24,10 @@ void ShadedMaterial::Render()
 	float height = 30;
 	float width = 90;
 
-	m_shaderProgram.UseShaderProgram();
+	m_shaderProgram->UseShaderProgram();
 
-	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "state"), this->state);
-	glUniform3fv(glGetUniformLocation(m_shaderProgram.GetProgramID(), "color"), 1, this->color);
+	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "state"), this->state);
+	glUniform3fv(glGetUniformLocation(m_shaderProgram->GetProgramID(), "color"), 1, this->color);
 
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -52,7 +53,7 @@ void ShadedMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	m_shaderProgram.ResetShaderProgram();
+	m_shaderProgram->ResetShaderProgram();
 }
 
 void ShadedMaterial::setColor(Vector3f color)

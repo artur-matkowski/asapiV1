@@ -3,10 +3,12 @@
 
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/TextureBlend");
+
 	texA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 	texB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
-	m_shaderProgram.LoadShaderProgram("shaders/TextureBlend");
+	//m_shaderProgram.LoadShaderProgram("shaders/TextureBlend");
 /*
 	std::string pathVert = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.vert.glsl");
 	std::string pathFrag = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.frag.glsl");
@@ -30,15 +32,15 @@ void TextureBlendMaterial::Render()
 	float width = (float)texA->GetWidth();
 
 	//glUseProgram(shaderID);
-	m_shaderProgram.UseShaderProgram();
+	m_shaderProgram->UseShaderProgram();
 
 
-	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "blendValue"), this->blendValue);
-	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "opacity"), this->m_opacity);
+	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
+	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "opacity"), this->m_opacity);
 
 
-    GLuint t1Location = glGetUniformLocation(m_shaderProgram.GetProgramID(), "texA");
-    GLuint t2Location = glGetUniformLocation(m_shaderProgram.GetProgramID(), "texB");
+    GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
+    GLuint t2Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB");
 
     glUniform1i(t1Location, 0);
     glUniform1i(t2Location, 1);

@@ -16,7 +16,7 @@ TexturedMaterial::~TexturedMaterial()
 void TexturedMaterial::Render()
 {
 
-	m_shaderProgram.ResetShaderProgram();
+	m_shaderProgram->ResetShaderProgram();
 	
 	glEnable(GL_TEXTURE_2D);
 

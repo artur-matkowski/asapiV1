@@ -11,14 +11,16 @@ using std::string;
 
 class Shader
 {
-	static map<string, uint>  shaderProgramIDs;
 	static uint lastUsedProgram;
 
 	uint m_ShaderID;
 	string m_programName;
 
+	Shader(const string& shaderName);
+	friend class ResourceManagerSystem;
 public:
-	void LoadShaderProgram(const string& shaderName);
+	~Shader();
+
 	void UseShaderProgram();
 	void ResetShaderProgram();
 

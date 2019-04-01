@@ -7,9 +7,6 @@
 
 class ShadedMaterial : public MaterialBase
 {
-	GLuint shaderID;
-	Shader m_shaderProgram;
-
 	float state = 0.5;
 	//Vector3f color = Vector3f(1.0, 0.0, 1.0);
 	GLfloat color[3];

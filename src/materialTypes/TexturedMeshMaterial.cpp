@@ -24,7 +24,7 @@ void TexturedMeshMaterial::Render()
 	Vector3f *Vertex;
 	Vector2f *UVs;
 
-	m_shaderProgram.ResetShaderProgram();
+	m_shaderProgram->ResetShaderProgram();
 
 	glEnable(GL_TEXTURE_2D);
 

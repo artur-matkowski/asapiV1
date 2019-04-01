@@ -17,7 +17,16 @@ SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 }
 SharedPtr<Shader> ResourceManagerSystem::ObtainShader(const string& filename)
 {
+	map<string, SharedPtr<Shader>>::iterator it;
+	it = filename2LoadedShaderMap.find(filename);
 
+
+	if(it == filename2LoadedShaderMap.end())
+	{
+		filename2LoadedShaderMap.insert( std::pair<string, SharedPtr<Shader>>(filename, new Shader(filename)));
+	}
+
+	return filename2LoadedShaderMap[filename];
 }
 SharedPtr<font_data> ResourceManagerSystem::ObtainFontData(const string& filename, int size)
 {

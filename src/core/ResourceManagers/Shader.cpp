@@ -7,7 +7,7 @@
 #include "../../C-Logger/inc/LOG.hpp"
 
 
-map<string, uint>  Shader::shaderProgramIDs;
+
 uint Shader::lastUsedProgram = 0;
 
 GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path){
@@ -99,26 +99,18 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 
 
 
-void Shader::LoadShaderProgram(const string& shaderName)
+Shader::Shader(const string& shaderName)
 {
 	m_programName = shaderName;
-	std::map<string, uint>::iterator it;
-	it = shaderProgramIDs.find(m_programName);
 
 
-	if(it == shaderProgramIDs.end())
-	{
-		string fragAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(FRAG_EXTENSION);
-		string vertAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(VERT_EXTENSION);
+	string fragAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(FRAG_EXTENSION);
+	string vertAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(VERT_EXTENSION);
 
-		m_ShaderID = LoadShaders(vertAddr.c_str(), fragAddr.c_str());
-
-		shaderProgramIDs[m_programName] = m_ShaderID;
-	}
-	else
-	{
-		m_ShaderID = shaderProgramIDs[m_programName];
-	}
+	m_ShaderID = LoadShaders(vertAddr.c_str(), fragAddr.c_str());
+}
+Shader::~Shader()
+{
 
 }
 

@@ -10,7 +10,6 @@ class TextureBlendMaterial : public MaterialBase
 {
 	SharedPtr<Texture> texA;
 	SharedPtr<Texture> texB;
-	GLuint shaderID;
 	GLfloat blendValue = 0.5;
 
 

@@ -3,10 +3,12 @@
 #include <fstream>
 #include <sstream>
 #include "OpenGL.hpp"
+#include "OgleSystems.hpp"
+
 
 FlameMaterial::FlameMaterial()
 {
-	m_shaderProgram.LoadShaderProgram("shaders/flame");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/flame");
 
 	resolution[0] = 80.0;
 	resolution[1] = 150.0;
@@ -22,10 +24,10 @@ void FlameMaterial::Render()
 	float width = resolution[0];
 	float height = resolution[1];
 
-	m_shaderProgram.UseShaderProgram();
+	m_shaderProgram->UseShaderProgram();
 
-	glUniform1f(glGetUniformLocation(m_shaderProgram.GetProgramID(), "time"), this->time);
-	glUniform2fv(glGetUniformLocation(m_shaderProgram.GetProgramID(), "resolution"), 1, this->resolution);
+	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "time"), this->time);
+	glUniform2fv(glGetUniformLocation(m_shaderProgram->GetProgramID(), "resolution"), 1, this->resolution);
 
 
 	glEnable(GL_BLEND);
@@ -52,7 +54,7 @@ void FlameMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	m_shaderProgram.ResetShaderProgram();
+	m_shaderProgram->ResetShaderProgram();
 }
 
 
