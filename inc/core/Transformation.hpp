@@ -23,6 +23,7 @@ public:
 
 	void MoveTo(Vector3f diff);
 	void RotateTo(Vector3f diff);
+	void ScaleTo(Vector3f diff);
 
 	void Move2DTo(Vector2f diff);
 	void Rotate2DTo(float angle);
@@ -42,6 +43,8 @@ public:
 		return rotation.z;
 	}
 };
+
+Transformation lerp(Transformation& A, Transformation& B, float val);
 
 
 

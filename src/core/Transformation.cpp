@@ -1,4 +1,5 @@
 #include "Transformation.hpp"
+#include "glm.hpp"
 
 Transformation::Transformation()
 {
@@ -49,4 +50,14 @@ void Transformation::Move2DTo(Vector2f diff)
 void Transformation::Rotate2DTo(float angle)
 {
 	rotation.z = angle;
+}
+
+
+Transformation lerp(Transformation& A, Transformation& B, float val)
+{
+	Transformation ret;
+	ret.MoveTo( glm::mix(A.Position(), B.Position(), val) );
+	ret.RotateTo( glm::mix(A.Rotation(), B.Rotation(), val) );
+	ret.MoveTo( glm::mix(A.Position(), B.Position(), val) );
+	return ret;
 }

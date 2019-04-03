@@ -5,7 +5,8 @@
 using std::string;
 
 enum ComponentType {CAMERA, MESH, TOGGLE, TEXTURE, GAUGE, MORPH, COLIDER, 
-	MATERIAL, SLIDER, SLIMAK, FLAME, componentsCount};
+	MATERIAL, SLIDER, SLIMAK, FLAME, SLIDERMENU, BISTABLEBUTTON, 
+	GENERALCOMPONENT, componentsCount};
 
 class GameObject;
 
@@ -15,8 +16,6 @@ protected:
 	GameObject * go = 0;
 public:
 	virtual ComponentType ComponentTypeID() = 0;
-
-	void Init(GameObject & _go) { go = &_go; };
 
 	virtual void OnAttach(GameObject & _go) { go = &_go; };
 	virtual void OnAwake(){};

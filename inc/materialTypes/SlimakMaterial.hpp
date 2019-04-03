@@ -5,7 +5,7 @@
 #include "Types.hpp"
 
 
-class ShadedMaterial : public MaterialBase
+class SlimakMaterial : public MaterialBase
 {
 	float state = 0.5;
 	//Vector3f color = Vector3f(1.0, 0.0, 1.0);
@@ -13,8 +13,8 @@ class ShadedMaterial : public MaterialBase
 
 
 public:
-	ShadedMaterial();
-	~ShadedMaterial();
+	SlimakMaterial();
+	~SlimakMaterial();
 
 	void Init(GameObject & _go){ go = &_go; };
 

@@ -1,6 +1,12 @@
 #include "ResourceManagerSystem.hpp"
+#include "OgleSystems.hpp"
 
 
+#define BINFOLDERPATH OGLESYSTEMS::getPathToExeFolder()
+
+#define IMAGERPATH(s) (BINFOLDERPATH + "assets/Images/" + s)
+#define SHADERRPATH(s) (BINFOLDERPATH + "assets/Shaders/" + s)
+#define FONTRPATH(s) (BINFOLDERPATH + "assets/Fonts/" + s)
 
 SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 {
@@ -10,7 +16,7 @@ SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 
 	if(it == filename2LoadedTextureMap.end())
 	{
-		filename2LoadedTextureMap.insert( std::pair<string, SharedPtr<Texture>>(filename, new Texture(filename)));
+		filename2LoadedTextureMap.insert( std::pair<string, SharedPtr<Texture>>(filename, new Texture( IMAGERPATH(filename) )));
 	}
 
 	return filename2LoadedTextureMap[filename];
@@ -23,7 +29,7 @@ SharedPtr<Shader> ResourceManagerSystem::ObtainShader(const string& filename)
 
 	if(it == filename2LoadedShaderMap.end())
 	{
-		filename2LoadedShaderMap.insert( std::pair<string, SharedPtr<Shader>>(filename, new Shader(filename)));
+		filename2LoadedShaderMap.insert( std::pair<string, SharedPtr<Shader>>(filename, new Shader(SHADERRPATH(filename))));
 	}
 
 	return filename2LoadedShaderMap[filename];
@@ -36,7 +42,7 @@ SharedPtr<font_data> ResourceManagerSystem::ObtainFontData(const string& filenam
 
 	if(it == filename_size2LoadedFontDataMap.end())
 	{
-		filename_size2LoadedFontDataMap.insert( pair<pair<string, int>, SharedPtr<font_data>>(pair<string, int>(filename, size), new font_data(filename.c_str(), size)));
+		filename_size2LoadedFontDataMap.insert( pair<pair<string, int>, SharedPtr<font_data>>(pair<string, int>(filename, size), new font_data(FONTRPATH(filename).c_str(), size)));
 	}
 
 	return filename_size2LoadedFontDataMap[pair<string, int>(filename, size)];

@@ -13,12 +13,12 @@ void Toggle::OnAttach(GameObject & _go)
 	go->AddChild(toggleBG);
 	go->AddChild(knob);
 
-	mat = new TextureBlendMaterial("assets/toggleA.png", "assets/toggleB.png");
+	mat = new TextureBlendMaterial("toggleA.png", "toggleB.png");
 
 	mat->SetBlendValue(0.0f);
 
 	toggleBG->AddComponent(mat);
-	knob->AddComponent(new TexturedMaterial("assets/toggleKnobb.png"));
+	knob->AddComponent(new TexturedMaterial("toggleKnobb.png"));
 
 
 	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);

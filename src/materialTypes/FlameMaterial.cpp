@@ -8,7 +8,7 @@
 
 FlameMaterial::FlameMaterial()
 {
-	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/flame");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("flame");
 
 	resolution[0] = 80.0;
 	resolution[1] = 150.0;

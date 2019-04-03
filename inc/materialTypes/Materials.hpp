@@ -3,9 +3,10 @@
 #include "TexturedMaterial.hpp"
 #include "TexturedMeshMaterial.hpp"
 #include "TextMaterial.hpp"
-#include "ShadedMaterial.hpp"
+#include "SlimakMaterial.hpp"
 #include "TextureBlendMaterial.hpp"
 #include "FlameMaterial.hpp"
+#include "TexturedShadedMaterial.hpp"
 
 
 #endif

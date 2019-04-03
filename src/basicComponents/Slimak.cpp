@@ -4,7 +4,7 @@ void Slimak::OnAttach(GameObject & _go)
 {
 	go = &_go;
 
-	mat = new ShadedMaterial();
+	mat = new SlimakMaterial();
 	go->AddComponent(mat);
 }
 

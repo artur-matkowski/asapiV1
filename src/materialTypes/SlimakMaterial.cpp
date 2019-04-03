@@ -1,25 +1,25 @@
-#include "ShadedMaterial.hpp"
+#include "SlimakMaterial.hpp"
 #include <vector>
 #include <fstream>
 #include <sstream>
 #include "OgleSystems.hpp"
 #include "OpenGL.hpp"
 
-ShadedMaterial::ShadedMaterial()
+SlimakMaterial::SlimakMaterial()
 {
-	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/slimak");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("slimak");
 
 	color[0] = 0.74;
 	color[1] = 0.84;
 	color[2] = 1.0;
 }
-ShadedMaterial::~ShadedMaterial()
+SlimakMaterial::~SlimakMaterial()
 {
 
 }
 
 
-void ShadedMaterial::Render()
+void SlimakMaterial::Render()
 {
 	float height = 30;
 	float width = 90;
@@ -55,7 +55,7 @@ void ShadedMaterial::Render()
 	glDisable(GL_BLEND);
 }
 
-void ShadedMaterial::setColor(Vector3f color)
+void SlimakMaterial::setColor(Vector3f color)
 {
 	color[0] = color.x;
 	color[1] = color.y;

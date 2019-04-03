@@ -13,6 +13,8 @@ class TextureBlendMaterial : public MaterialBase
 	GLfloat blendValue = 0.5;
 
 
+	float height;
+	float width;
 public:
 	TextureBlendMaterial(const char* texAPath, const char* texBPath);
 	~TextureBlendMaterial();

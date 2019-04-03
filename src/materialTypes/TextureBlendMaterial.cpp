@@ -3,19 +3,13 @@
 
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
-	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("shaders/TextureBlend");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("TextureBlend");
 
 	texA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 	texB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
-	//m_shaderProgram.LoadShaderProgram("shaders/TextureBlend");
-/*
-	std::string pathVert = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.vert.glsl");
-	std::string pathFrag = OGLESYSTEMS::getPathToExeFolder() + std::string("shaders/TextureBlend.frag.glsl");
-
-
-	shaderID = LoadShaders(pathVert.c_str(), pathFrag.c_str());
-	*/
+	height = (float)texA->GetHeight();
+	width = (float)texA->GetWidth();
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {
@@ -28,10 +22,6 @@ void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
 
 void TextureBlendMaterial::Render()
 {
-	float height = (float)texA->GetHeight();
-	float width = (float)texA->GetWidth();
-
-	//glUseProgram(shaderID);
 	m_shaderProgram->UseShaderProgram();
 
 

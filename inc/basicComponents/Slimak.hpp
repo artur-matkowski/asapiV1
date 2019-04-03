@@ -14,7 +14,7 @@ protected:
 
 	GameObject* knob;
 
-	ShadedMaterial* mat;
+	SlimakMaterial* mat;
 
 	float tempo =  0.0;
 
