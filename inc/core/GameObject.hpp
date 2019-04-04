@@ -28,7 +28,7 @@ class GameObject
 
 	void OnAttach(GameObject * Parent);
 
-	bool visible = true;
+	bool m_active = true;
 	float m_ownOpacity = 1.0f;
 	float m_reccusriveOpacity = 1.0f;
 
@@ -85,13 +85,18 @@ public:
 
 	
 	
-	void SetVisible(bool val)
+	void SetActiveRecursivly(bool val)
 	{
-		visible = val;
+		m_active = val;
+
+		for(std::vector<GameObject*>::iterator it = Children.begin(); it != Children.end(); ++it)
+		{
+			(*it)->SetActiveRecursivly(val);
+		}
 	}
-	bool IsVisible()
+	inline bool IsActive()
 	{
-		return visible;
+		return m_active;
 	}
 
 	void SetOpacityRecursive(const float& opacity);

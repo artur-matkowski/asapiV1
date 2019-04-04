@@ -100,6 +100,9 @@ int GameObject::GetChildCount()
 
 void GameObject::Update(float deltaTime)
 {
+	if(!m_active)
+		return;
+
 	for(int i=0; i<Children.size(); ++i)
 	{
 		Children[i]->Update(deltaTime);

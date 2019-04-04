@@ -48,6 +48,9 @@ CircleColider::CircleColider(const Vector3f & _position, const float & _radius)
 
 bool CircleColider::IsPointed(float mouseX, float mouseY)
 {
+	if(!go->IsActive())
+		return false;
+
 	glPushMatrix();
 
 	go->glRecursiveTransform();
@@ -72,6 +75,8 @@ bool CircleColider::IsPointed(float mouseX, float mouseY)
 
 void CircleColider::Render()
 {
+	if(!go->IsActive())
+		return;
 	//LOG_DEBUG("position:(%.3f : %.3f", position.x, position.y);
 
 	glBegin(GL_LINE_LOOP);
@@ -117,6 +122,9 @@ double DistancePoint2Line(Vector2f p0, Vector2f p1, Vector2f point)
 
 bool BoxColider::IsPointed(float mouseX, float mouseY )
 {
+	if(!go->IsActive())
+		return false;
+
 	glPushMatrix();
 
 	go->glRecursiveTransform();
@@ -167,6 +175,9 @@ bool BoxColider::IsPointed(float mouseX, float mouseY )
 
 void BoxColider::Render()
 {
+	if(!go->IsActive())
+		return;
+
 	Vector2f p0 = Vector2f(boxOrigin.x, boxOrigin.y);
 	Vector2f p1 = Vector2f(boxEnd.x, boxEnd.y);
 
