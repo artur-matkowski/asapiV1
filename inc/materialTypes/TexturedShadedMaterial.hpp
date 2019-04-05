@@ -9,7 +9,7 @@
 class TexturedShadedMaterial : public MaterialBase
 {
 	SharedPtr<Texture> texA;
-	GLfloat blendValue = 1.0;
+	float blendValue = 1.0;
 
 	float height;
 	float width;
@@ -27,6 +27,8 @@ public:
 
 	void SetHeight(float height);
 	void SetWidth(float width);
+
+	float& GetBlendValueReference();
 };
 
 #endif

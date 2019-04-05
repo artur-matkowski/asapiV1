@@ -1,6 +1,7 @@
 #include "Animator.hpp"
 #include "AdditionalMathFunctions.hpp"
 
+
 template<typename T>
 Animator<T>::Animator(float initialAnimationState, float _animationTime, float _delaySec)
 	:delaySec(_delaySec)

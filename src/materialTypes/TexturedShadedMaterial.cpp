@@ -25,7 +25,7 @@ void TexturedShadedMaterial::Render()
 	m_shaderProgram->UseShaderProgram();
 
 
-	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->m_opacity);
+	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
 
 
     GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
@@ -68,4 +68,10 @@ void TexturedShadedMaterial::SetHeight(float _height)
 void TexturedShadedMaterial::SetWidth(float _width)
 {
 	width = _width;
+}
+
+
+float& TexturedShadedMaterial::GetBlendValueReference()
+{
+	return blendValue;
 }
