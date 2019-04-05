@@ -6,7 +6,7 @@ using std::string;
 
 enum ComponentType {CAMERA, MESH, TOGGLE, TEXTURE, GAUGE, MORPH, COLIDER, 
 	MATERIAL, SLIDER, SLIMAK, FLAME, SLIDERMENU, BISTABLEBUTTON, 
-	GENERALCOMPONENT, componentsCount};
+	GENERALCOMPONENT, ANIMATOR, componentsCount};
 
 class GameObject;
 

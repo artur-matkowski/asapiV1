@@ -16,6 +16,7 @@
 #include "Slimak.hpp"
 #include "Flame.hpp"
 #include "SlideMenu.hpp"
+#include "Animator.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function

@@ -94,6 +94,10 @@ public:
 			(*it)->SetActiveRecursivly(val);
 		}
 	}
+	void SetActiveLocal(bool val)
+	{
+		m_active = val;
+	}
 	inline bool IsActive()
 	{
 		return m_active;
