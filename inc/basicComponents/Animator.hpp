@@ -5,11 +5,13 @@
 
 typedef float (*fAnimationCurveFunc)(float);
 
+template<typename T>
 class Animator: public ComponentBase
 {
 
-	Transformation inactive;
-	Transformation active;
+	T inactive;
+	T active;
+	T* target = 0;
 
 	float currentLerpVal = 0.0f;
 	float targetLerpVal = 0.0f;
@@ -37,10 +39,13 @@ public:
 
 	void SetAnimationStartDelay(float delay);
 	void SetAnimationDuration(float duration);
+
 	void TriggerAnimationStart(float inactiveActiveTargetTrasition);
 	void TriggerAnimationStart(float inactiveActiveTargetTrasition, float delaySec);
-	void SetInactiveTransform(const Transformation& );
-	void SetActiveTransform(const Transformation& );
+
+	void SetInactivePropertieValue(const T& );
+	void SetActivePropertieValue(const T& );
+	void SetTargetPropertieReference( T* );
 
 	void SetAnimationFunc(fAnimationCurveFunc func);
 

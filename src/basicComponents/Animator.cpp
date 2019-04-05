@@ -1,20 +1,23 @@
 #include "Animator.hpp"
+#include "AdditionalMathFunctions.hpp"
 
-Animator::Animator(float initialAnimationState, float _animationTime, float _delaySec)
+template<typename T>
+Animator<T>::Animator(float initialAnimationState, float _animationTime, float _delaySec)
 	:delaySec(_delaySec)
 	,tempo(1.0f / _animationTime)
 {
 	currentLerpVal = targetLerpVal = initialAnimationState;
 }
 
-void Animator::OnAttach(GameObject & _go)
+template<typename T>
+void Animator<T>::OnAttach(GameObject & _go)
 { 
 	go = &_go;
 }
 
 
-
-void Animator::Update(float deltaTime)
+template<typename T>
+void Animator<T>::Update(float deltaTime)
 {
 	if(!isDirty)
 		return;
@@ -47,19 +50,39 @@ void Animator::Update(float deltaTime)
 		}
 	}
 
-	go->GetTransformation() = lerp( inactive, active, animationFunc(currentLerpVal));
+	*target = lerp(inactive, active, animationFunc(currentLerpVal));
 }
 
+///////////////////////////////////////////////////////////
+//!!!!!!!!!!!!!!!!  LOOK HEERE BIIIIIITCH  !!!!!!!!!!!!!!!!!
+///////////////////////////////////////////////////////////
+// if you have undefine reference to temlpate class
+///////////////////////////////////////////////////////////
 
-void Animator::SetAnimationStartDelay(float delay)
+template class Animator<float>;
+template class Animator<Transformation>;
+template class Animator<Vector3f>;
+template class Animator<Vector2f>;
+
+
+///////////////////////////////////////////////////////////
+
+
+
+template<typename T>
+void Animator<T>::SetAnimationStartDelay(float delay)
 {
 	delaySec = delay;
 }
-void Animator::SetAnimationDuration(float duration)
+
+template<typename T>
+void Animator<T>::SetAnimationDuration(float duration)
 {
 	tempo = 1.0 / duration;
 }
-void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition)
+
+template<typename T>
+void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition)
 {
 	isDirty = true;
 	timer = delaySec;
@@ -67,7 +90,8 @@ void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition)
 	targetLerpVal = inactiveActiveTargetTrasition;
 }
 
-void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition, float delay)
+template<typename T>
+void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition, float delay)
 {
 	isDirty = true;
 	timer = delay;
@@ -75,16 +99,26 @@ void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition, float 
 	targetLerpVal = inactiveActiveTargetTrasition;
 }
 
-
-void Animator::SetInactiveTransform(const Transformation& tr)
+template<typename T>
+void Animator<T>::SetInactivePropertieValue(const T& tr)
 {
 	inactive = tr;
 }
-void Animator::SetActiveTransform(const Transformation& tr)
+
+template<typename T>
+void Animator<T>::SetActivePropertieValue(const T& tr)
 {
 	active = tr;
 }
-void Animator::SetAnimationFunc(fAnimationCurveFunc func)
+
+template<typename T>
+void Animator<T>::SetTargetPropertieReference( T* tgt)
+{
+	target = tgt;
+}
+
+template<typename T>
+void Animator<T>::SetAnimationFunc(fAnimationCurveFunc func)
 {
 	animationFunc = func;
 }

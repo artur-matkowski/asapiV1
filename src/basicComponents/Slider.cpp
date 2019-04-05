@@ -208,10 +208,10 @@ void Slider::Update(float deltaTime)
 	if(dirty)
 	{
 		mut.lock();
-		state = lerp(targetState, state, 8.0f * deltaTime);
+		state = lerp(state, targetState, 8.0f * deltaTime);
 		mut.unlock();
 
-		this->knob->GetTransformation().Move2DTo(lerp(this->m_start, this->m_stop, 1.0-this->state));
+		this->knob->GetTransformation().Move2DTo(lerp(this->m_start, this->m_stop, this->state));
 		this->knob->GetTransformation().Move2DBy(Vector2f(this->mat->GetWidth() * -0.5, 0.0));
 
 		mut.lock();

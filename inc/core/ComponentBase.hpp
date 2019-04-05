@@ -1,6 +1,7 @@
 #ifndef _H_COMPONENTBASE
 #define _H_COMPONENTBASE
 #include <string>
+#include "AdditionalMathFunctions.hpp"
 
 using std::string;
 
@@ -25,9 +26,6 @@ public:
 	string getGoName();
 	string getGoPath();
 };
-
-
-float lerp(float a, float b, float part);
 
 
 #endif
