@@ -114,7 +114,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 		_this->isDragRegistered = false;
 
 		if(_this->OnChangeValue!=0)
-			_this->OnChangeValue(_this->state);
+			_this->OnChangeValue(_this->targetState);
 	}
 
 	if(data->state == GLUT_DOWN)
@@ -189,7 +189,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 
 			if(_this->OnChangeValue!=0)
-				_this->OnChangeValue(_this->state);
+				_this->OnChangeValue(_this->targetState);
 
 		}
 		else
