@@ -121,19 +121,19 @@ void handleResize(int w, int h) {
 void handleKeypress(unsigned char key, int x, int y)
 {
 	KeyboardEventData data(key,x,y);
-	OGLESYSTEMS::EventSystem.invokeEvent(KEYBORDEVENT, &data);
+	OGLESYSTEMS::EventSystem.Invoke(KEYBORDEVENT, &data);
 }
 
 void mouseClicks(int button, int state, int x, int y)
 {
 	MouseEventData data(button, state, x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEEVENT, &data);
+	OGLESYSTEMS::EventSystem.Invoke(MOUSEEVENT, &data);
 }
 
 void mousePassiveMove(int x, int y)
 {
 	MouseMoutionData data(x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTPASSIVE, &data);
+	OGLESYSTEMS::EventSystem.Invoke(MOUSEMOVEMENTPASSIVE, &data);
 
 	//LOG_DEBUG("mouse passive move", 0);
 }
@@ -141,7 +141,7 @@ void mousePassiveMove(int x, int y)
 void mouseDragMove(int x, int y)
 {
 	MouseMoutionData data(x, y);
-	OGLESYSTEMS::EventSystem.invokeEvent(MOUSEMOVEMENTACTIVE, &data);
+	OGLESYSTEMS::EventSystem.Invoke(MOUSEMOVEMENTACTIVE, &data);
 
 	//LOG_DEBUG("mouse drag move", 0);
 }
@@ -151,42 +151,9 @@ Renderer* OGLESYSTEMS::getRenderer()
 	return getobj().renderer;
 }
 
-void OGLESYSTEMS::EVENT::registerEvent(eEventType et, eventFunc ef, void* target)
-{
-	eventMap[et].push_back(pair<eventFunc, void*>(ef, target));
-	/*
-	if(target!=0)
-		LOG_DEBUG("registerEvent on GO: %s", ((ComponentBase*)target)->getGoName().c_str() );
-		*/
-}
-
-void OGLESYSTEMS::EVENT::unRegisterEvent(eEventType et, eventFunc ef, void* target)
-{
-	for (vector<pair<eventFunc, void*>>::iterator it = eventMap[et].begin() ; it != eventMap[et].end(); ++it)
-	{
-		if(it->first == ef && it->second == target)
-		{
-			eventMap[et].erase(it);
-			/*
-			if(target!=0)
-				LOG_DEBUG("unRegisterEvent on GO: %s", ((ComponentBase*)target)->getGoName().c_str() );
-				*/
-			break;
-		}
-	}
-}
-
-void OGLESYSTEMS::EVENT::invokeEvent(eEventType e, EVENTDATABASE * data)
-{
-	for(int i=0; i<eventMap[e].size(); ++i)
-	{
-		eventMap[e][i].first(data, eventMap[e][i].second);
-	}
-}
 
 
-
-OGLESYSTEMS::EVENT OGLESYSTEMS::EventSystem;
+EventMap<int> OGLESYSTEMS::EventSystem;
 OGLESYSTEMS::DEBUGINFO OGLESYSTEMS::DebugInfo;
 ResourceManagerSystem OGLESYSTEMS::resourceManagerSystem;
 OGLESYSTEMS::OGLESYSTEMS()

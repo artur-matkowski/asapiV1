@@ -2,7 +2,7 @@
 #define H_TOGGLE
 #include "GameObject.hpp"
 #include "morph.hpp"
-#include "OgleSystems.hpp"
+#include "Event.hpp"
 #include "TextureBlendMaterial.hpp"
 #include <mutex>
 
@@ -32,7 +32,7 @@ public:
 
 	void Update(float deltaTime);
 
-	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
+	static void OnMouseClicked(EVENTDATABASE * , void* );
 
 	void SetOnFlipFunc(OnFlipFunc func);
 	void SetState_ThSafe(bool state);

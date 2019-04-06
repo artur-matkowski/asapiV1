@@ -1,8 +1,9 @@
 #ifndef H_NumerinCarousel
 #define H_NumerinCarousel
+#include "GameObject.hpp"
 
 
-class NumerinCarousel
+class NumerinCarousel: public ComponentBase
 {
 
 };

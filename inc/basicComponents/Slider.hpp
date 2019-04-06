@@ -1,7 +1,7 @@
 #ifndef H_SLIDER
 #define H_SLIDER
 #include "GameObject.hpp"
-#include "OgleSystems.hpp"
+#include "Event.hpp"
 #include "Types.hpp"
 #include <mutex>
 
@@ -40,8 +40,8 @@ public:
 
 	void Update(float deltaTime);
 
-	static void OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
-	static void OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * , void* );
+	static void OnMouseClicked(EVENTDATABASE * , void* );
+	static void OnMouseDragged(EVENTDATABASE * , void* );
 
 
 	void SetOnChangeValueFunc(OnChangeValueFunc func);

@@ -16,7 +16,7 @@ using namespace std;
 
 
 
-void OnKeyboardDown(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+void OnKeyboardDown(EVENTDATABASE * _data, void* _pointer)
 {
 	KeyboardEventData * data = (KeyboardEventData*)_data;
 
@@ -208,7 +208,7 @@ int main(int argc, char** argv) {
 	OGLESYSTEMS::pushNodeTo2DHierarchy(FlameGO);
 
 
-	OGLESYSTEMS::EventSystem.registerEvent(KEYBORDEVENT, OnKeyboardDown, 0);
+	OGLESYSTEMS::EventSystem.RegisterCallback(KEYBORDEVENT, OnKeyboardDown, 0);
 
 
 	OGLESYSTEMS::start(30);

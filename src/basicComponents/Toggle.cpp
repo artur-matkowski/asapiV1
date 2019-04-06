@@ -1,6 +1,6 @@
 #include "Toggle.hpp"
-#include "morph.hpp"
 #include "Materials.hpp"
+#include "OgleSystems.hpp"
 
 void Toggle::OnAttach(GameObject & _go)
 {
@@ -21,13 +21,13 @@ void Toggle::OnAttach(GameObject & _go)
 	knob->AddComponent(new TexturedMaterial("toggleKnobb.png"));
 
 
-	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Toggle::OnMouseClicked, this);
+	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Toggle::OnMouseClicked, this);
 
 
 	_go.AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 30));
 }
 
-void Toggle::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+void Toggle::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 {
 	MouseEventData * data = (MouseEventData*)_data;
 	Toggle* _this = (Toggle*)_pointer;

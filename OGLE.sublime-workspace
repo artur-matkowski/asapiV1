@@ -156,70 +156,27 @@
 	"buffers":
 	[
 		{
-			"file": "inc/materialTypes/TexturedShadedMaterial.hpp",
+			"file": "inc/basicComponents/NumerinCarousel.hpp",
 			"settings":
 			{
-				"buffer_size": 610,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "inc/core/OgleSystems.hpp",
-			"settings":
-			{
-				"buffer_size": 4786,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/core/OgleSystems.cpp",
-			"settings":
-			{
-				"buffer_size": 6592,
+				"buffer_size": 138,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/core/ResourceManagerSystem.cpp",
+			"file": "src/basicComponents/NumerinCarousel.cpp",
 			"settings":
 			{
-				"buffer_size": 1642,
-				"encoding": "UTF-8",
+				"buffer_size": 33,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/core/ResourceManagers/FontData.cpp",
+			"file": "inc/basicComponents/Toggle.hpp",
 			"settings":
 			{
-				"buffer_size": 9972,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/core/ResourceManagers/Texture.cpp",
-			"settings":
-			{
-				"buffer_size": 1239,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/core/ResourceManagers/Shader.cpp",
-			"settings":
-			{
-				"buffer_size": 3821,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/materialTypes/TexturedShadedMaterial.cpp",
-			"settings":
-			{
-				"buffer_size": 1411,
-				"encoding": "UTF-8",
+				"buffer_size": 723,
 				"line_ending": "Unix"
 			}
 		}
@@ -277,47 +234,55 @@
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/Utilities",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/Utilities"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/OGLE.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/SlideMenu.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/SlideMenu.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/Gauge.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Gauge.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/OgleSystems.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/GameObject.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/ResourceManagers/FontData.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ResourceManagers/FontData.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/TextMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TextMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/GameObject.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/OgleSystems.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TexturedShadedMaterial.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Slider.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ResourceManagerSystem.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/TexturedShadedMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ResourceManagers/Shader.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ResourceManagers/Texture.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/Slider.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/Image/inc/pngConstructor.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/module-presentation/Logs/LOG_Sat-Apr--6-07:48:20-2019.txt",
 		"/home/artur/Dokumenty/projekty/Sternik/module-presentation/Logs/LOG_Wed-Apr--3-20:40:40-2019.txt",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/OGLE.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/Utilities/AdditionalMathFunctions.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/Types.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TexturedShadedMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Animator.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/Flame.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/Animator.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Slider.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/ComponentBase.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/TexturedShadedMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/Utilities/AdditionalMathFunctions.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/GameObject.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/Renderer.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/Animator.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/Animator.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/Materials.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/GameObject.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/Slider.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/main.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/OgleSystems.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TexturedMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/ResourceManagerSystem.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/materialTypes/TextureBlendMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TextureBlendMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/assets/Shaders/Textured.frag.glsl",
@@ -343,7 +308,6 @@
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/core/Transformation.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/inc/basicComponents/morph.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/ExternalLibs/glm/gtx/compatibility.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/TextMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/materialTypes/FlameMaterial.cpp",
 		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents/Slimak.hpp",
 		"/home/artur/Dokumenty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
@@ -406,16 +370,7 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OpenGL.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/Image/src/pngConstructor.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleVertexShader.vertexshader",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleFragmentShader.fragmentshader",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TexturedMeshMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TexturedMeshMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/GameObject.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Mesh.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Texture.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/MeshBuilder.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Text.cpp"
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/SimpleFragmentShader.fragmentshader"
 	],
 	"find":
 	{
@@ -494,169 +449,52 @@
 	"groups":
 	[
 		{
-			"selected": 4,
+			"selected": 0,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "inc/materialTypes/TexturedShadedMaterial.hpp",
+					"file": "inc/basicComponents/NumerinCarousel.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 610,
+						"buffer_size": 138,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								474,
-								474
+								126,
+								126
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
+							"syntax": "Packages/C++/C++.sublime-syntax"
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 8,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "inc/core/OgleSystems.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 4786,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								676,
-								676
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 226.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 5,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "src/core/OgleSystems.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 6592,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								5222,
-								5222
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 3683.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				},
-				{
-					"buffer": 3,
-					"file": "src/core/ResourceManagerSystem.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1642,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								1516,
-								1516
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 636.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"type": "text"
-				},
-				{
-					"buffer": 4,
-					"file": "src/core/ResourceManagers/FontData.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 9972,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								4851,
-								4856
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 1985.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
 					"type": "text"
 				},
 				{
-					"buffer": 5,
-					"file": "src/core/ResourceManagers/Texture.cpp",
+					"buffer": 1,
+					"file": "src/basicComponents/NumerinCarousel.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1239,
+						"buffer_size": 33,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								201,
-								201
+								33,
+								33
 							]
 						],
 						"settings":
@@ -669,22 +507,28 @@
 					},
 					"stack_index": 2,
 					"type": "text"
-				},
+				}
+			]
+		},
+		{
+			"selected": 0,
+			"sheets":
+			[
 				{
-					"buffer": 6,
-					"file": "src/core/ResourceManagers/Shader.cpp",
+					"buffer": 2,
+					"file": "inc/basicComponents/Toggle.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3821,
+						"buffer_size": 723,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								3439,
-								3439
+								74,
+								74
 							]
 						],
 						"settings":
@@ -696,71 +540,7 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
-					"type": "text"
-				}
-			]
-		},
-		{
-			"selected": 1,
-			"sheets":
-			[
-				{
-					"buffer": 7,
-					"file": "src/materialTypes/TexturedShadedMaterial.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1411,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								700,
-								700
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 570.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 7,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "src/core/OgleSystems.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 6592,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 2097.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 6,
+					"stack_index": 1,
 					"type": "text"
 				}
 			]
@@ -794,7 +574,7 @@
 		"cols":
 		[
 			0.0,
-			0.678644469857,
+			0.445875703171,
 			1.0
 		],
 		"rows":
@@ -858,7 +638,7 @@
 	"show_open_files": false,
 	"show_tabs": true,
 	"side_bar_visible": true,
-	"side_bar_width": 503.0,
+	"side_bar_width": 418.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

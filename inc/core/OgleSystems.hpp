@@ -9,7 +9,7 @@
 #include "GameObject.hpp"
 #include "Renderer.hpp"
 #include "ResourceManagerSystem.hpp"
-
+#include "EventSystem.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -57,23 +57,8 @@ public:
 
 ///////////////////////SYSTEMS///////////////////////
 ///////////////////////EVENT///////////////////////
-	class EVENT
-	{
-	public:
-		class EVENTDATABASE
-		{};
 
-		typedef void (*eventFunc)(EVENTDATABASE *, void* target);
-	protected:
-		std::map<eEventType, vector<pair<eventFunc, void*>>> eventMap;
-
-	public:
-
-		void registerEvent(eEventType et, eventFunc ef, void* target);
-		void unRegisterEvent(eEventType et, eventFunc ef, void* target);
-		void invokeEvent(eEventType e, EVENTDATABASE * data);
-	};
-	static EVENT EventSystem;
+	static EventMap<int> EventSystem;
 
 
 
@@ -174,7 +159,7 @@ public:
 	static ResourceManagerSystem resourceManagerSystem;
 };
 
-class MouseEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+class MouseEventData : public EVENTDATABASE
 {
 public:
 	int button;
@@ -190,17 +175,17 @@ public:
 	{}
 };
 
-class NestedEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+class NestedEventData : public EVENTDATABASE
 {
 public:
-	OGLESYSTEMS::EVENT::EVENTDATABASE * eventData; 
+	EVENTDATABASE * eventData; 
 
-	NestedEventData(OGLESYSTEMS::EVENT::EVENTDATABASE * _eventData)
+	NestedEventData(EVENTDATABASE * _eventData)
 		:eventData(_eventData)
 	{}
 };
 
-class MouseMoutionData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+class MouseMoutionData : public EVENTDATABASE
 {
 public:
 	int x;
@@ -212,7 +197,7 @@ public:
 	{}
 };
 
-class KeyboardEventData : public OGLESYSTEMS::EVENT::EVENTDATABASE
+class KeyboardEventData : public EVENTDATABASE
 {
 public:
 	unsigned char key;

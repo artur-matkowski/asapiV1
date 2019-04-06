@@ -1,5 +1,4 @@
 #include "Slider.hpp"
-#include "morph.hpp"
 #include "OgleSystems.hpp"
 
 void Slider::OnAttach(GameObject & _go)
@@ -20,7 +19,7 @@ void Slider::OnAttach(GameObject & _go)
 	float texW = mat->GetWidth();
 	float texH = mat->GetHeight();
 
-	OGLESYSTEMS::EventSystem.registerEvent(MOUSEEVENT, Slider::OnMouseClicked, this);
+	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Slider::OnMouseClicked, this);
 
 	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 35));
 }
@@ -31,7 +30,7 @@ Slider::Slider(Vector2f span)
 
 }
 
-void Slider::OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 {
 	MouseMoutionData * data = (MouseMoutionData*)_data;
 	Slider* _this = (Slider*)_pointer;
@@ -100,7 +99,7 @@ void Slider::OnMouseDragged(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 	}
 	
 }
-void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _pointer)
+void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 {
 	MouseEventData * data = (MouseEventData*)_data;
 	Slider* _this = (Slider*)_pointer;
@@ -110,7 +109,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 	if(data->state == GLUT_UP && _this->isDragRegistered)
 	{
-		OGLESYSTEMS::EventSystem.unRegisterEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
+		OGLESYSTEMS::EventSystem.UnregisterCallback(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
 		_this->isDragRegistered = false;
 
 		if(_this->OnChangeValue!=0)
@@ -126,7 +125,7 @@ void Slider::OnMouseClicked(OGLESYSTEMS::EVENT::EVENTDATABASE * _data, void* _po
 
 		if(isPointed)
 		{
-			OGLESYSTEMS::EventSystem.registerEvent(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
+			OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
 			_this->isDragRegistered = true;
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
