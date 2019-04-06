@@ -104,8 +104,8 @@ Shader::Shader(const string& shaderName)
 	m_programName = shaderName;
 
 
-	string fragAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(FRAG_EXTENSION);
-	string vertAddr = OGLESYSTEMS::getPathToExeFolder() + m_programName + string(VERT_EXTENSION);
+	string fragAddr = m_programName + string(FRAG_EXTENSION);
+	string vertAddr = m_programName + string(VERT_EXTENSION);
 
 	m_ShaderID = LoadShaders(vertAddr.c_str(), fragAddr.c_str());
 }

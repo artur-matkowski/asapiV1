@@ -215,17 +215,13 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	LOG_INFO(msg.c_str(), 0);
 
 
-	char buff[strlen(argv[0])];
+	char* buff = 0;
+	char result[1024] = {0};
 
-	strcpy(buff, argv[0]);
-
-	for(int i = strlen(buff); i>=0; --i)
+	ssize_t count = readlink("/proc/self/exe", result, 1024);
+	if (count != -1)
 	{
-		if(buff[i] == '/' || buff[i] == '\\')
-		{
-			break;
-		}
-		buff[i] = 0;
+		buff = dirname(result);
 	}
 
 	OGLESYSTEMS::getobj().pathToExeFolder = string(buff);

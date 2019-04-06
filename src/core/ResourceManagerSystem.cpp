@@ -4,9 +4,9 @@
 
 #define BINFOLDERPATH OGLESYSTEMS::getPathToExeFolder()
 
-#define IMAGERPATH(s) (BINFOLDERPATH + "assets/Images/" + s)
-#define SHADERRPATH(s) (BINFOLDERPATH + "assets/Shaders/" + s)
-#define FONTRPATH(s) (BINFOLDERPATH + "assets/Fonts/" + s)
+#define IMAGERPATH(s) (BINFOLDERPATH + "/assets/Images/" + s)
+#define SHADERRPATH(s) (BINFOLDERPATH + "/assets/Shaders/" + s)
+#define FONTRPATH(s) (BINFOLDERPATH + "/assets/Fonts/" + s)
 
 SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 {
