@@ -10,6 +10,7 @@
 #include "Renderer.hpp"
 #include "ResourceManagerSystem.hpp"
 #include "EventSystem.hpp"
+#include "MonoStableButton.hpp"
 
 #include <iostream>
 #include <stdlib.h> //Needed for "exit" function
@@ -56,7 +57,6 @@ public:
 	static Renderer* getRenderer();
 
 ///////////////////////SYSTEMS///////////////////////
-///////////////////////EVENT///////////////////////
 
 	static EventMap<int> EventSystem;
 

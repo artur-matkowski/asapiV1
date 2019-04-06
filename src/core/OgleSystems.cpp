@@ -77,8 +77,10 @@ int getFreeVideoMemory()
 
 void OGLESYSTEMS::onAwake(int value) {
 
-	OGLESYSTEMS::getobj().root2D.OnAwake();
 	glutPostRedisplay(); 
+    OGLESYSTEMS::getobj().root3D.OnAwake();
+    OGLESYSTEMS::getobj().root2D.OnAwake();
+	OGLESYSTEMS::DebugInfo.OnAwake();
 	
 	OGLESYSTEMS::update(value);
 }
@@ -93,8 +95,8 @@ void OGLESYSTEMS::update(int value) {
 
 	OGLESYSTEMS::DebugInfo.update(dTime);
 
-	OGLESYSTEMS::getobj().root2D.Update(dTime);
 	glutPostRedisplay(); 
+	OGLESYSTEMS::getobj().root2D.Update(dTime);
 
 	glutTimerFunc(value, update, value);
 }
@@ -243,10 +245,6 @@ void OGLESYSTEMS::pushNodeTo3DHierarchy(GameObject* go)
 void OGLESYSTEMS::start(float fpsLimiter)
 {
 	int miliseconds = 1000.0 / fpsLimiter;
-
-    OGLESYSTEMS::getobj().root3D.OnAwake();
-    OGLESYSTEMS::getobj().root2D.OnAwake();
-	OGLESYSTEMS::DebugInfo.OnAwake();
 
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();

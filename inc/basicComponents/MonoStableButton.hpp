@@ -3,11 +3,24 @@
 #include "GameObject.hpp"
 #include "Event.hpp"
 
+class MonoStableButtonClickedEventData: public EVENTDATABASE
+{
+public:
+};
+
 
 class MonoStableButton: public ComponentBase
 {
+	Event onMouseClicked;
 
+	float width = -1.0f;
+	float height = -1.0f;
+
+	static void OnGlobalMouseClicked(EVENTDATABASE * , void* );
 public:
+
+	MonoStableButton(float width, float height);
+
 	ComponentType ComponentTypeID()
 	{
 		return GENERALCOMPONENT;
@@ -18,6 +31,8 @@ public:
 	void Update(float deltaTime);
 
 
+	void RegisterCallback(eventFunc func, void* target);
+	void UnregisterCallback(eventFunc func, void* target);
 };
 
 #endif

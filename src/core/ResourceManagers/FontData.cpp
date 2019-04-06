@@ -318,7 +318,7 @@ float print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 		float rpos[4];
 		glGetFloatv(GL_CURRENT_RASTER_POSITION ,rpos);
 		//float len=x-rpos[0];
-		textWidthPx = glm::max(textWidthPx, x-rpos[0]);
+		textWidthPx = glm::max(abs(x-rpos[0]), textWidthPx);
 
 		glPopMatrix();
 
@@ -331,6 +331,6 @@ float print(const font_data &ft_font, float x, float y, const char *fmt, ...)  {
 
 	pop_projection_matrix();
 
-	return textWidthPx;
+	return textWidthPx * 0.315f;
 }
 

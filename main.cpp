@@ -48,6 +48,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	TextPodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
 	textMat = new Text();
 	textMat->setFont("Lato-Regular.ttf", 14);
+	textMat->setAlignment(AlignCenter);
 	textMat->setOffset(Vector2f(-128.0, -16.0f));
 	textMat->setText_ThSafe("Podajnik\nZasobnika");
 	TextPodajnikZasobnika->AddComponent(textMat);

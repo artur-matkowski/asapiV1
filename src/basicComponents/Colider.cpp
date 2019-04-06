@@ -120,7 +120,7 @@ double DistancePoint2Line(Vector2f p0, Vector2f p1, Vector2f point)
 	return sqrt((point.y-y3)*(point.y-y3) + (point.x-x3)*(point.x-x3));
 }
 
-bool BoxColider::IsPointed(float mouseX, float mouseY )
+bool BoxColider::IsPointed(float mouseX, float mouseY)
 {
 	if(!go->IsActive())
 		return false;

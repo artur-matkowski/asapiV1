@@ -12,13 +12,22 @@
 
 using std::mutex;
 
+enum eAlignmentType {AlignLeft, AlignCenter, AlignRight};
+
 class Text : public MaterialBase
 {
 protected:
 	Vector3f 				color;
+
 	Vector2f				offset;
+	Vector2f				alignmentOffset;
+	Vector2f 				cachedOffset;
+
 	SharedPtr<font_data> 	our_font;
 	char 					text[256];
+
+	eAlignmentType 			alignmentType;
+
 
 	mutex mut;
 
@@ -29,6 +38,9 @@ public:
 	{
 		color = Vector3f(1.0, 1.0, 1.0);
 		offset = Vector2f(0.0, 0.0);
+		cachedOffset = Vector2f(0.0, 0.0);
+		alignmentOffset = Vector2f(0.0, 0.0);
+		alignmentType = AlignLeft;
 	}
 
 	void Init(GameObject & _go)
@@ -41,32 +53,40 @@ public:
 	void setOffset(const Vector2f & _offset)
 	{
 		offset = _offset;
+		cachedOffset = offset + alignmentOffset;
 	}
 	void setColor(const Vector3f & _color)
 	{
 		color = _color;
+	}	
+	void setAlignment(eAlignmentType _aligment)
+	{
+		alignmentType = _aligment;
+
+		switch(_aligment)
+		{
+			case AlignLeft:
+				alignmentOffset = Vector2f(0.0f, 0.0f);
+				break;
+			case AlignCenter:
+				alignmentOffset = Vector2f(-textWidthPx * 0.5f, 0.0f);
+				break;
+			case AlignRight:
+				alignmentOffset = Vector2f(-textWidthPx, 0.0f);
+				break;
+		}
+
+		cachedOffset = offset + alignmentOffset;
 	}
 
 	void setText_ThSafe(const char * fmt, ...);
 
 
+	void OnAwake();
 
 	void Update(float deltaTime){};
 
-	virtual void Render()
-	{
-
-		m_shaderProgram->ResetShaderProgram();
-
-		glPushMatrix();
-		glScalef(1.0, -1.0, 1.0);	
-		
-		glColor3f(color.x, color.y, color.z);
-		mut.lock();
-		textWidthPx = print(*our_font, offset.x, offset.y, text);
-		mut.unlock();
-		glPopMatrix();
-	};
+	virtual void Render();
 
 	float GetTextWidth()
 	{
