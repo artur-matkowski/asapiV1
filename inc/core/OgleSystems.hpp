@@ -40,6 +40,7 @@ private:
 
 
 	static void drawScene();
+	static void onAwake(int value);
 	static void update(int value);
 	static void initRendering();
 public:

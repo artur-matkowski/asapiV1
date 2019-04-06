@@ -6,8 +6,6 @@
 void Text::setFont(const char * path, int size)
 
 {
-	//string fullPath = OGLESYSTEMS::getPathToExeFolder() + string(path);
-
 	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
 }
 void Text::setText_ThSafe(const char * fmt, ...)
@@ -28,7 +26,5 @@ void Text::setText_ThSafe(const char * fmt, ...)
 
 void TextDS::setFontDS(const char * path, int size)
 {
-	//string fullPath = OGLESYSTEMS::getPathToExeFolder() + string(path);
-
 	our_fontDS = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
 }

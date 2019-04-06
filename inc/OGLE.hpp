@@ -10,12 +10,10 @@
 
 #include "GameObject.hpp"
 #include "Renderer.hpp"
-#include "Gauge.hpp"
 #include "Toggle.hpp"
 #include "Slider.hpp"
 #include "Slimak.hpp"
 #include "Flame.hpp"
-#include "SlideMenu.hpp"
 #include "Animator.hpp"
 
 #include <iostream>

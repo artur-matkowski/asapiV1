@@ -116,16 +116,15 @@ void GameObject::Update(float deltaTime)
 
 void GameObject::OnAwake()
 {
-	for(int i=0; i<Components.size(); ++i)
-	{
-		Components[i]->OnAwake();
-	}
-
 	for(int i=0; i<Children.size(); ++i)
 	{
 		Children[i]->OnAwake();
 	}
 
+	for(int i=0; i<Components.size(); ++i)
+	{
+		Components[i]->OnAwake();
+	}
 }
 
 

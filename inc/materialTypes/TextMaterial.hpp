@@ -22,6 +22,8 @@ protected:
 
 	mutex mut;
 
+	float textWidthPx;
+
 public:
 	Text()
 	{
@@ -61,10 +63,15 @@ public:
 		
 		glColor3f(color.x, color.y, color.z);
 		mut.lock();
-		print(*our_font, offset.x, offset.y, text);
+		textWidthPx = print(*our_font, offset.x, offset.y, text);
 		mut.unlock();
 		glPopMatrix();
 	};
+
+	float GetTextWidth()
+	{
+		return textWidthPx;
+	}
 };
 
 class TextDS : public Text
@@ -110,7 +117,7 @@ public:
 		glColor3f(m_opacity * m_maskColor.x * colorDS.x
 			, m_opacity * m_maskColor.y * colorDS.y
 			, m_opacity * m_maskColor.z * colorDS.z);
-		print(*our_fontDS, offsetDS.x+offset.x, offsetDS.y+offset.y, text);
+		textWidthPx = print(*our_fontDS, offsetDS.x+offset.x, offsetDS.y+offset.y, text);
 
 		glColor3f(m_opacity * m_maskColor.x * color.x
 			, m_opacity * m_maskColor.y * color.y

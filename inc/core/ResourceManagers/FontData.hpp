@@ -28,7 +28,7 @@ public:
 	~font_data();
 };
 
-void print(const font_data &ft_font, float x, float y, const char *fmt, ...) ;
+float print(const font_data &ft_font, float x, float y, const char *fmt, ...) ;
 
 
 #endif

@@ -75,6 +75,14 @@ int getFreeVideoMemory()
 	return 0;
 }
 
+void OGLESYSTEMS::onAwake(int value) {
+
+	OGLESYSTEMS::getobj().root2D.OnAwake();
+	glutPostRedisplay(); 
+	
+	OGLESYSTEMS::update(value);
+}
+
 void OGLESYSTEMS::update(int value) {
 
     auto newTimeStamp = std::chrono::system_clock::now();
@@ -85,8 +93,8 @@ void OGLESYSTEMS::update(int value) {
 
 	OGLESYSTEMS::DebugInfo.update(dTime);
 
-	glutPostRedisplay(); 
 	OGLESYSTEMS::getobj().root2D.Update(dTime);
+	glutPostRedisplay(); 
 
 	glutTimerFunc(value, update, value);
 }
@@ -276,7 +284,7 @@ void OGLESYSTEMS::start(float fpsLimiter)
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 
-	glutTimerFunc(miliseconds, OGLESYSTEMS::update, miliseconds); //Add a timer
+	glutTimerFunc(miliseconds, OGLESYSTEMS::onAwake, miliseconds); //Add a timer
 	
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 }
