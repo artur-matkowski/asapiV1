@@ -1,5 +1,5 @@
 #include "morph.hpp"
-
+#include "AdditionalMathFunctions.hpp"
 
 void Morph::OnAttach(GameObject & _go)
 {

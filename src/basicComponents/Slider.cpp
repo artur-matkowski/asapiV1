@@ -1,5 +1,6 @@
 #include "Slider.hpp"
 #include "OgleSystems.hpp"
+#include "AdditionalMathFunctions.hpp"
 
 void Slider::OnAttach(GameObject & _go)
 {

@@ -1,7 +1,6 @@
 #ifndef _H_COMPONENTBASE
 #define _H_COMPONENTBASE
 #include <string>
-#include "AdditionalMathFunctions.hpp"
 
 using std::string;
 

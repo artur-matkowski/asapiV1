@@ -1,6 +1,7 @@
 #include "Toggle.hpp"
 #include "Materials.hpp"
 #include "OgleSystems.hpp"
+#include "AdditionalMathFunctions.hpp"
 
 void Toggle::OnAttach(GameObject & _go)
 {
