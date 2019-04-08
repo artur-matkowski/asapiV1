@@ -40,7 +40,7 @@ void Text::OnAwake()
 
 	cachedOffset = offset + alignmentOffset;
 
-	LOG_DEBUG("TEXT_MATERIAL OnAwake: %f %s", textWidthPx, go->getName().c_str());
+	//LOG_DEBUG("TEXT_MATERIAL OnAwake: %f %s", textWidthPx, go->getName().c_str());
 }
 
 
