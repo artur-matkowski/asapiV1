@@ -1,7 +1,17 @@
 #include "EventSystem.hpp"
-#include <string>
+#include "../../C-Logger/inc/LOG.hpp"
 
-using std::string;
+
+
+void printout(string s)
+{
+	LOG_DEBUG("Invoking Event typy: %s", s.c_str());
+}
+void printout(int s)
+{
+	LOG_DEBUG("Invoking Event typy: %d", s);
+}
+
 
 template <typename T>
 void EventMap<T>::RegisterCallback(T et, eventFunc ef, void* target)

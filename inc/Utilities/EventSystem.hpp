@@ -2,8 +2,13 @@
 #define H_EventMap
 #include "Event.hpp"
 #include <map>
+#include <string>
 
 using std::map;
+using std::string;
+
+void printout(string s);
+void printout(int s);
 
 template <typename T>
 class EventMap
@@ -17,6 +22,7 @@ public:
 	
 	inline void Invoke(T et, EVENTDATABASE * data)
 	{
+		//printout(et);
 		eventMap[et].Invoke(data);
 	}
 };
