@@ -4,7 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include "OgleSystems.hpp"
-#include "../../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 
 

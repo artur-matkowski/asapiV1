@@ -1,28 +1,33 @@
-OUT		  = $(shell basename $(CURDIR))
-EXTENSION = .out
-PREFIX = 
-CC 		  = g++ -std=c++11
+OUT		  	= $(shell basename $(CURDIR))
+EXTENSION 	= .out
+PREFIX 		= 
+CC 		  	= g++ -std=c++11
 
-CPPFLAGS += -g -rdynamic -lfreetype -Iglm -I/usr/include/freetype2 -IExternalLibs/glm
+CPPFLAGS 	= -g -rdynamic -lpthread -lfreetype -Iglm -I/usr/include/freetype2 -IExternalLibs/glm
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
 INSTALLDIR	= /usr/local/bin/
 
 SRCDIR	 	= src/
-SOURCES	= $(shell find $(SRCDIR) -type f | grep cpp | cut -f 1 -d '.')
+SOURCES		= $(shell find $(SRCDIR) -type f | grep cpp | cut -f 1 -d '.')
 DIRSTRUCTURE = $(shell find $(INCDIR) -type d)
 INCSTRUCTURE = $(patsubst %, -I%, $(DIRSTRUCTURE))
 
-DEPGL = -lGL -lGLU -lpng -lglut -lGLEW 
-DEPOBJ = Image/obj/*
-DEPOBJ += ../C-Logger/obj/*
+DEPGL 		= -lGL -lGLU -lpng -lglut -lGLEW 
 
-OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
-OBJECTS2 = $(patsubst %, %.o, $(SOURCES))
-OBJECTS = $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
+OBJECTS 	= $(SOURCES:%.cpp=$(OBJDIR)%.o)
+OBJECTS2 	= $(patsubst %, %.o, $(SOURCES))
+OBJECTS 	= $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
+
+HEADER_DEPS += 	-IExternalLibs
+DEPS 		+= 	../02_Common/03_C-Logger
+DEPS 		+= 	../02_Common/02_UdpSocket
+DEPS 		+= 	Image
+DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
+DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
 
 #################################################################################
@@ -30,13 +35,13 @@ OBJECTS = $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 __Start__: $(SOURCES) $(OUT)
 
 $(OUT):
-	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(OBJDIR)* $(DEPGL) $(DEPOBJ) main.cpp 
+	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPGL) $(DEPOBJ) main.cpp 
 
 l:
-	echo $(OBJECTS)
+	$(DEPS_INC)
 
 $(SOURCES): $(INCDIR)$(@.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o
+	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o
 	
 test:
 	@$(MAKE) ${OUT} -B
@@ -58,9 +63,9 @@ install:
 	@$(MAKE) ${OUT}
 	sudo mv ${OUT} ${INSTALLDIR}
 
-submodules:
-	$(MAKE) -C ../C-Logger
-	$(MAKE) -C Image
+$(DEPS): 
+	+$(MAKE) -C $(DEPS)
+
 
 lib: CC += -fPIC
 lib: DEPOBJ += -shared
@@ -72,6 +77,6 @@ lib: __Start__
 libs: CC += -fPIC
 libs: $(SOURCES)
 	#rm lib$(OUT).a
-	ar rcs lib$(OUT).a  $(DEPOBJ) $(OBJDIR)* 
+	ar rcs lib$(OUT).a  Image/obj/* $(OBJDIR)* 
 
-all: submodules __Start__
+all: $(DEPS) __Start__

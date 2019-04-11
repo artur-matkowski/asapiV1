@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "../../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 void segmentatinFoultHendler(int sig) {
 

@@ -1,5 +1,5 @@
 #include "Texture.hpp"
-#include "../../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 uint Texture::m_previouslyBindedTextureID = 0;
 

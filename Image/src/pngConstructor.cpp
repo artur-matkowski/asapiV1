@@ -3,7 +3,7 @@
 #include <cstring>
 #include <GL/glut.h>
 #define INFO
-#include "../../../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 
 Image pngConstructor::CunstructImageObject()

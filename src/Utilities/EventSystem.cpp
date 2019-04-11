@@ -1,5 +1,5 @@
 #include "EventSystem.hpp"
-#include "../../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 
 

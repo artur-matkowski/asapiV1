@@ -12,12 +12,16 @@ INSTALLDIR	= /usr/local/bin/
 SOURCES	= $(shell ls $(SRCDIR))
 
 DEPOBJ = -lGL -lGLU -lpng -lglut
-DEPOBJ += ../../C-Logger/obj/*
 
 
 OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
+
+HEADER_DEPS 	= 	
+DEPS 			= 	../../02_Common/03_C-Logger
+DEPS_INC		= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
+DEPS_OBJ		= 	$(addsuffix /obj/*,$(DEPS))
 
 
 #################################################################################
@@ -28,11 +32,11 @@ l:
 	echo $(SOURCES) 
 
 $(OUT): $(OBJECTS)
-	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPOBJ) main.cpp 
+	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPS_OBJ) $(DEPOBJ) main.cpp 
 
 
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+	$(CC) -c $(CPPFLAGS) $(HEADER_DEPS) $(DEPS_INC) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
 
 test:
 	@$(MAKE) ${OUT} -B

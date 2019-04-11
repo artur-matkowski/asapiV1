@@ -1,6 +1,6 @@
 
 
-#include "../C-Logger/inc/LOG.hpp"
+#include "LOG.hpp"
 
 #include <iostream>
 #include <stdlib.h>
