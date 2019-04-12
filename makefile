@@ -25,6 +25,7 @@ OBJECTS 	= $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 HEADER_DEPS += 	-IExternalLibs
 DEPS 		+= 	../02_Common/03_C-Logger
 DEPS 		+= 	../02_Common/02_UdpSocket
+DEPS 		+=	../02_Common/05_EventSystem
 DEPS 		+= 	Image
 DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))

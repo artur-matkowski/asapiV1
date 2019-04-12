@@ -171,26 +171,16 @@
 			"file": "makefile",
 			"settings":
 			{
-				"buffer_size": 1891,
+				"buffer_size": 1931,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "main.cpp",
+			"file": "inc/core/OgleSystems.hpp",
 			"settings":
 			{
-				"buffer_size": 6654,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/src/Udp.cpp",
-			"settings":
-			{
-				"buffer_size": 2287,
-				"encoding": "UTF-8",
+				"buffer_size": 4317,
 				"line_ending": "Unix"
 			}
 		}
@@ -245,12 +235,18 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/Utilities"
+		"/home/artur/Dokumenty/pioart/03_OGLE",
+		"/home/artur/Dokumenty/pioart/03_OGLE/inc",
+		"/home/artur/Dokumenty/pioart/03_OGLE/inc/core",
+		"/home/artur/Dokumenty/pioart/03_OGLE/inc/Utilities",
+		"/home/artur/Dokumenty/pioart/03_OGLE/src",
+		"/home/artur/Dokumenty/pioart/03_OGLE/src/Utilities"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/pioart/03_OGLE/main.cpp",
+		"/home/artur/Dokumenty/pioart/03_OGLE/inc/core/OgleSystems.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/src/Udp.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/Image/src/pngConstructor.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/Utilities/AdditionalMathFunctions.cpp",
@@ -375,10 +371,7 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Mesh.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/GameObject.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Mesh.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Texture.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/MeshBuilder.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Text.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Text.hpp"
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Texture.cpp"
 	],
 	"find":
 	{
@@ -459,7 +452,7 @@
 	"groups":
 	[
 		{
-			"selected": 0,
+			"selected": 1,
 			"sheets":
 			[
 				{
@@ -468,15 +461,15 @@
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1891,
+						"buffer_size": 1931,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								686,
-								686
+								797,
+								797
 							]
 						],
 						"settings":
@@ -485,27 +478,27 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 252.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 1,
 					"type": "text"
 				},
 				{
 					"buffer": 1,
-					"file": "main.cpp",
+					"file": "inc/core/OgleSystems.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 6654,
+						"buffer_size": 4317,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								12,
-								12
+								1291,
+								1291
 							]
 						],
 						"settings":
@@ -514,38 +507,10 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 648.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/src/Udp.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 2287,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								30,
-								30
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
+					"stack_index": 0,
 					"type": "text"
 				}
 			]
