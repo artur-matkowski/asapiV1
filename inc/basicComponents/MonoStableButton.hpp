@@ -6,6 +6,10 @@
 class MonoStableButtonClickedEventData: public EVENTDATABASE
 {
 public:
+	virtual int sizeofMe()
+	{
+		return sizeof(MonoStableButtonClickedEventData);
+	}
 };
 
 

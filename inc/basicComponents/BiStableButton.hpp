@@ -7,6 +7,11 @@ class BiStableButtonClickedEventData: public EVENTDATABASE
 {
 public:
 	bool newState;
+
+	virtual int sizeofMe()
+	{
+		return sizeof(BiStableButtonClickedEventData);
+	}
 };
 
 

@@ -173,6 +173,11 @@ public:
 		,x(_x)
 		,y(_y)
 	{}
+
+	virtual int sizeofMe()
+	{
+		return sizeof(MouseEventData);
+	}
 };
 
 class NestedEventData : public EVENTDATABASE
@@ -195,6 +200,11 @@ public:
 		:x(_x)
 		,y(_y)
 	{}
+
+	virtual int sizeofMe()
+	{
+		return sizeof(MouseMoutionData);
+	}
 };
 
 class KeyboardEventData : public EVENTDATABASE
@@ -209,6 +219,11 @@ public:
 		,x(_x)
 		,y(_y)
 	{}
+
+	virtual int sizeofMe()
+	{
+		return sizeof(KeyboardEventData);
+	}
 
 };
 
