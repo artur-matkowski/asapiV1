@@ -1,5 +1,5 @@
-#ifndef H_ShadedMaterial
-#define H_ShadedMaterial
+#ifndef H_SlimakMaterial
+#define H_SlimakMaterial
 #include "MaterialBase.hpp"
 #include "Texture.hpp"
 #include "Types.hpp"

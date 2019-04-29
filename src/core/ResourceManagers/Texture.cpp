@@ -46,3 +46,10 @@ void Texture::BindTexture()
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	}
 }
+
+
+void Texture::SetSamplerMode(GLint min, GLint mag)
+{
+	minSamplerMode = min;
+	magSamplerMode = mag;
+}

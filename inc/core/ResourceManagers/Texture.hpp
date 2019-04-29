@@ -46,6 +46,8 @@ public:
 		return m_textureID;
 	}
 
+	void SetSamplerMode(GLint min, GLint mag);
+
 
 };
 

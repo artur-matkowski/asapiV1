@@ -7,13 +7,20 @@ using std::string;
 
 class UniformBase
 {
+protected:
+	char* uniformName = 0;
+public:
+	virtual void glUniform(uint shaderProgramID) = 0;
 
+	char* GetName()
+	{
+		return uniformName;
+	}
 };
 
 template<typename T, int size>
-class Uniform
+class Uniform: public UniformBase
 {
-	char* uniformName = 0;
 	T val[size];
 
 public:
@@ -21,7 +28,7 @@ public:
 	~Uniform();
 
 	void SetUniform(const T& value, int arreyPosition = 0);
-	void glUniform();
+	void glUniform(uint shaderProgramID);
 
 	T& operator[](int i);
 };

@@ -1,5 +1,6 @@
 #include "Uniform.hpp"
 #include "LOG.hpp"
+#include "Types.hpp"
 #include <stdio.h>
 #include <string.h>
 
@@ -30,7 +31,21 @@ T& Uniform<T, size>::operator[](int i)
 }
 
 template<typename T, int size>
-void Uniform<T, size>::glUniform()
+void Uniform<T, size>::glUniform(uint shaderProgramID)
 {
 	LOG_WARNING("No valid glUniform overload for specified types", 0);
 }
+
+template<>
+void Uniform<float, 1>::glUniform(uint shaderProgramID)
+{
+	glUniform1f(glGetUniformLocation(shaderProgramID, uniformName), this->val[0]);
+}
+template<>
+void Uniform<Vector3f, 1>::glUniform(uint shaderProgramID)
+{
+	glUniform3fv(glGetUniformLocation(shaderProgramID, uniformName), 1, (GLfloat*)this->val);
+}
+
+template class Uniform<float, 1>;
+template class Uniform<Vector3f, 1>;

@@ -21,6 +21,8 @@ public:
 		return MATERIAL;
 	}
 
+	virtual void Init(GameObject & _go){ go = &_go; };
+
 
 	virtual void Render() = 0;
 

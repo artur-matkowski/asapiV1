@@ -1,8 +1,8 @@
 #ifndef H_Slimak
 #define H_Slimak
 #include "GameObject.hpp"
-#include "OgleSystems.hpp"
-#include "Types.hpp"
+//#include "OgleSystems.hpp"
+//#include "Types.hpp"
 #include <mutex>
 
 using std::mutex;
@@ -14,11 +14,13 @@ protected:
 
 	GameObject* knob;
 
-	SlimakMaterial* mat;
+	//SlimakMaterial* mat;
 
 	float tempo =  0.0;
 
 	mutex mut;
+
+	ShadedMaterial* slimakMat;
 public:
 	ComponentType ComponentTypeID()
 	{

@@ -1,20 +1,32 @@
 #ifndef H_ShadedMaterial
 #define H_ShadedMaterial
 #include <map>
+#include <string>
+#include <vector>
 #include "MaterialBase.hpp"
 #include "SharedPtr.hpp"
 #include "Shader.hpp"
 #include "Uniform.hpp"
 
 using std::map;
+using std::string;
+using std::vector;
 
 class ShadedMaterial: public MaterialBase
 {
 	SharedPtr<Shader> m_shaderProgram;
-	Uniform* uniform = 0;
+	
+	int uniormCount = 0;
+	UniformBase** uniforms = 0;
+	map<string, UniformBase*> uniformMap;
 
 public:
+	ShadedMaterial(const string& shadername, const vector<UniformBase*>&);
+	~ShadedMaterial();
+	
+	UniformBase* GetUniform(const string&);
 
+	void Render();
 };
 
 #endif
