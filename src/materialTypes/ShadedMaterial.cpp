@@ -37,8 +37,6 @@ void ShadedMaterial::Render()
 	float width = 90;
 	uint shaderProgramID;
 
-	Vector3f s = {1.0f, 1.0f, 0.0f};
-
 	m_shaderProgram->UseShaderProgram();
 	shaderProgramID = m_shaderProgram->GetProgramID();
 
@@ -50,7 +48,8 @@ void ShadedMaterial::Render()
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-	glColor3f(m_opacity * m_maskColor.x, m_opacity * m_maskColor.y, m_opacity * m_maskColor.z);
+	//glColor3f(m_opacity * m_maskColor.x, m_opacity * m_maskColor.y, m_opacity * m_maskColor.z);
+
 	glBegin(GL_QUADS);
 
 	glNormal3f(0.0, 0.0, 1.0);

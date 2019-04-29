@@ -30,6 +30,12 @@ public:
 	{
 		return height;
 	}
+
+
+	void SetSamplerMode(GLint min, GLint mag)
+	{
+		tex->SetSamplerMode(min, mag);
+	}
 };
 
 #endif
