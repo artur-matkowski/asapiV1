@@ -2,7 +2,7 @@
 #include "OgleSystems.hpp"
 
 
-ShadedMaterial::ShadedMaterial(const string& shadername, const vector<UniformBase*>& _uniforms)
+ShadedMaterial::ShadedMaterial(const string& shadername, const Vector2f& dims, const vector<UniformBase*>& _uniforms)
 {
 	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader(shadername);
 
@@ -15,6 +15,9 @@ ShadedMaterial::ShadedMaterial(const string& shadername, const vector<UniformBas
 		uniformMap.emplace(_uniforms[i]->GetName(), _uniforms[i]);
 		uniforms[i] = _uniforms[i];
 	}
+
+	height = dims.y;
+	width = dims.x;
 }
 
 ShadedMaterial::~ShadedMaterial()
@@ -33,8 +36,6 @@ UniformBase* ShadedMaterial::GetUniform(const string& name)
 
 void ShadedMaterial::Render()
 {
-	float height = 30;
-	float width = 90;
 	uint shaderProgramID;
 
 	m_shaderProgram->UseShaderProgram();
@@ -49,6 +50,7 @@ void ShadedMaterial::Render()
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 	//glColor3f(m_opacity * m_maskColor.x, m_opacity * m_maskColor.y, m_opacity * m_maskColor.z);
+	//glColor4f(m_maskColor.x, m_maskColor.y, m_maskColor.z, m_opacity);
 
 	glBegin(GL_QUADS);
 

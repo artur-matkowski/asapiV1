@@ -51,7 +51,8 @@ void Text::Render()
 	glPushMatrix();
 	glScalef(1.0, -1.0, 1.0);	
 	
-	glColor3f(color.x, color.y, color.z);
+	glColor4f(color.x, color.y, color.z, m_opacity);
+	//glColor4f(m_maskColor.x, m_maskColor.y, m_maskColor.z, m_opacity);
 	mut.lock();
 	textWidthPx = print(*our_font, cachedOffset.x, cachedOffset.y, text);
 	mut.unlock();

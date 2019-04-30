@@ -20,8 +20,12 @@ class ShadedMaterial: public MaterialBase
 	UniformBase** uniforms = 0;
 	map<string, UniformBase*> uniformMap;
 
+
+	float height = 0.0f;
+	float width = 0.0f;
+
 public:
-	ShadedMaterial(const string& shadername, const vector<UniformBase*>&);
+	ShadedMaterial(const string& shadername, const Vector2f& dims, const vector<UniformBase*>&);
 	~ShadedMaterial();
 	
 	UniformBase* GetUniform(const string&);
