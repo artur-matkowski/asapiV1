@@ -21,6 +21,10 @@ class ShadedMaterial: public MaterialBase
 	map<string, UniformBase*> uniformMap;
 
 
+	int texturesCount = 0;
+	UniformTexture** textures = 0;
+	map<string, UniformTexture*> textureMap;
+
 	float height = 0.0f;
 	float width = 0.0f;
 
@@ -29,8 +33,11 @@ public:
 	~ShadedMaterial();
 	
 	UniformBase* GetUniform(const string&);
+	UniformTexture* GetTextureUniform(const string&);
 
 	void Render();
+
+	void SetTextures(const vector<string>&);
 };
 
 #endif

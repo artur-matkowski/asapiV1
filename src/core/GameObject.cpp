@@ -165,3 +165,8 @@ void GameObject::SetOpacityLocal(const float& opacity)
 	if(mat!=0)
 		mat->setOpacity(m_ownOpacity * m_reccusriveOpacity);
 }
+
+GameObject* GameObject::GetParrent()
+{
+	return Parent;
+}

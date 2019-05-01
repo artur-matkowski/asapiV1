@@ -20,17 +20,49 @@ ShadedMaterial::ShadedMaterial(const string& shadername, const Vector2f& dims, c
 	width = dims.x;
 }
 
+
+void ShadedMaterial::SetTextures(const vector<string>& imageNames)
+{
+	if(textures!=0)
+		delete textures;
+
+	texturesCount = imageNames.size();
+	textures = new UniformTexture*[texturesCount];
+	textureMap.clear();
+	
+	for(int i=0; i<texturesCount; ++i)
+	{
+		textures[i] = new UniformTexture(imageNames[i]);
+		(*textures[i]).SetUniform( OGLESYSTEMS::resourceManagerSystem.ObtainTexture(imageNames[i]) );
+		textureMap[imageNames[i]] = textures[i];
+	}
+}
+
 ShadedMaterial::~ShadedMaterial()
 {
 	for(int i=0; i<uniformMap.size(); ++i)
 	{
 		delete uniforms[i];
 	}
+	if(uniforms!=0)
+		delete uniforms;
+
+	for(int i=0; i<textureMap.size(); ++i)
+	{
+		delete textures[i];
+	}
+	if(textures!=0)
+		delete textures;
 }
 
 UniformBase* ShadedMaterial::GetUniform(const string& name)
 {
 	return uniformMap[name];
+}
+
+UniformTexture* ShadedMaterial::GetTextureUniform(const string& name)
+{
+	return textureMap[name];
 }
 
 
@@ -44,6 +76,10 @@ void ShadedMaterial::Render()
 	for(int i=0; i<uniormCount; ++i)
 	{
 		uniforms[i]->glUniform(shaderProgramID);
+	}
+	for(int i=0; i<texturesCount; ++i)
+	{
+		textures[i]->glUniform(shaderProgramID, i);
 	}
 
 	glEnable(GL_BLEND);

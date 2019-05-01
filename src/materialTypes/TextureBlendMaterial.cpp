@@ -29,11 +29,11 @@ void TextureBlendMaterial::Render()
 	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "opacity"), this->m_opacity);
 
 
-    GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
-    GLuint t2Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB");
+    //GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
+    //GLuint t2Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB");
 
-    glUniform1i(t1Location, 0);
-    glUniform1i(t2Location, 1);
+    glUniform1i(glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA"), 0);
+    glUniform1i(glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB"), 1);
 
 
 	glActiveTexture(GL_TEXTURE0);
