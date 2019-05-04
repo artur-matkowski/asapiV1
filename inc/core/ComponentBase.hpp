@@ -24,6 +24,8 @@ public:
 
 	string getGoName();
 	string getGoPath();
+
+	GameObject& GetGameObject();
 };
 
 

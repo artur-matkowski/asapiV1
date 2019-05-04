@@ -11,3 +11,8 @@ string ComponentBase::getGoPath()
 {
 	return go != 0 ? go->getPath() : "nullPtr";
 }
+
+GameObject& ComponentBase::GetGameObject()
+{
+	return *go;
+}
