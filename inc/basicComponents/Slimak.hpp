@@ -14,8 +14,6 @@ protected:
 
 	GameObject* knob;
 
-	//SlimakMaterial* mat;
-
 	float tempo =  0.0;
 
 	mutex mut;

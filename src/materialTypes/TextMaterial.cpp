@@ -52,12 +52,10 @@ void Text::Render()
 	glScalef(1.0, -1.0, 1.0);	
 	
 	glColor4f(color.x, color.y, color.z, m_opacity);
-	//glColor4f(m_maskColor.x, m_maskColor.y, m_maskColor.z, m_opacity);
 	mut.lock();
 	textWidthPx = print(*our_font, cachedOffset.x, cachedOffset.y, text);
 	mut.unlock();
 	glPopMatrix();
-	//LOG_DEBUG("TEXT_MATERIAL Render: %f %s", textWidthPx, go->getName().c_str());
 };
 
 

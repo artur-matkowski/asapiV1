@@ -21,7 +21,7 @@ ShadedMaterial::ShadedMaterial(const string& shadername, const Vector2f& dims, c
 }
 
 
-void ShadedMaterial::SetTextures(const vector<string>& imageNames)
+void ShadedMaterial::SetTextures(const vector<string>& imageNames, const vector<string>& uniformNames)
 {
 	if(textures!=0)
 		delete textures;
@@ -32,9 +32,9 @@ void ShadedMaterial::SetTextures(const vector<string>& imageNames)
 	
 	for(int i=0; i<texturesCount; ++i)
 	{
-		textures[i] = new UniformTexture(imageNames[i]);
+		textures[i] = new UniformTexture(uniformNames[i]);
 		(*textures[i]).SetUniform( OGLESYSTEMS::resourceManagerSystem.ObtainTexture(imageNames[i]) );
-		textureMap[imageNames[i]] = textures[i];
+		textureMap[uniformNames[i]] = textures[i];
 	}
 }
 

@@ -37,7 +37,7 @@ public:
 
 	void Render();
 
-	void SetTextures(const vector<string>&);
+	void SetTextures(const vector<string>& imageNames, const vector<string>& uniformNames);
 };
 
 #endif

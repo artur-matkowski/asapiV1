@@ -46,6 +46,12 @@ void Uniform<Vector3f, 1>::glUniform(uint shaderProgramID)
 {
 	glUniform3fv(glGetUniformLocation(shaderProgramID, uniformName), 1, (GLfloat*)this->val);
 }
+template<>
+void Uniform<Vector2f, 1>::glUniform(uint shaderProgramID)
+{
+	glUniform2fv(glGetUniformLocation(shaderProgramID, uniformName), 1, (GLfloat*)this->val);
+}
 
 template class Uniform<float, 1>;
 template class Uniform<Vector3f, 1>;
+template class Uniform<Vector2f, 1>;
