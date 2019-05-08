@@ -3,7 +3,7 @@ EXTENSION 	= .out
 PREFIX 		= 
 CC 		  	= g++ -std=c++11
 
-CPPFLAGS 	= -g -rdynamic -lpthread -lfreetype -Iglm -I/usr/include/freetype2 -IExternalLibs/glm
+CPPFLAGS 	= -g -rdynamic -I/usr/include/freetype2 -IExternalLibs/glm
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
@@ -36,13 +36,13 @@ DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 __Start__: $(SOURCES) $(OUT) libs
 
 $(OUT):
-	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPGL) $(DEPOBJ) main.cpp 
+	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) -lpthread -lfreetype -Iglm 
 
 l:
 	$(DEPS_INC)
 
 $(SOURCES): $(INCDIR)$(@.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o
+	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o $(DEPGL) -lpthread -lfreetype -Iglm 
 	
 test:
 	@$(MAKE) ${OUT} -B
