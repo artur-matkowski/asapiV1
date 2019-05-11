@@ -20,6 +20,8 @@ public:
 
 	virtual bool IsPointed(float mouseX, float mouseY) = 0;
 	virtual void Render() = 0;
+
+	virtual Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY) = 0;
 };
 
 class CircleColider : public Colider
@@ -34,6 +36,8 @@ public:
 
 	bool IsPointed(float mouseX, float mouseY);
 	void Render();
+
+	Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY);
 };
 
 class BoxColider : public Colider
@@ -48,6 +52,8 @@ public:
 
 	bool IsPointed(float mouseX, float mouseY);
 	void Render();
+
+	Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY);
 };
 
 

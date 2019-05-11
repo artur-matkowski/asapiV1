@@ -93,6 +93,11 @@ void CircleColider::Render()
     glEnd();
 }
 
+Vector2f CircleColider::GetCursorRelativeInsidePosition(float mouseX, float mouseY)
+{
+	return Vector2f(nan(""), nan(""));
+}
+
 
 void BoxColider::OnAttach(GameObject & _go)
 {
@@ -255,5 +260,62 @@ void BoxColider::Render()
     
     
     glEnd();
+
+}
+
+Vector2f BoxColider::GetCursorRelativeInsidePosition(float mouseX, float mouseY)
+{
+	Vector2f ret;
+
+	glPushMatrix();
+
+	go->glRecursiveTransform();
+
+	Vector2f p0 = World2ScreenSpace(boxOrigin);
+	Vector2f p1 = World2ScreenSpace(boxEnd);
+
+	glPopMatrix(); 
+
+	Vector2f diff = p0 - p1;
+
+	bool verticlyInside = false;
+	bool horizontalyInside = false;
+
+	if(diff.y == 0)
+	{
+		ret.y = glm::abs(p0.y - mouseY - boxWidth);
+		ret.x = mouseX - p0.x;
+		//verticlyInside = boxWidth > abs(p0.y - mouseY);
+		//horizontalyInside = mouseX > p0.x && mouseX < p1.x;
+	}
+	else
+	{
+		double a = (p0.y - p1.y) / (p0.x - p1.x);
+		double b = p0.y - a*p0.x;
+
+		double a1 = -1.0/a;
+		double b1 = mouseY - a1 * mouseX;
+
+		double x3 = (b - b1) / (a1 - a);
+		double y3 = a*x3 + b;
+
+		double d = sqrt((mouseY-y3)*(mouseY-y3) + (mouseX-x3)*(mouseX-x3));
+
+		double d0 = sqrt((p0.y-y3)*(p0.y-y3) + (p0.x-x3)*(p0.x-x3));
+		double d1 = sqrt((p1.y-y3)*(p1.y-y3) + (p1.x-x3)*(p1.x-x3));
+		double dp01 = sqrt((p1.y-p0.y)*(p1.y-p0.y) + (p1.x-p0.x)*(p1.x-p0.x));
+
+		verticlyInside = d < boxWidth;
+		horizontalyInside = d0 < dp01 && dp01 > d1;
+
+		ret.x = (float)nan("");
+		ret.y = (float)nan("");
+	}
+
+
+	//LOG_DEBUG("p0.x:%.3f y:%.3f", p0.x, p0.y);
+	//LOG_DEBUG("boxOrigin.x:%.3f y:%.3f", boxOrigin.x, boxOrigin.y);
+
+	return ret;
 
 }
