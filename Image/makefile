@@ -19,7 +19,7 @@ OBJECTS += $(SOURCES:%.cpp=$(OBJDIR)%.o)
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
 HEADER_DEPS 	= 	
-DEPS 			= 	../../02_Common/03_C-Logger
+DEPS 			= 	../../02_Common/01_C-Logger
 DEPS_INC		= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ		= 	$(addsuffix /obj/*,$(DEPS))
 
