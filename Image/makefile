@@ -32,11 +32,11 @@ l:
 	echo $(SOURCES) 
 
 $(OUT): $(OBJECTS)
-	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPS_OBJ) $(DEPOBJ) main.cpp 
+	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPS_OBJ) main.cpp $(DEPOBJ) 
 
 
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(HEADER_DEPS) $(DEPS_INC) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o)
+	$(CC) -c $(CPPFLAGS) $(HEADER_DEPS) $(DEPS_INC) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o) $(DEPOBJ) 
 
 test:
 	@$(MAKE) ${OUT} -B
