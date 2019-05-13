@@ -1,5 +1,5 @@
 OUT		 = $(shell basename $(CURDIR)).out
-CC 		 = g++
+CC 		 = g++ -std=gnu++11
 
 CPPFLAGS += -g
 CPPFLAGS += -Iinc
