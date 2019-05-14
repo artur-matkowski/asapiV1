@@ -3,7 +3,7 @@ EXTENSION 	= .out
 PREFIX 		= 
 CC 		  	= g++ -std=c++11
 
-CPPFLAGS 	= -g -rdynamic -I/usr/include/freetype2 -IExternalLibs/glm
+CPPFLAGS 	= -g -rdynamic -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/

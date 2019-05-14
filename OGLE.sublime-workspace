@@ -291,12 +291,40 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/obj",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/Sternik/build.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build.sh",
+		"/home/artur/mnt/build.sh",
+		"/home/artur/mnt/02_Common/build.sh",
+		"/home/artur/mnt/03_OGLE/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/01_C-Logger/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/Image/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/wificlass/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/06_module-presentation/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/05_module-logic/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/04_module-io/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/06_NetworkedEventSystem/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/04_Licensing/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/03_UdpSocket/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/06_NetworkedEventSystem/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/04_Licensing/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/03_UdpSocket/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/prebuild.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/build.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/04_Licensing/generateSerialKey.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/03_UdpSocket/test.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/01_C-Logger/build.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/04_Licensing/build.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/04_Licensing/src/License.cpp",
 		"/home/artur/Dokumenty/pioart/03_OGLE/inc/basicComponents/Slimak.hpp",
 		"/home/artur/Dokumenty/pioart/03_OGLE/src/materialTypes/MaterialBase.cpp",
 		"/home/artur/Dokumenty/pioart/03_OGLE/inc/materialTypes/Materials.hpp",
@@ -329,7 +357,6 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/BiStableButton.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/main.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/src/Udp.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/Image/src/pngConstructor.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/Utilities/AdditionalMathFunctions.cpp",
@@ -396,39 +423,11 @@
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/MaterialBase.hpp",
 		"/home/artur/Dokumenty/projekty/pioart/Sternik/main.cpp",
 		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Slider.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/OgleSystems.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TextureBlendMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/OgleSystems.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/morph.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/ComponentBase.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Gauge.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Toggle.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Slimak.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Gauge.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/basicComponents/Colider.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Slimak.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/morph.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/main.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/OGLE.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/ShadedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/slimak.frag.glsl",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/core/Types.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/core/Renderer.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/shaders/slimak.vert.glsl",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TextMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/inc/materialTypes/TextureBlendMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/materialTypes/TexturedMaterial.cpp"
+		"/home/artur/Dokumenty/projekty/pioart/OGLEngine/src/basicComponents/Toggle.cpp"
 	],
 	"find":
 	{
-		"height": 28.0
+		"height": 41.0
 	},
 	"find_in_files":
 	{
@@ -705,7 +704,7 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 114.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 0,
@@ -716,7 +715,7 @@
 	],
 	"incremental_find":
 	{
-		"height": 28.0
+		"height": 29.0
 	},
 	"input":
 	{
@@ -757,7 +756,7 @@
 	"project": "OGLE.sublime-project",
 	"replace":
 	{
-		"height": 52.0
+		"height": 54.0
 	},
 	"save_all_on_build": true,
 	"select_file":
