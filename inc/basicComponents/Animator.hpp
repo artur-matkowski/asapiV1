@@ -1,9 +1,15 @@
 #ifndef H_Animator
-#define H_Animator
+#define H_Animatorlu
+#include <vector>
+#include <utility>
 #include "GameObject.hpp"
 #include "Types.hpp"
 
+using std::vector;
+using std::pair;
+
 typedef float (*fAnimationCurveFunc)(float);
+typedef void (*fAnimatorEvent)(void*);
 
 template<typename T>
 class Animator: public ComponentBase
@@ -18,11 +24,15 @@ class Animator: public ComponentBase
 	float timer = 0.0;
 
 	bool isDirty = false;
+	bool awaitingAnimationStart = false;
 
 	float delaySec = 0.0f;
 	float tempo = 1.0;
 
 	fAnimationCurveFunc animationFunc = 0;
+
+	vector<pair<fAnimatorEvent, void*>> OnAnimationStart;
+	vector<pair<fAnimatorEvent, void*>> OnAnimationFinish;
 
 public:
 	Animator(float initialAnimationState, float tempo = 1.0f, float delaySec = 0.0f);
@@ -48,6 +58,13 @@ public:
 	void SetTargetPropertieReference( T* );
 
 	void SetAnimationFunc(fAnimationCurveFunc func);
+
+
+	void RegisterOnAnimationStart(fAnimatorEvent, void*);
+	void UnregisterOnAnimationStart(fAnimatorEvent, void*);
+
+	void RegisterOnAnimationFinish(fAnimatorEvent, void*);
+	void UnregisterOnAnimationFinish(fAnimatorEvent, void*);
 
 };
 

@@ -30,6 +30,15 @@ void Animator<T>::Update(float deltaTime)
 		return;
 	}
 
+    if(awaitingAnimationStart)
+    {
+        for(int i=0; i<OnAnimationStart.size(); ++i)
+        {
+            OnAnimationStart[i].first(OnAnimationStart[i].second);
+        }
+        awaitingAnimationStart = false;
+    }
+
 	if( targetLerpVal < 0.5f)
 	{
 		currentLerpVal -= deltaTime * tempo;
@@ -38,6 +47,10 @@ void Animator<T>::Update(float deltaTime)
 		{
 			isDirty = false;
 			currentLerpVal = 0.0f;
+            for(int i=0; i<OnAnimationFinish.size(); ++i)
+            {
+                OnAnimationFinish[i].first(OnAnimationFinish[i].second);
+            }
 		}
 	}
 	else if( targetLerpVal > 0.5f)
@@ -48,10 +61,50 @@ void Animator<T>::Update(float deltaTime)
 		{
 			isDirty = false;
 			currentLerpVal = 1.0f;
+            for(int i=0; i<OnAnimationFinish.size(); ++i)
+            {
+                OnAnimationFinish[i].first(OnAnimationFinish[i].second);
+            }
 		}
 	}
 
 	*target = lerp(inactive, active, animationFunc(currentLerpVal));
+}
+
+template<typename T>
+void Animator<T>::RegisterOnAnimationStart(fAnimatorEvent e, void* t)
+{
+    OnAnimationStart.push_back(pair<fAnimatorEvent, void*>(e,t));
+}
+template<typename T>
+void Animator<T>::UnregisterOnAnimationStart(fAnimatorEvent e, void* t)
+{
+    for (vector<pair<fAnimatorEvent, void*>>::iterator it = OnAnimationStart.begin() ; it != OnAnimationStart.end(); ++it)
+    {
+        if(it->first == e && it->second == t)
+        {
+            OnAnimationStart.erase(it);
+            break;
+        }
+    }
+}
+
+template<typename T>
+void Animator<T>::RegisterOnAnimationFinish(fAnimatorEvent e, void* t)
+{
+    OnAnimationFinish.push_back(pair<fAnimatorEvent, void*>(e,t));
+}
+template<typename T>
+void Animator<T>::UnregisterOnAnimationFinish(fAnimatorEvent e, void* t)
+{
+    for (vector<pair<fAnimatorEvent, void*>>::iterator it = OnAnimationFinish.begin() ; it != OnAnimationFinish.end(); ++it)
+    {
+        if(it->first == e && it->second == t)
+        {
+            OnAnimationFinish.erase(it);
+            break;
+        }
+    }
 }
 
 ///////////////////////////////////////////////////////////
@@ -86,6 +139,7 @@ template<typename T>
 void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition)
 {
 	isDirty = true;
+    awaitingAnimationStart = true;
 	timer = delaySec;
 
 	targetLerpVal = inactiveActiveTargetTrasition;
@@ -95,6 +149,7 @@ template<typename T>
 void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition, float delay)
 {
 	isDirty = true;
+    awaitingAnimationStart = true;
 	timer = delay;
 
 	targetLerpVal = inactiveActiveTargetTrasition;

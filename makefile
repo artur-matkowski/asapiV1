@@ -33,7 +33,7 @@ DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
 #################################################################################
 
-__Start__: $(SOURCES) $(OUT) libs
+__Start__: $(SOURCES) $(OUT)
 
 $(OUT):
 	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) -lpthread -lfreetype -Iglm 
@@ -50,7 +50,6 @@ test:
 
 clean: 
 	rm -f $(OUT)$(EXTENSION) $(OBJDIR)*
-	rm -f lib$(OUT).a
 
 r:
 	./${OUT}	
@@ -67,18 +66,5 @@ install:
 
 $(DEPS): 
 	+$(MAKE) -C $(DEPS)
-
-
-lib: CC += -fPIC
-lib: DEPOBJ += -shared
-lib: EXTENSION = .so
-lib: PREFIX = lib
-lib: __Start__
-	cp lib$(OUT).so /usr/local/lib/lib$(OUT).so
-
-libs: CC += -fPIC
-libs:
-	rm -f lib$(OUT).a
-	ar rcs lib$(OUT).a  Image/obj/* $(OBJDIR)* 
 
 all: $(DEPS) __Start__
