@@ -9,3 +9,7 @@ void MaterialBase::setOpacity(const float & opacity)
 {
 	m_opacity = opacity;
 }
+float MaterialBase::GetOpacity()
+{
+	return m_opacity;
+}

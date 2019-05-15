@@ -28,6 +28,7 @@ public:
 
 	void setMaskColor(const Vector3f& );
 	void setOpacity(const float &);
+	float GetOpacity();
 };
 
 
