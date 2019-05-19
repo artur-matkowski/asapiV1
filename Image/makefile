@@ -1,7 +1,6 @@
 OUT		 = $(shell basename $(CURDIR)).out
 CC 		 = g++ -std=gnu++11
 
-CPPFLAGS += -g
 CPPFLAGS += -Iinc
 
 INCDIR	 	= inc/
@@ -26,7 +25,11 @@ DEPS_OBJ		= 	$(addsuffix /obj/*,$(DEPS))
 
 #################################################################################
 
-__Start__: $(SOURCES) $(OUT)
+debug: CC += -g
+debug: $(SOURCES) $(OUT)
+
+release: CC += -O3
+release: $(SOURCES) $(OUT)
 
 l:
 	echo $(SOURCES) 

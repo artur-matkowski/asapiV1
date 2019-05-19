@@ -3,7 +3,7 @@ EXTENSION 	= .out
 PREFIX 		= 
 CC 		  	= g++ -std=c++11
 
-CPPFLAGS 	= -g -rdynamic -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
+CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
@@ -33,7 +33,11 @@ DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
 #################################################################################
 
-__Start__: $(SOURCES) $(OUT)
+debug: CC += -g
+debug: $(SOURCES) $(OUT)
+
+release: CC += -O3
+release: $(SOURCES) $(OUT)
 
 $(OUT):
 	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) -lpthread -lfreetype -Iglm 
