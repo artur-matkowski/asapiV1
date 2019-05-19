@@ -2,6 +2,8 @@
 #include "OgleSystems.hpp"
 
 
+//#define RENDER_COLIDERS
+
 Renderer::Renderer(float width, float height)
 	:m_height(height)
 	,m_width(width)
@@ -182,11 +184,12 @@ void Render2Dgo(GameObject & go)
 	{
 		mat->Render();
 	}
-	
+#ifdef RENDER_COLIDERS
 	if(colider!=0)	
 	{
 		colider->Render();
 	}
+#endif
 
 	for(int i=0; i<go.GetChildCount(); ++i)
 	{

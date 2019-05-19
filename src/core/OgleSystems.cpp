@@ -38,7 +38,7 @@ void segmentatinFoultHendler(int sig) {
 //Initializes 3D rendering
 void OGLESYSTEMS::initRendering() {
 	//Makes 3D drawing work when something is in front of something else
-	glEnable(GL_DEPTH_TEST);
+	glDisable(GL_DEPTH_TEST);
 	glEnable(GL_LIGHTING);
 	glEnable(GL_LIGHT0);
 	glEnable(GL_NORMALIZE);
@@ -51,11 +51,11 @@ void OGLESYSTEMS::drawScene() {
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
 
-	glEnable(GL_DEPTH_TEST);
+	//glEnable(GL_DEPTH_TEST);
 
-	OGLESYSTEMS::getobj().renderer->Render3D(OGLESYSTEMS::getobj().root3D);
+	//OGLESYSTEMS::getobj().renderer->Render3D(OGLESYSTEMS::getobj().root3D);
 
-	glDisable(GL_DEPTH_TEST);
+	//glDisable(GL_DEPTH_TEST);
 	OGLESYSTEMS::getobj().renderer->Render2D(OGLESYSTEMS::getobj().root2D);
 
 	glutSwapBuffers(); //Send the 3D scene to the screen
@@ -93,7 +93,7 @@ void OGLESYSTEMS::update(int value) {
 
     float dTime = deltaTime.count();
 
-	OGLESYSTEMS::DebugInfo.update(dTime);
+	//OGLESYSTEMS::DebugInfo.update(dTime);
 
 	glutPostRedisplay(); 
 	OGLESYSTEMS::getobj().root2D.Update(dTime);
