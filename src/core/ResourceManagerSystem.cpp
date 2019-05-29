@@ -2,11 +2,11 @@
 #include "OgleSystems.hpp"
 
 
-#define BINFOLDERPATH OGLESYSTEMS::getPathToExeFolder()
+#define BASSETOLDERPATH OGLESYSTEMS::getPathToAssetFolder()
 
-#define IMAGERPATH(s) (BINFOLDERPATH + "/assets/Images/" + s)
-#define SHADERRPATH(s) (BINFOLDERPATH + "/assets/Shaders/" + s)
-#define FONTRPATH(s) (BINFOLDERPATH + "/assets/Fonts/" + s)
+#define IMAGERPATH(s) (BASSETOLDERPATH + "/Images/" + s)
+#define SHADERRPATH(s) (BASSETOLDERPATH + "/Shaders/" + s)
+#define FONTRPATH(s) (BASSETOLDERPATH + "/Fonts/" + s)
 
 SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 {

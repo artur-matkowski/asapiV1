@@ -34,6 +34,7 @@ private:
 	Renderer* 				renderer = 0;
 
 	string					pathToExeFolder;
+	string					pathToAssetFolder;
 
 
 	OGLESYSTEMS();
@@ -45,12 +46,13 @@ private:
 	static void update(int value);
 	static void initRendering();
 public:
-	static void init(int argc, char ** argv, int width, int height, const char* windowName);
+	static void init(int argc, char ** argv, int width, int height, const char* windowName, const char* assetFolderPath = 0);
 
 	static void pushNodeTo2DHierarchy(GameObject* go);
 	static void pushNodeTo3DHierarchy(GameObject* go);
 
 	static string getPathToExeFolder();
+	static string getPathToAssetFolder();
 
 	static void start(float fpsLimiter);
 

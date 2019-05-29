@@ -177,7 +177,7 @@ OGLESYSTEMS& OGLESYSTEMS::getobj()
 	return *obj;
 }
 
-void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char* windowName)
+void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char* windowName, const char* assetFolderPath)
 {
   	signal(SIGSEGV, segmentatinFoultHendler);
 
@@ -202,6 +202,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	}
 
 	OGLESYSTEMS::getobj().pathToExeFolder = string(buff);
+	OGLESYSTEMS::getobj().pathToAssetFolder = assetFolderPath==0 ? string(buff) + string("/assets") : string(assetFolderPath);
 
 
 	LOG_DEBUG( "App home folder: %s", OGLESYSTEMS::getobj().pathToExeFolder.c_str());
@@ -257,4 +258,9 @@ void OGLESYSTEMS::start(float fpsLimiter)
 string OGLESYSTEMS::getPathToExeFolder()
 {
 	return OGLESYSTEMS::getobj().pathToExeFolder;
+}
+
+string OGLESYSTEMS::getPathToAssetFolder()
+{
+	return OGLESYSTEMS::getobj().pathToAssetFolder;
 }
