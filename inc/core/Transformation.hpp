@@ -18,7 +18,8 @@ class  Transformation
 	Vector3f globalRotation;
 	Vector3f globalScale;
 
-	glm::mat4 trans = glm::mat4(1.0f);
+	glm::mat4 model = glm::mat4(1.0f);
+	glm::mat4 modelView;
 
 
 	Transformation* parent = 0;
@@ -63,9 +64,9 @@ public:
 		parent = _parent;
 	}
 
-	inline glm::mat4* GetMatrix()
+	inline glm::mat4* GetModelViewMatrix()
 	{
-		return &trans;
+		return &modelView;
 	}
 
 };

@@ -6,6 +6,12 @@ class Renderer
 {
 	float m_width, m_height;
 
+	glm::mat4 View = glm::lookAt(
+	    glm::vec3(0.0f ,0.0f ,-5.0f ), // Camera is at (4,3,3), in World Space
+	    glm::vec3(0.0f ,0.0f ,0.0f), // and looks at the origin
+	    glm::vec3(0.0f ,-1.0f ,0.0f)  // Head is up (set to 0,-1,0 to look upside-down)
+	    );
+
 public:
 
 	Renderer(float width, float height);
@@ -27,6 +33,11 @@ public:
 	{
 		m_width = width;
 		m_height = height;
+	}
+
+	const glm::mat4& getViewMatrix() const
+	{
+		return View;
 	}
 };
 

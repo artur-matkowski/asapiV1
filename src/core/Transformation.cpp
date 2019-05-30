@@ -1,5 +1,6 @@
 #include "Transformation.hpp"
 #include "glm.hpp"
+#include "OgleSystems.hpp"
 
 Transformation::Transformation()
 {
@@ -69,12 +70,14 @@ void Transformation::Rotate2DTo(float angle)
 }
 void Transformation::UpdateTransform()
 {
-	trans = parent!=0 ? parent->trans : glm::mat4(1.0f);
+	model = parent!=0 ? parent->model : glm::mat4(1.0f);
 
-	trans = glm::translate(trans, localPosition * glm::vec3(1.0f, -1.0f, 1.0f));
-	trans = glm::rotate(trans, localRotation.y, glm::vec3(0.0, 1.0, 0.0));
-	trans = glm::rotate(trans, localRotation.x, glm::vec3(1.0, 0.0, 0.0));
-	trans = glm::rotate(trans, localRotation.z, glm::vec3(0.0, 0.0, 1.0));
+	model = glm::translate(model, localPosition * glm::vec3(1.0f, -1.0f, 1.0f));
+	model = glm::rotate(model, localRotation.y, glm::vec3(0.0, 1.0, 0.0));
+	model = glm::rotate(model, localRotation.x, glm::vec3(1.0, 0.0, 0.0));
+	model = glm::rotate(model, localRotation.z, glm::vec3(0.0, 0.0, 1.0));
+
+	modelView = model * OGLESYSTEMS::getRenderer()->getViewMatrix();
 
 	for(int i=0; i<children.size(); ++i)
 	{

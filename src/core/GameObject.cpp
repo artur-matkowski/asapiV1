@@ -37,6 +37,7 @@ void GameObject::AddComponent(ComponentBase * component)
 	else if(component->ComponentTypeID() == MATERIAL)
 	{
 		mat = (MaterialBase*)component;
+		mat->SetModelViewMatrix(transform.GetModelViewMatrix());
 	}
 
 	Components.push_back(component);
@@ -171,3 +172,4 @@ GameObject* GameObject::GetParrent()
 {
 	return Parent;
 }
+

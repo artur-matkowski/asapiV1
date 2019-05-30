@@ -22,6 +22,7 @@ public:
 	virtual void Render();
 
 	void Update(float deltaTime);
+
 };
 
 #endif

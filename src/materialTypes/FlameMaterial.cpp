@@ -24,7 +24,7 @@ FlameMaterial::~FlameMaterial()
 void FlameMaterial::Render()
 {
 	glPushMatrix();
-
+/*
 	GLfloat matrix[16];
 	glGetFloatv (GL_MODELVIEW_MATRIX, matrix); 
 	glm::mat4* test = (glm::mat4*)matrix;
@@ -40,18 +40,18 @@ void FlameMaterial::Render()
 	    glm::vec3(0.0f ,0.0f ,0.0f), // and looks at the origin
 	    glm::vec3(0.0f ,-1.0f ,0.0f)  // Head is up (set to 0,-1,0 to look upside-down)
 	    );
-	glm::mat4 MV = *go->GetTransformation().GetMatrix() * glm::scale( View, glm::vec3(1.0f ,1.0f ,1.0f)) ;
+	//glm::mat4 MV = *go->GetTransformation().GetMatrix() * View ;
 
 	//glm::mat4 unit = glm::scale( glm::mat4(1.0f), glm::vec3(1.0f ,-1.0f ,1.0f)) ;
 	//std::cout<<"unit matrix: " << glm::to_string(unit)<<std::endl<<std::endl;
-
-	glLoadMatrixf((float*)&MV);
+*/
+	glLoadMatrixf((float*)modelView_matrix);
 	//glScalef(1.0f, -1.0f, 1.0f);
-
+/*
 	glGetFloatv (GL_MODELVIEW_MATRIX, matrix); 
 	test = (glm::mat4*)matrix;
-	std::cout<<"new matrix: " << glm::to_string(MV)<<std::endl<<std::endl;
-	
+	std::cout<<"new matrix: " << glm::to_string(*test)<<std::endl<<std::endl;
+	*/
 	float width = resolution[0];
 	float height = resolution[1];
 

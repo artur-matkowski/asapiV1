@@ -15,6 +15,8 @@ protected:
 	SharedPtr<Shader> m_shaderProgram;
 	Vector3f m_maskColor = Vector3f(1.0, 1.0, 1.0);
 	float m_opacity = 1.0f;
+
+	glm::mat4* modelView_matrix = 0;
 public:
 	ComponentType ComponentTypeID()
 	{
@@ -29,6 +31,8 @@ public:
 	void setMaskColor(const Vector3f& );
 	void setOpacity(const float &);
 	float GetOpacity();
+
+	void SetModelViewMatrix(glm::mat4* m);
 };
 
 
