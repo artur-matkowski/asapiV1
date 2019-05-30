@@ -68,6 +68,7 @@ void GameObject::OnAttach(GameObject * _Parent)
 		LOG_DEBUG("overriding parent GO: %s", getPath().c_str());
 	}
 	Parent = _Parent;
+	transform.SetParent(&_Parent->transform);
 }
 
 void GameObject::glRecursiveTransform()

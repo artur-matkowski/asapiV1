@@ -1,15 +1,30 @@
 #ifndef _H_CAMERA
 #define _H_CAMERA
+#include <vector>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #include "Types.hpp"
 
 
 class  Transformation
 {
-	Vector3f position;
-	Vector3f rotation;
-	Vector3f scale;
+	Vector3f localPosition;
+	Vector3f localRotation;
+	Vector3f localScale;
 
+	Vector3f globalPosition;
+	Vector3f globalRotation;
+	Vector3f globalScale;
+
+	glm::mat4 trans = glm::mat4(1.0f);
+
+
+	Transformation* parent = 0;
+	std::vector<Transformation*> children;
+
+	void UpdateTransform();
 public:
 	Transformation();
 	~Transformation();
@@ -31,17 +46,28 @@ public:
 
 	inline Vector3f Position()
 	{
-		return position;
+		return localPosition;
 	}
 	inline Vector3f Rotation()
 	{
-		return rotation;
+		return localRotation;
 	}
 
 	inline float Rotation2D()
 	{
-		return rotation.z;
+		return localRotation.z;
 	}
+
+	inline void SetParent(Transformation* _parent)
+	{
+		parent = _parent;
+	}
+
+	inline glm::mat4* GetMatrix()
+	{
+		return &trans;
+	}
+
 };
 
 Transformation lerp(Transformation& A, Transformation& B, float val);

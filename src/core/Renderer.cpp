@@ -1,6 +1,8 @@
 #include "Renderer.hpp"
 #include "OgleSystems.hpp"
 
+#include "glm/gtx/string_cast.hpp"
+#include <iostream>
 
 //#define RENDER_COLIDERS
 
@@ -206,10 +208,15 @@ void Renderer::Render2D(GameObject & go)
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
 	gluPerspective( 22.5f, 1, 1, 200);
+	glOrtho(0, m_width, -m_height, 0, 1, -1);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
-	glOrtho(0, m_width, -m_height, 0, 1, -1);
-
+/*
+	GLfloat matrix[16];
+	glGetFloatv (GL_MODELVIEW_MATRIX, matrix); 
+	glm::mat4* test = (glm::mat4*)matrix;
+	std::cout<<"glOrtho matrix: " << glm::to_string(*test)<<std::endl;
+*/
 	glScalef(1.0f, -1.0f, 1.0f);
 	glTranslatef(0.0, 0.0, -5.0); 
 
