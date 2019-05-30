@@ -41,6 +41,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	GameObject* TogglePodajnikZasobnika = new GameObject("TogglePodajnikZasobnika");
 	TogglePodajnikZasobnika->AddComponent(new Toggle());
 	TogglePodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
+	//TogglePodajnikZasobnika->GetTransformation().Rotate2DBy(45.0f);
 	periferalMenu->AddChild(TogglePodajnikZasobnika);
 
 
@@ -55,7 +56,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	periferalMenu->AddChild(TextPodajnikZasobnika);
 
 ///////////////////////////
-	
+	/*
 	GameObject* TogglePodajnikPieca = new GameObject("TogglePodajnikPieca");
 	TogglePodajnikPieca->AddComponent(new Toggle());
 	TogglePodajnikPieca->GetTransformation().Move2DBy(Vector2f(225.0f, 149.0f));
@@ -103,7 +104,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	textMat->setText_ThSafe("Pompa c.o.");
 	TextPompaCO->AddComponent(textMat);
 	periferalMenu->AddChild(TextPompaCO);
-
+*/
 
 
 	GameObject* SliderRuszt = new GameObject("SliderRuszt");

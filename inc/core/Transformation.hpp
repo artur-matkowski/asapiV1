@@ -26,6 +26,7 @@ class  Transformation
 	std::vector<Transformation*> children;
 
 	void UpdateTransform();
+	void AddChild(Transformation* child);
 public:
 	Transformation();
 	~Transformation();
@@ -68,6 +69,7 @@ public:
 	{
 		return &modelView;
 	}
+
 
 };
 

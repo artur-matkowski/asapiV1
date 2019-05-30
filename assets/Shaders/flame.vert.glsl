@@ -1,5 +1,3 @@
-uniform mat4 model_view_matrix;
-uniform mat4 projection_marix;
 
 void main()
 {

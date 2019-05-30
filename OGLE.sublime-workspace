@@ -175,66 +175,6 @@
 	},
 	"buffers":
 	[
-		{
-			"file": "inc/basicComponents/Animator.hpp",
-			"settings":
-			{
-				"buffer_size": 2593,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/basicComponents/Animator.cpp",
-			"settings":
-			{
-				"buffer_size": 7327,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/src/Event.cpp",
-			"settings":
-			{
-				"buffer_size": 635,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/inc/Event.hpp",
-			"settings":
-			{
-				"buffer_size": 620,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "inc/materialTypes/TextMaterial.hpp",
-			"settings":
-			{
-				"buffer_size": 2737,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "makefile",
-			"settings":
-			{
-				"buffer_size": 1754,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "inc/materialTypes/MaterialBase.hpp",
-			"settings":
-			{
-				"buffer_size": 642,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		}
 	],
 	"build_system": "",
 	"build_system_choices":
@@ -288,26 +228,39 @@
 	[
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes"
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/projekty/Sternik/build_rel.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/build_dbg.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build_dbg.sh",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build_rel.sh",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/makefile",
+		"/media/artur/boot/config.txt",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/Renderer.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/makefile",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TextMaterial.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/inc/Event.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/src/Event.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Animator.cpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Animator.hpp",
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/config.txt",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/01_C-Logger/makefile",
 		"/home/artur/Dokumenty/projekty/wireless_tools.29/Makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/MaterialBase.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/ResourceManagers/FontData.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Colider.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Colider.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/Utilities/Uniform.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/ShadedMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/ShadedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TextMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/build.sh",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build.sh",
 		"/home/artur/mnt/build.sh",
@@ -361,7 +314,6 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/UniformHandler/ShaderUniform1f.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/SlimakMaterial.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/SlimakMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/MonoStableButton.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/BiStableButton.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/main.cpp",
@@ -369,7 +321,6 @@
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_UdpSocket/makefile",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/Image/src/pngConstructor.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/Utilities/AdditionalMathFunctions.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/ResourceManagers/Texture.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/ResourceManagers/Shader.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/Types.hpp",
@@ -410,18 +361,7 @@
 		"/home/artur/Dokumenty/pioart/OGLEngine/Image/inc/pngConstructor.hpp",
 		"/home/artur/Dokumenty/pioart/OGLEngine/Image/src/Image.cpp",
 		"/home/artur/Dokumenty/pioart/OGLEngine/src/materialTypes/MaterialBase.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/shaders/TextureBlend.frag.glsl",
-		"/home/artur/Dokumenty/pioart/OGLEngine/src/materialTypes/ShadedMaterial.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/src/materialTypes/FlameMaterial.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/src/materialTypes/TexturedMeshMaterial.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/inc/materialTypes/TexturedMaterial.hpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/inc/materialTypes/TexturedMeshMaterial.hpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents/Slider.hpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/src/core/OgleSystems.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/src/basicComponents/Slider.cpp",
-		"/home/artur/Dokumenty/pioart/OGLEngine/inc/basicComponents/Slimak.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/main.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/OGLEngine/src/core/GameObject.cpp"
+		"/home/artur/Dokumenty/pioart/OGLEngine/shaders/TextureBlend.frag.glsl"
 	],
 	"find":
 	{
@@ -502,213 +442,8 @@
 	"groups":
 	[
 		{
-			"selected": 6,
 			"sheets":
 			[
-				{
-					"buffer": 0,
-					"file": "inc/basicComponents/Animator.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 2593,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "src/basicComponents/Animator.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 7327,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								678,
-								678
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
-						},
-						"translation.x": 0.0,
-						"translation.y": 240.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 3,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/src/Event.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 635,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								318,
-								318
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 6,
-					"type": "text"
-				},
-				{
-					"buffer": 3,
-					"file": "/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/inc/Event.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 620,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								494,
-								494
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 5,
-					"type": "text"
-				},
-				{
-					"buffer": 4,
-					"file": "inc/materialTypes/TextMaterial.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 2737,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 1800.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 5,
-					"file": "makefile",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1754,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								96,
-								96
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/Makefile/Makefile.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"type": "text"
-				},
-				{
-					"buffer": 6,
-					"file": "inc/materialTypes/MaterialBase.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 642,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								629,
-								629
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
-					"type": "text"
-				}
 			]
 		}
 	],

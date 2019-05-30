@@ -22,7 +22,7 @@ void Slider::OnAttach(GameObject & _go)
 
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Slider::OnMouseClicked, this);
 
-	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 35));
+	//go->AddComponent(new BoxColider(Vector2f(-32.0, 16.0), Vector2f(m_stop.x + 32.0, 16.0), 35));
 }
 Slider::Slider(Vector2f span)
 	:m_start(Vector2f(0.0, 0.0))
@@ -33,6 +33,7 @@ Slider::Slider(Vector2f span)
 
 void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 {
+	/*
 	MouseMoutionData * data = (MouseMoutionData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
@@ -42,14 +43,12 @@ void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 
 	//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
-	glPushMatrix();
+	Vector4f P0 = *_this->go->GetTransformation().GetModelViewMatrix() * Vector4f(_this->m_start.x, _this->m_start.y, 0.0f, 1.0f);
+	Vector4f P1 = *_this->go->GetTransformation().GetModelViewMatrix() * Vector4f(_this->m_stop.x, _this->m_stop.y, 0.0f, 1.0f);
 
-	_this->go->glRecursiveTransform();
+	Vector2f p0 = Vector2f(P0.x, -P0.y);
+	Vector2f p1 = Vector2f(P1.x, -P1.y);
 
-	Vector2f p0 = World2ScreenSpace(Vector3f(_this->m_start.x, _this->m_start.y, 0.0));
-	Vector2f p1 = World2ScreenSpace(Vector3f(_this->m_stop.x, _this->m_stop.y, 0.0));
-
-	glPopMatrix(); 
 
 	Vector2f diff = p0 - p1;
 
@@ -98,10 +97,10 @@ void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 			_this->SetState_ThSafe(d0 / dp01);
 		}				
 	}
-	
+	*/
 }
 void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
-{
+{/*
 	MouseEventData * data = (MouseEventData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
@@ -130,14 +129,11 @@ void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 			_this->isDragRegistered = true;
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
-			glPushMatrix();
+			Vector4f P0 = *_this->go->GetTransformation().GetModelViewMatrix() * Vector4f(_this->m_start.x, _this->m_start.y, 0.0f, 1.0f);
+			Vector4f P1 = *_this->go->GetTransformation().GetModelViewMatrix() * Vector4f(_this->m_stop.x, _this->m_stop.y, 0.0f, 1.0f);
 
-			_this->go->glRecursiveTransform();
-
-			Vector2f p0 = World2ScreenSpace(Vector3f(_this->m_start.x, _this->m_start.y, 0.0));
-			Vector2f p1 = World2ScreenSpace(Vector3f(_this->m_stop.x, _this->m_stop.y, 0.0));
-
-			glPopMatrix(); 
+			Vector2f p0 = Vector2f(P0.x, -P0.y);
+			Vector2f p1 = Vector2f(P1.x, -P1.y);
 
 			Vector2f diff = p0 - p1;
 
@@ -195,7 +191,7 @@ void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 		else
 		{
 		}
-	}
+	}*/
 }
 
 

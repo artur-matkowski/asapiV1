@@ -13,7 +13,7 @@ using std::string;
 
 class GameObject
 {
-	std::string name;
+	//std::string name;
 	std::vector<ComponentBase*> Components;
 	std::vector<GameObject*> Children;
 	GameObject* Parent = 0;
@@ -35,6 +35,7 @@ class GameObject
 	
 public:
 
+	std::string name;
 	GameObject(string name = "NaN");
 	~GameObject();
 

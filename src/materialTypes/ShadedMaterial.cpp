@@ -70,7 +70,7 @@ void ShadedMaterial::Render()
 {
 
 	glPushMatrix();
-	glLoadIdentity();
+	glLoadMatrixf((float*)modelView_matrix);
 
 	uint shaderProgramID;
 

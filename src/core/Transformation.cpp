@@ -85,6 +85,10 @@ void Transformation::UpdateTransform()
 	}
 
 }
+void Transformation::AddChild(Transformation* child)
+{
+	children.push_back(child);
+}
 
 Transformation lerp(Transformation& A, Transformation& B, float val)
 {

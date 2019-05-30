@@ -18,10 +18,9 @@ public:
 	virtual void OnAttach(GameObject &);
 	virtual void Update(float deltaTime) {};
 
-	virtual bool IsPointed(float mouseX, float mouseY) = 0;
+	virtual bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos) = 0;
 	virtual void Render() = 0;
 
-	virtual Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY) = 0;
 };
 
 class CircleColider : public Colider
@@ -34,26 +33,28 @@ public:
 	void OnAttach(GameObject &);
 	CircleColider(const Vector3f & _position, const float & _radius);
 
-	bool IsPointed(float mouseX, float mouseY);
+	bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos);
 	void Render();
 
-	Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY);
 };
 
 class BoxColider : public Colider
 {
 protected:
-	Vector3f boxOrigin;
-	Vector3f boxEnd;
-	float boxWidth;
+	Vector2f 	straightA;
+	float 		dA;
+	Vector2f 	straightB;
+	float 		dB;
+
 public:
 	void OnAttach(GameObject &);
-	BoxColider(const Vector3f & boxOrigin, const Vector3f & boxEnd, const float & boxWidth);
 
-	bool IsPointed(float mouseX, float mouseY);
+	//rownania prostych przechodza przez (0.0, 0.0) i pkt straightX
+	BoxColider(const Vector2f & straightA, const float & dA, const Vector2f & straightB, const float & dB);
+
+	bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos);
 	void Render();
 
-	Vector2f GetCursorRelativeInsidePosition(float mouseX, float mouseY);
 };
 
 
