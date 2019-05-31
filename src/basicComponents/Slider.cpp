@@ -23,7 +23,7 @@ void Slider::OnAttach(GameObject & _go)
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Slider::OnMouseClicked, this);
 
 	//go->AddComponent(new BoxColider(Vector2f(-32.0, 16.0), Vector2f(m_stop.x + 32.0, 16.0), 35));
-	go->AddComponent(new BoxColider(Vector2f(m_stop.x + 32.0f, 35.0f), Vector2f(-32.0f, 0.0f)));
+	go->AddComponent(new BoxColider(Vector2f(m_stop.x, 35.0f), Vector2f(0.0f, 0.0f)));
 }
 Slider::Slider(Vector2f span)
 	:m_start(Vector2f(0.0, 0.0))
@@ -45,6 +45,8 @@ void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 	bool isPointed = colider->IsPointed(mouse, mouseOut);
 
 	_this->SetState_ThSafe( glm::clamp(mouseOut.x, 0.0f, 1.0f) );
+
+	//LOG_DEBUG("OnMouseDragged.x:%.3f ", mouseOut.x);
 	
 }
 void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)

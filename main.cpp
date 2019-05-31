@@ -37,7 +37,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	TexturedShadedMaterial* buttonGradientAmat = new TexturedShadedMaterial("selectedGradient.png");
 	buttonGradientA->AddComponent(buttonGradientAmat);
 	periferalMenu->AddChild( buttonGradientA );
-
+/*
 	GameObject* TogglePodajnikZasobnika = new GameObject("TogglePodajnikZasobnika");
 	TogglePodajnikZasobnika->AddComponent(new Toggle());
 	TogglePodajnikZasobnika->GetTransformation().Move2DBy(Vector2f(225.0f, 89.0f));
@@ -105,13 +105,13 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	TextPompaCO->AddComponent(textMat);
 	periferalMenu->AddChild(TextPompaCO);
 
-
-
+*/
+/*
 	GameObject* SliderRuszt = new GameObject("SliderRuszt");
 	SliderRuszt->AddComponent(new Slider(Vector2f(180.0, 0.0)));
 	SliderRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 369.0f));
 	periferalMenu->AddChild(SliderRuszt);
-
+*/
 
 	GameObject* Sliders = new GameObject("Sliders");
 	Sliders->AddComponent(new Slider(Vector2f(180.0, 0.0)));
