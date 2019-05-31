@@ -11,6 +11,7 @@
 class  Transformation
 {
 	Vector3f localPosition = glm::vec3(0.0f);
+	Vector3f localPivot = glm::vec3(0.0f);
 	Vector3f localRotation = glm::vec3(0.0f);
 	Vector3f localScale = glm::vec3(1.0f);
 
@@ -44,6 +45,8 @@ public:
 
 	void Move2DTo(Vector2f diff);
 	void Rotate2DTo(float angle);
+
+	void SetPivot(Vector3f v);
 
 
 	inline Vector3f Position()

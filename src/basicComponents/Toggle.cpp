@@ -19,7 +19,7 @@ void Toggle::OnAttach(GameObject & _go)
 	mat->SetBlendValue(0.0f);
 
 	toggleBG->AddComponent(mat);
-	knob->AddComponent(new TexturedMaterial("toggleKnobb.png"));
+	knob->AddComponent(new TexturedShadedMaterial("toggleKnobb.png"));
 
 
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Toggle::OnMouseClicked, this);

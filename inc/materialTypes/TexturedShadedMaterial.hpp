@@ -28,6 +28,9 @@ public:
 	void SetHeight(float height);
 	void SetWidth(float width);
 
+	float GetHeight();
+	float GetWidth();
+
 	float& GetBlendValueReference();
 };
 

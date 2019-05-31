@@ -13,7 +13,7 @@ void Slider::OnAttach(GameObject & _go)
 	go->AddChild(toggleBG);
 	go->AddChild(knob);
 
-	mat = new TexturedMaterial("sliderKnobb.png");
+	mat = new TexturedShadedMaterial("sliderKnobb.png");
 
 	knob->AddComponent(mat);
 

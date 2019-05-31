@@ -66,10 +66,12 @@ public:
 	{
 		return transform;
 	}
+	
 	Transformation& GetPivotTransformation()
 	{
 		return pivot;
 	}
+
 	
 	void glRecursiveTransform();
 

@@ -174,12 +174,12 @@ void Render2Dgo(GameObject & go)
 	if(!go.IsActive())
 		return;
 
-
+/*
 	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
 	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
 	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
 	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
-
+*/
 	glPushMatrix();
 
 	if(mat!=0)
