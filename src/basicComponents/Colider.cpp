@@ -84,45 +84,12 @@ void BoxColider::OnAttach(GameObject & _go)
 	go = &_go;
 };
 
-BoxColider::BoxColider(const Vector2f & _straightA, const float & _dA, const Vector2f & _straightB, const float & _dB)
+BoxColider::BoxColider(const Vector2f & _boxDim, const Vector2f & _boxOffset)
 {
-	straightA = _straightA;
-	dA = _dA;
-	straightB = _straightB;
-	dB = _dB;
+	boxDims = _boxDim;
+	boxOffset = _boxOffset;
 }
 
-float DistancePoint2Line(const Vector2f& straight, const Vector2f& p)
-{
-	Vector2f origin = glm::vec2(0.0f);
-
-	float A = straight.y - origin.y;
-	float B = origin.x - straight.x;
-	float C = origin.x * (origin.y - straight.y) - origin.y * (origin.x - straight.x);
-
-	float up = abs(A * p.x + B * p.y + C);
-	float down = sqrt(A*A + B*B);
-
-	return up / down;
-}
-
-bool BoxColider::IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos)
-{
-	if(!go->IsActive())
-		return false;
-
-	bool verticlyInside = false;
-	bool horizontalyInside = false;
-
-	float dX = DistancePoint2Line(straightA, mousePos);
-	float dY = DistancePoint2Line(straightB, mousePos);
-
-
-	LOG_DEBUG("dX:%.3f dY:%.3f", dX, dY);
-	LOG_DEBUG("mousePos.x:%.3f y:%.3f", mousePos.x, mousePos.y);
-
-	return verticlyInside && horizontalyInside;
-}
 
 glm::vec2 vectorise(const glm::vec4& t )
 {
@@ -143,30 +110,76 @@ glm::vec4 vectorise(const glm::vec2& t )
 	return ret;
 }
 
+glm::vec4 vectorise(const glm::vec3& t )
+{
+	glm::vec4 ret = glm::vec4(1.0f);
+
+	ret.x = t.x;
+	ret.y = t.y;
+	ret.z = t.z;
+
+	return ret;
+}
+
+float BoxColider::DistancePoint2Line(const Vector2f& _straight, const Vector2f& p)
+{
+	Vector2f origin = vectorise(*go->GetTransformation().GetModelViewMatrix() * vectorise(boxOffset));
+	Vector2f straight = vectorise(*go->GetTransformation().GetModelViewMatrix() * vectorise(_straight));
+
+	float A = straight.y - origin.y;
+	float B = origin.x - straight.x;
+	float C = origin.x * (origin.y - straight.y) - origin.y * (origin.x - straight.x);
+
+	float up = (A * p.x - B * p.y + C);
+	float down = sqrt(A*A + B*B);
+
+
+	//LOG_DEBUG("origin.x:%.3f y:%.3f", origin.x, origin.y);
+	//LOG_DEBUG("straight.x:%.3f y:%.3f", straight.x, straight.y);
+
+	return up / down;
+}
+
+bool BoxColider::IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos)
+{
+	if(!go->IsActive())
+		return false;
+
+	float dX = DistancePoint2Line( glm::vec2(0.0f, -boxDims.y), mousePos);
+	float dY = DistancePoint2Line( glm::vec2(boxDims.x, 0.0f), mousePos);
+
+	coliderRelativePos.x = dX / boxDims.x;
+	coliderRelativePos.y = dY / boxDims.y;
+
+
+	//LOG_DEBUG("dX:%.3f dY:%.3f", dX, dY);
+	//LOG_DEBUG("mousePos.x:%.3f y:%.3f", mousePos.x, mousePos.y);
+	//LOG_DEBUG("coliderRelativePos.x:%.3f y:%.3f", coliderRelativePos.x, coliderRelativePos.y);
+
+
+	if( dX < 0.0f || dY < 0.0f)
+		return false;
+
+	if( dX > boxDims.x || dY > boxDims.y)
+		return false;
+
+	return true;
+}
 
 void BoxColider::Render()
 {
 	if(!go->IsActive())
 		return;
-/*
-	Vector2f c1 = vectorise( *go->GetTransformation().GetModelViewMatrix() * vectorise(straightA + straightB) );
-	Vector2f c2 = vectorise( *go->GetTransformation().GetModelViewMatrix() * vectorise(straightA - straightB) );
-	Vector2f c3 = vectorise( *go->GetTransformation().GetModelViewMatrix() * vectorise(-straightA - straightB) );
-	Vector2f c4 = vectorise( *go->GetTransformation().GetModelViewMatrix() * vectorise(-straightA + straightB) );
-*/
 
-	Vector2f c1 = (straightA);
-	Vector2f c2 = (straightA + straightB);
-	Vector2f c3 = (straightB);
-	Vector2f c4 = glm::vec2(0.0f);
 
+	glColor4f( 1.0f, 1.0f, 1.0f, 1.0f );
 
 	glBegin(GL_LINE_LOOP);
 
-    glVertex2f(c1.x, c1.y);
-    glVertex2f(c2.x, c2.y);
-	glVertex2f(c3.x, c3.y);
-    glVertex2f(c4.x, c4.y);
+    glVertex2f(boxOffset.x, boxDims.y+boxOffset.y);
+	glVertex2f(boxDims.x+boxOffset.x, boxDims.y+boxOffset.y);
+    glVertex2f(boxDims.x+boxOffset.x, boxOffset.y);
+    glVertex2f(boxOffset.x, boxOffset.y);
     
     
     glEnd();

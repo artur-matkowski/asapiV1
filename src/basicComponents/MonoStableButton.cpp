@@ -13,7 +13,7 @@ void MonoStableButton::OnAttach(GameObject & _go)
 	
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, MonoStableButton::OnGlobalMouseClicked, this);
 
-	_go.AddComponent(new BoxColider(Vector2f(0.0f, height), height, Vector2f(width, 0.0f), width ));
+	//_go.AddComponent(new BoxColider(Vector2f(0.0f, height), height, Vector2f(width, 0.0f), width ));
 }
 
 void MonoStableButton::Update(float deltaTime)
@@ -24,6 +24,7 @@ void MonoStableButton::Update(float deltaTime)
 
 void MonoStableButton::OnGlobalMouseClicked(EVENTDATABASE * _data, void* _pointer)
 {
+	/*
 	MouseEventData * data = (MouseEventData*)_data;
 	MonoStableButton* _this = (MonoStableButton*)_pointer;
 
@@ -42,7 +43,7 @@ void MonoStableButton::OnGlobalMouseClicked(EVENTDATABASE * _data, void* _pointe
 			_this->onMouseClicked.Invoke(&eventData);
 		}
 	}
-	
+	*/
 }
 
 

@@ -69,6 +69,10 @@ public:
 	{
 		return &modelView;
 	}
+	inline glm::mat4* GetModelMatrix()
+	{
+		return &model;
+	}
 
 
 };

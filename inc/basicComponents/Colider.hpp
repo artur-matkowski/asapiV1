@@ -41,16 +41,16 @@ public:
 class BoxColider : public Colider
 {
 protected:
-	Vector2f 	straightA;
-	float 		dA;
-	Vector2f 	straightB;
-	float 		dB;
+	Vector2f	boxDims;
+	Vector2f	boxOffset;
+
+	float DistancePoint2Line(const Vector2f& _straight, const Vector2f& p);
 
 public:
 	void OnAttach(GameObject &);
 
 	//rownania prostych przechodza przez (0.0, 0.0) i pkt straightX
-	BoxColider(const Vector2f & straightA, const float & dA, const Vector2f & straightB, const float & dB);
+	BoxColider(const Vector2f & boxDims, const Vector2f & boxOffset = glm::vec2(0.0f, 0.0f));
 
 	bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos);
 	void Render();
