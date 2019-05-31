@@ -4,7 +4,6 @@
 #include <sstream>
 #include "OpenGL.hpp"
 #include "OgleSystems.hpp"
-#include "glm/gtx/string_cast.hpp"
 #include <iostream>
 
 
