@@ -22,7 +22,8 @@ void Slider::OnAttach(GameObject & _go)
 
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Slider::OnMouseClicked, this);
 
-	go->AddComponent(new BoxColider(Vector3f(-32.0, 16.0, 0.0), Vector3f(m_stop.x + 32.0, 16.0, 0.0), 35));
+	//go->AddComponent(new BoxColider(Vector2f(-32.0, 16.0), Vector2f(m_stop.x + 32.0, 16.0), 35));
+	go->AddComponent(new BoxColider(Vector2f(m_stop.x, 35.0f), Vector2f(0.0f, 0.0f)));
 }
 Slider::Slider(Vector2f span)
 	:m_start(Vector2f(0.0, 0.0))
@@ -33,71 +34,19 @@ Slider::Slider(Vector2f span)
 
 void Slider::OnMouseDragged(EVENTDATABASE * _data, void* _pointer)
 {
+	
 	MouseMoutionData * data = (MouseMoutionData*)_data;
 	Slider* _this = (Slider*)_pointer;
 
+	glm::vec2 mouse = glm::vec2((float)data->x, (float)data->y);
+	glm::vec2 mouseOut;
 
-	float mouseX = (float)data->x;
-	float mouseY = (float)data->y;
+	Colider* colider = (Colider*)_this->go->GetColider();
+	bool isPointed = colider->IsPointed(mouse, mouseOut);
 
-	//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
+	_this->SetState_ThSafe( glm::clamp(mouseOut.x, 0.0f, 1.0f) );
 
-	glPushMatrix();
-
-	_this->go->glRecursiveTransform();
-
-	Vector2f p0 = World2ScreenSpace(Vector3f(_this->m_start.x, _this->m_start.y, 0.0));
-	Vector2f p1 = World2ScreenSpace(Vector3f(_this->m_stop.x, _this->m_stop.y, 0.0));
-
-	glPopMatrix(); 
-
-	Vector2f diff = p0 - p1;
-
-	if(diff.y == 0)
-	{
-		if(mouseX <= p0.x) //if defiding by zero
-		{
-			_this->SetState_ThSafe(0.0f);
-		}
-		else if(mouseX >= p1.x) //if defiding by zero
-		{
-			_this->SetState_ThSafe(1.0f);
-		}
-		else
-		{
-			_this->SetState_ThSafe( (mouseX - p0.x) / (p1.x - p0.x) );
-		}
-	}
-	else
-	{
-		double a = (p0.y - p1.y) / (p0.x - p1.x);
-		double b = p0.y - a*p0.x;
-
-		double a1 = -1.0/a;
-		double b1 = mouseY - a1 * mouseX;
-
-		double x3 = (b - b1) / (a1 - a);
-		double y3 = a*x3 + b;
-
-		//double d = sqrt((mouseY-y3)*(mouseY-y3) + (mouseX-x3)*(mouseX-x3));
-
-		double d0 = sqrt((p0.y-y3)*(p0.y-y3) + (p0.x-x3)*(p0.x-x3));
-		double d1 = sqrt((p1.y-y3)*(p1.y-y3) + (p1.x-x3)*(p1.x-x3));
-		double dp01 = sqrt((p1.y-p0.y)*(p1.y-p0.y) + (p1.x-p0.x)*(p1.x-p0.x));
-
-		if(d0 >= dp01)
-		{
-			_this->SetState_ThSafe(1.0f);
-		}
-		else if(d1 >= dp01) // length from cursor to max greater/equal to length min to max
-		{
-			_this->SetState_ThSafe(0.0f);
-		}
-		else
-		{
-			_this->SetState_ThSafe(d0 / dp01);
-		}				
-	}
+	//LOG_DEBUG("OnMouseDragged.x:%.3f ", mouseOut.x);
 	
 }
 void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
@@ -119,81 +68,22 @@ void Slider::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 
 	if(data->state == GLUT_DOWN)
 	{
-		float mouseX = (float)data->x;
-		float mouseY = (float)data->y;
+		glm::vec2 mouse = glm::vec2((float)data->x, (float)data->y);
+		glm::vec2 mouseOut;
+
 		Colider* colider = (Colider*)_this->go->GetColider();
-		bool isPointed = colider->IsPointed(mouseX, mouseY);
+		bool isPointed = colider->IsPointed(mouse, mouseOut);
 
 		if(isPointed)
 		{
+			_this->SetState_ThSafe( glm::clamp(mouseOut.x, 0.0f, 1.0f) );
+
 			OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEMOVEMENTACTIVE, OnMouseDragged, _pointer);
 			_this->isDragRegistered = true;
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);
 
-			glPushMatrix();
-
-			_this->go->glRecursiveTransform();
-
-			Vector2f p0 = World2ScreenSpace(Vector3f(_this->m_start.x, _this->m_start.y, 0.0));
-			Vector2f p1 = World2ScreenSpace(Vector3f(_this->m_stop.x, _this->m_stop.y, 0.0));
-
-			glPopMatrix(); 
-
-			Vector2f diff = p0 - p1;
-
-			if(diff.y == 0)
-			{
-				if(mouseX <= p0.x) //if defiding by zero
-				{
-					_this->SetState_ThSafe(0.0f);
-				}
-				else if(mouseX >= p1.x) //if defiding by zero
-				{
-					_this->SetState_ThSafe(1.0f);
-				}
-				else
-				{
-					_this->SetState_ThSafe( (mouseX - p0.x) / (p1.x - p0.x) );
-				}
-			}
-			else
-			{
-				double a = (p0.y - p1.y) / (p0.x - p1.x);
-				double b = p0.y - a*p0.x;
-
-				double a1 = -1.0/a;
-				double b1 = mouseY - a1 * mouseX;
-
-				double x3 = (b - b1) / (a1 - a);
-				double y3 = a*x3 + b;
-
-				//double d = sqrt((mouseY-y3)*(mouseY-y3) + (mouseX-x3)*(mouseX-x3));
-
-				double d0 = sqrt((p0.y-y3)*(p0.y-y3) + (p0.x-x3)*(p0.x-x3));
-				double d1 = sqrt((p1.y-y3)*(p1.y-y3) + (p1.x-x3)*(p1.x-x3));
-				double dp01 = sqrt((p1.y-p0.y)*(p1.y-p0.y) + (p1.x-p0.x)*(p1.x-p0.x));
-
-				if(d0 >= dp01)
-				{
-					_this->SetState_ThSafe(1.0f);
-				}
-				else if(d1 >= dp01) // length from cursor to max greater/equal to length min to max
-				{
-					_this->SetState_ThSafe(0.0f);
-				}
-				else
-				{
-					_this->SetState_ThSafe(d0 / dp01);
-				}				
-			}
-
-
 			if(_this->OnChangeValue!=0)
 				_this->OnChangeValue(_this->targetState);
-
-		}
-		else
-		{
 		}
 	}
 }

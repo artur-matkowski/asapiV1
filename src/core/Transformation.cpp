@@ -1,10 +1,16 @@
 #include "Transformation.hpp"
 #include "glm.hpp"
 #include "OgleSystems.hpp"
+#include "glm/gtx/string_cast.hpp"
 
 Transformation::Transformation()
 {
+	model = glm::mat4(1.0f);
 
+	model = glm::translate(model, localPosition * glm::vec3(1.0f, -1.0f, 1.0f));
+	model = glm::rotate(model, localRotation.y, glm::vec3(0.0, 1.0, 0.0));
+	model = glm::rotate(model, localRotation.x, glm::vec3(1.0, 0.0, 0.0));
+	model = glm::rotate(model, localRotation.z, glm::vec3(0.0, 0.0, 1.0));
 }
 
 Transformation::~Transformation()
@@ -84,6 +90,11 @@ void Transformation::UpdateTransform()
 		children[i]->UpdateTransform();
 	}
 
+	//std::cout<<"Transformation matrix update: " << glm::to_string(modelView)<<std::endl;
+}
+void Transformation::AddChild(Transformation* child)
+{
+	children.push_back(child);
 }
 
 Transformation lerp(Transformation& A, Transformation& B, float val)

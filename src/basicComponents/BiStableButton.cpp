@@ -13,7 +13,7 @@ void BiStableButton::OnAttach(GameObject & _go)
 	
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, BiStableButton::OnGlobalMouseClicked, this);
 
-	_go.AddComponent(new BoxColider(Vector3f(0.0f, height * 0.5f, 0.0f), Vector3f(width, height * 0.5f, 0.0f), height * 0.5f));
+	//_go.AddComponent(new BoxColider(Vector2f(0.0f, height), height, Vector2f(width, 0.0f), width ));
 }
 
 void BiStableButton::Update(float deltaTime)
@@ -24,13 +24,17 @@ void BiStableButton::Update(float deltaTime)
 
 void BiStableButton::OnGlobalMouseClicked(EVENTDATABASE * _data, void* _pointer)
 {
+	/*
 	MouseEventData * data = (MouseEventData*)_data;
 	BiStableButton* _this = (BiStableButton*)_pointer;
 
 	if(data->state == GLUT_DOWN)
 	{
+		glm::vec2 mouse = glm::vec2((float)data->x, (float)data->y);
+		glm::vec2 mouseOut;
+
 		Colider* colider = (Colider*)_this->go->GetColider();
-		bool isPointed = colider->IsPointed((float)data->x, (float)data->y);
+		bool isPointed = colider->IsPointed(mouse, mouseOut);
 
 		if(isPointed)
 		{
@@ -41,7 +45,7 @@ void BiStableButton::OnGlobalMouseClicked(EVENTDATABASE * _data, void* _pointer)
 			_this->onMouseClicked.Invoke(&eventData);
 		}
 	}
-	
+	*/
 }
 
 

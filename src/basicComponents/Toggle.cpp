@@ -25,7 +25,8 @@ void Toggle::OnAttach(GameObject & _go)
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, Toggle::OnMouseClicked, this);
 
 
-	_go.AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 30));
+	//_go.AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 30));
+	_go.AddComponent(new BoxColider(Vector2f(72.0f, 56.0f), Vector2f(0.0f, -12.5f)));
 }
 
 void Toggle::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
@@ -35,10 +36,12 @@ void Toggle::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)
 
 	if(data->state == GLUT_DOWN)
 	{
-		Colider* colider = (Colider*)_this->go->GetColider();
-		//LOG_DEBUG("path: %s", _this->go->getPath().c_str());
-		bool isPointed = colider->IsPointed((float)data->x, (float)data->y);
+		glm::vec2 mouse = glm::vec2((float)data->x, (float)data->y);
+		glm::vec2 mouseOut;
 
+		Colider* colider = (Colider*)_this->go->GetColider();
+		bool isPointed = colider->IsPointed(mouse, mouseOut);
+		
 		if(isPointed)
 		{
 			//LOG_DEBUG("togle mouse clicked event inside x:%d y:%d", data->x, data->y);

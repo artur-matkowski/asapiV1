@@ -4,7 +4,7 @@
 #include "glm/gtx/string_cast.hpp"
 #include <iostream>
 
-//#define RENDER_COLIDERS
+#define RENDER_COLIDERS
 
 Renderer::Renderer(float width, float height)
 	:m_height(height)

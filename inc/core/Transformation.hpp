@@ -10,9 +10,9 @@
 
 class  Transformation
 {
-	Vector3f localPosition;
-	Vector3f localRotation;
-	Vector3f localScale;
+	Vector3f localPosition = glm::vec3(0.0f);
+	Vector3f localRotation = glm::vec3(0.0f);
+	Vector3f localScale = glm::vec3(1.0f);
 
 	Vector3f globalPosition;
 	Vector3f globalRotation;
@@ -26,6 +26,7 @@ class  Transformation
 	std::vector<Transformation*> children;
 
 	void UpdateTransform();
+	void AddChild(Transformation* child);
 public:
 	Transformation();
 	~Transformation();
@@ -62,12 +63,18 @@ public:
 	inline void SetParent(Transformation* _parent)
 	{
 		parent = _parent;
+		UpdateTransform();
 	}
 
 	inline glm::mat4* GetModelViewMatrix()
 	{
 		return &modelView;
 	}
+	inline glm::mat4* GetModelMatrix()
+	{
+		return &model;
+	}
+
 
 };
 
