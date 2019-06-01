@@ -4,9 +4,9 @@
 
 #define BASSETOLDERPATH OGLESYSTEMS::getPathToAssetFolder()
 
-#define IMAGERPATH(s) (BASSETOLDERPATH + "/Images/" + s)
-#define SHADERRPATH(s) (BASSETOLDERPATH + "/Shaders/" + s)
-#define FONTRPATH(s) (BASSETOLDERPATH + "/Fonts/" + s)
+#define IMAGERPATH(s) (BASSETOLDERPATH + "/assets/Images/" + s)
+#define SHADERRPATH(s) (BASSETOLDERPATH + "/assets/Shaders/" + s)
+#define FONTRPATH(s) (BASSETOLDERPATH + "/assets/Fonts/" + s)
 
 SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 {

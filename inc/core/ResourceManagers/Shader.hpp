@@ -22,7 +22,7 @@ public:
 	~Shader();
 
 	void UseShaderProgram();
-	void ResetShaderProgram();
+	static void ResetShaderProgram();
 
 	uint GetProgramID()
 	{

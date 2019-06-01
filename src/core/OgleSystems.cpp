@@ -202,7 +202,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	}
 
 	OGLESYSTEMS::getobj().pathToExeFolder = string(buff);
-	OGLESYSTEMS::getobj().pathToAssetFolder = assetFolderPath==0 ? string(buff) + string("/assets") : string(assetFolderPath);
+	OGLESYSTEMS::getobj().pathToAssetFolder = assetFolderPath==0 ? string(buff) : string(assetFolderPath);
 
 
 	LOG_DEBUG( "App home folder: %s", OGLESYSTEMS::getobj().pathToExeFolder.c_str());

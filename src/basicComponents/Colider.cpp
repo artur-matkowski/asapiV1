@@ -1,5 +1,6 @@
 #include "Colider.hpp"
 #include "OGLE.hpp"
+#include "Shader.hpp"
 #include <math.h> 
 #include "glm/gtx/string_cast.hpp"
 
@@ -64,7 +65,12 @@ void CircleColider::Render()
 		return;
 	//LOG_DEBUG("position:(%.3f : %.3f", position.x, position.y);
 
+	Shader::ResetShaderProgram();
+
+	glColor3f( 1.0f, 1.0f, 1.0f);
+
 	glBegin(GL_LINE_LOOP);
+	
     for(int ii = 0; ii < num_segments; ii++)
     {
         float theta = 2.0f * 3.1415926f * float(ii) / float(num_segments);//get the current angle
@@ -171,7 +177,9 @@ void BoxColider::Render()
 	if(!go->IsActive())
 		return;
 
-	glColor4f( 1.0f, 1.0f, 1.0f, 1.0f );
+	Shader::ResetShaderProgram();
+
+	glColor3f( 1.0f, 1.0f, 1.0f);
 
 	glBegin(GL_LINE_LOOP);
 
