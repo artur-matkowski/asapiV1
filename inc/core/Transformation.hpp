@@ -27,7 +27,6 @@ class  Transformation
 	std::vector<Transformation*> children;
 
 	void UpdateTransform();
-	void AddChild(Transformation* child);
 public:
 	Transformation();
 	~Transformation();
@@ -63,6 +62,7 @@ public:
 		return localRotation.z;
 	}
 
+	void AddChild(Transformation* child);
 	inline void SetParent(Transformation* _parent)
 	{
 		parent = _parent;

@@ -189,6 +189,7 @@ void Render2Dgo(GameObject & go)
 #ifdef RENDER_COLIDERS
 	if(colider!=0)	
 	{
+		glLoadMatrixf((float*)transform.GetModelViewMatrix());
 		colider->Render();
 	}
 #endif

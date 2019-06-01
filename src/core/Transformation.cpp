@@ -100,11 +100,16 @@ void Transformation::UpdateTransform()
 		children[i]->UpdateTransform();
 	}
 
-	//std::cout<<"Transformation matrix update: " << glm::to_string(modelView)<<std::endl;
+	//std::cout<<"\nTransformation matrix update: " << glm::to_string(modelView)<<std::endl;
 }
 void Transformation::AddChild(Transformation* child)
 {
 	children.push_back(child);
+
+	//LOG_DEBUG(" Transformation::AddChild ", 0);
+
+	//child->SetParent(this);
+	UpdateTransform();	
 }
 
 Transformation lerp(Transformation& A, Transformation& B, float val)

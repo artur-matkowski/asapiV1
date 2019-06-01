@@ -21,10 +21,7 @@ void TexturedShadedMaterial::SetBlendValue(const GLfloat& blendValue)
 
 void TexturedShadedMaterial::Render()
 {
-	
-	glPushMatrix();
 	glLoadMatrixf((float*)modelView_matrix);
-
 
 	m_shaderProgram->UseShaderProgram();
 
@@ -62,7 +59,6 @@ void TexturedShadedMaterial::Render()
 	glDisable(GL_BLEND);
 
 	glBindTexture(GL_TEXTURE_2D, 0);
-	glPopMatrix(); 
 }
 
 

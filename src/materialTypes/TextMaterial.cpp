@@ -46,6 +46,8 @@ void Text::OnAwake()
 
 void Text::Render()
 {
+	glLoadMatrixf((float*)modelView_matrix);
+	
 	m_shaderProgram->ResetShaderProgram();
 
 	glPushMatrix();

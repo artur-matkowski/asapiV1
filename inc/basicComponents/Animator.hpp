@@ -10,15 +10,10 @@ using std::pair;
 
 typedef float (*fAnimationCurveFunc)(float);
 typedef void (*fAnimatorEvent)(void*);
+typedef void (*fOnAnimate)(void* tgt, float val);
 
-template<typename T>
 class Animator: public ComponentBase
 {
-
-	T inactive;
-	T active;
-	T* target = 0;
-
 	float currentLerpVal = 0.0f;
 	float targetLerpVal = 0.0f;
 	float timer = 0.0;
@@ -33,6 +28,7 @@ class Animator: public ComponentBase
 
 	vector<pair<fAnimatorEvent, void*>> OnAnimationStart;
 	vector<pair<fAnimatorEvent, void*>> OnAnimationFinish;
+	vector<pair<fOnAnimate, void*>> OnAnimate;
 
 public:
 	Animator(float initialAnimationState, float tempo = 1.0f, float delaySec = 0.0f);
@@ -53,10 +49,6 @@ public:
 	void TriggerAnimationStart(float inactiveActiveTargetTrasition);
 	void TriggerAnimationStart(float inactiveActiveTargetTrasition, float delaySec);
 
-	void SetInactivePropertieValue(const T& );
-	void SetActivePropertieValue(const T& );
-	void SetTargetPropertieReference( T* );
-
 	void SetAnimationFunc(fAnimationCurveFunc func);
 
 
@@ -65,6 +57,11 @@ public:
 
 	void RegisterOnAnimationFinish(fAnimatorEvent, void*);
 	void UnregisterOnAnimationFinish(fAnimatorEvent, void*);
+
+
+	void RegisterOnAnimate(fOnAnimate, void*);
+	void UnregisterOnAnimate(fOnAnimate, void*);
+
 
 };
 

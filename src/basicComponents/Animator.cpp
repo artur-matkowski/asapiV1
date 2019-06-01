@@ -2,23 +2,20 @@
 #include "AdditionalMathFunctions.hpp"
 
 
-template<typename T>
-Animator<T>::Animator(float initialAnimationState, float _animationTime, float _delaySec)
+Animator::Animator(float initialAnimationState, float _animationTime, float _delaySec)
 	:delaySec(_delaySec)
 	,tempo(1.0f / _animationTime)
 {
 	currentLerpVal = targetLerpVal = initialAnimationState;
 }
 
-template<typename T>
-void Animator<T>::OnAttach(GameObject & _go)
+void Animator::OnAttach(GameObject & _go)
 { 
 	go = &_go;
 }
 
 
-template<typename T>
-void Animator<T>::Update(float deltaTime)
+void Animator::Update(float deltaTime)
 {
 	if(!isDirty)
 		return;
@@ -68,16 +65,18 @@ void Animator<T>::Update(float deltaTime)
 		}
 	}
 
-	*target = lerp(inactive, active, animationFunc(currentLerpVal));
+    for(int i=0; i<OnAnimate.size(); ++i)
+    {
+        OnAnimate[i].first(OnAnimate[i].second, animationFunc(currentLerpVal));
+    }
 }
 
-template<typename T>
-void Animator<T>::RegisterOnAnimationStart(fAnimatorEvent e, void* t)
+void Animator::RegisterOnAnimationStart(fAnimatorEvent e, void* t)
 {
     OnAnimationStart.push_back(pair<fAnimatorEvent, void*>(e,t));
 }
-template<typename T>
-void Animator<T>::UnregisterOnAnimationStart(fAnimatorEvent e, void* t)
+
+void Animator::UnregisterOnAnimationStart(fAnimatorEvent e, void* t)
 {
     for (vector<pair<fAnimatorEvent, void*>>::iterator it = OnAnimationStart.begin() ; it != OnAnimationStart.end(); ++it)
     {
@@ -89,13 +88,12 @@ void Animator<T>::UnregisterOnAnimationStart(fAnimatorEvent e, void* t)
     }
 }
 
-template<typename T>
-void Animator<T>::RegisterOnAnimationFinish(fAnimatorEvent e, void* t)
+void Animator::RegisterOnAnimationFinish(fAnimatorEvent e, void* t)
 {
     OnAnimationFinish.push_back(pair<fAnimatorEvent, void*>(e,t));
 }
-template<typename T>
-void Animator<T>::UnregisterOnAnimationFinish(fAnimatorEvent e, void* t)
+
+void Animator::UnregisterOnAnimationFinish(fAnimatorEvent e, void* t)
 {
     for (vector<pair<fAnimatorEvent, void*>>::iterator it = OnAnimationFinish.begin() ; it != OnAnimationFinish.end(); ++it)
     {
@@ -107,36 +105,18 @@ void Animator<T>::UnregisterOnAnimationFinish(fAnimatorEvent e, void* t)
     }
 }
 
-///////////////////////////////////////////////////////////
-//!!!!!!!!!!!!!!!!  LOOK HEERE BIIIIIITCH  !!!!!!!!!!!!!!!!!
-///////////////////////////////////////////////////////////
-// if you have undefine reference to temlpate class
-///////////////////////////////////////////////////////////
 
-template class Animator<float>;
-template class Animator<Transformation>;
-template class Animator<Vector3f>;
-template class Animator<Vector2f>;
-
-
-///////////////////////////////////////////////////////////
-
-
-
-template<typename T>
-void Animator<T>::SetAnimationStartDelay(float delay)
+void Animator::SetAnimationStartDelay(float delay)
 {
 	delaySec = delay;
 }
 
-template<typename T>
-void Animator<T>::SetAnimationDuration(float duration)
+void Animator::SetAnimationDuration(float duration)
 {
 	tempo = 1.0 / duration;
 }
 
-template<typename T>
-void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition)
+void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition)
 {
 	isDirty = true;
     awaitingAnimationStart = true;
@@ -145,8 +125,8 @@ void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition)
 	targetLerpVal = inactiveActiveTargetTrasition;
 }
 
-template<typename T>
-void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition, float delay)
+
+void Animator::TriggerAnimationStart(float inactiveActiveTargetTrasition, float delay)
 {
 	isDirty = true;
     awaitingAnimationStart = true;
@@ -155,30 +135,27 @@ void Animator<T>::TriggerAnimationStart(float inactiveActiveTargetTrasition, flo
 	targetLerpVal = inactiveActiveTargetTrasition;
 }
 
-template<typename T>
-void Animator<T>::SetInactivePropertieValue(const T& tr)
-{
-	inactive = tr;
-}
-
-template<typename T>
-void Animator<T>::SetActivePropertieValue(const T& tr)
-{
-	active = tr;
-}
-
-template<typename T>
-void Animator<T>::SetTargetPropertieReference( T* tgt)
-{
-	target = tgt;
-}
-
-template<typename T>
-void Animator<T>::SetAnimationFunc(fAnimationCurveFunc func)
+void Animator::SetAnimationFunc(fAnimationCurveFunc func)
 {
 	animationFunc = func;
 }
 
+void Animator::RegisterOnAnimate(fOnAnimate e, void* t)
+{
+    OnAnimate.push_back(pair<fOnAnimate, void*>(e,t));
+
+}
+void Animator::UnregisterOnAnimate(fOnAnimate e, void* t)
+{
+    for (vector<pair<fOnAnimate, void*>>::iterator it = OnAnimate.begin() ; it != OnAnimate.end(); ++it)
+    {
+        if(it->first == e && it->second == t)
+        {
+            OnAnimate.erase(it);
+            break;
+        }
+    }
+}
 
 /////////////////////////////////////////////////////
 

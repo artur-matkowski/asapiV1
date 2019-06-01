@@ -22,6 +22,8 @@ void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
 
 void TextureBlendMaterial::Render()
 {
+	glLoadMatrixf((float*)modelView_matrix);
+	
 	m_shaderProgram->UseShaderProgram();
 
 

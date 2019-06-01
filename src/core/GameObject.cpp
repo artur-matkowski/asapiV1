@@ -69,6 +69,8 @@ void GameObject::OnAttach(GameObject * _Parent)
 		LOG_DEBUG("overriding parent GO: %s", getPath().c_str());
 	}
 	Parent = _Parent;
+
+	LOG_DEBUG("GameObject::OnAttach %s", name.c_str());
 	transform.SetParent(&_Parent->transform);
 }
 
@@ -90,6 +92,8 @@ void GameObject::AddChild(GameObject * child)
 {
 	Children.push_back(child);	
 	child->OnAttach(this);
+
+	transform.AddChild(&child->transform);
 }
 GameObject* GameObject::GetChild(int i)
 {

@@ -22,8 +22,6 @@ FlameMaterial::~FlameMaterial()
 
 void FlameMaterial::Render()
 {
-	glPushMatrix();
-
 	glLoadMatrixf((float*)modelView_matrix);
 
 
@@ -60,7 +58,6 @@ void FlameMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	glPopMatrix(); 
 }
 
 

@@ -68,8 +68,6 @@ UniformTexture* ShadedMaterial::GetTextureUniform(const string& name)
 
 void ShadedMaterial::Render()
 {
-
-	glPushMatrix();
 	glLoadMatrixf((float*)modelView_matrix);
 
 	uint shaderProgramID;
@@ -112,5 +110,4 @@ void ShadedMaterial::Render()
 	glEnd();
 
 	glDisable(GL_BLEND);
-	glPopMatrix(); 
 }

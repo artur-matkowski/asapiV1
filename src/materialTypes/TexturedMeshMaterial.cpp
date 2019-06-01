@@ -21,6 +21,8 @@ void TexturedMeshMaterial::Init(GameObject & _go)
 
 void TexturedMeshMaterial::Render()
 {
+	glLoadMatrixf((float*)modelView_matrix);
+	
 	Vector3f *Vertex;
 	Vector2f *UVs;
 

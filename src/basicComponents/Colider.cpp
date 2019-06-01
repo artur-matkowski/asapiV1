@@ -171,7 +171,6 @@ void BoxColider::Render()
 	if(!go->IsActive())
 		return;
 
-
 	glColor4f( 1.0f, 1.0f, 1.0f, 1.0f );
 
 	glBegin(GL_LINE_LOOP);
