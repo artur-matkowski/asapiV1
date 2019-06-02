@@ -10,7 +10,12 @@ Renderer::Renderer(float width, float height)
 	:m_height(height)
 	,m_width(width)
 {
+	UpdateProjectionMatrix();
+}
 
+void Renderer::UpdateProjectionMatrix()
+{
+	Projection = glm::perspective( 0.395f, 1.0f, 1.0f, 200.0f) * glm::ortho(0.0f, m_width, -m_height, 0.0f, 1.0f, -1.0f);	
 }
 
 void glRenderTriangles3D(Mesh* mesh)
@@ -164,67 +169,50 @@ void glRenderTriangles2D(Mesh* mesh, Vector3f color, Texture* texture = 0)
 
 void Render2Dgo(GameObject & go)
 {
-	Transformation &transform = go.GetTransformation();
-	Transformation &pivot = go.GetPivotTransformation();
-	Mesh* mesh = (Mesh*)go.GetMesh();
-	Colider* colider = (Colider*)go.GetColider();
-	Texture* texture = (Texture*)go.GetTexture();
-	MaterialBase * mat = go.GetMaterial();
-
 	if(!go.IsActive())
 		return;
 
-/*
-	glTranslatef(transform.Position().x, transform.Position().y, 0.0); 
-	glTranslatef(pivot.Position().x, pivot.Position().y, 0.0); 
-	glRotatef(transform.Rotation().z, 0.0f, 0.0f, 1.0f);
-	glTranslatef(-pivot.Position().x, -pivot.Position().y, 0.0); 
-*/
-	glPushMatrix();
+	MaterialBase * mat = go.GetMaterial();
 
 	if(mat!=0)
 	{
 		mat->Render();
 	}
-#ifdef RENDER_COLIDERS
-	if(colider!=0)	
-	{
-		glLoadMatrixf((float*)transform.GetModelViewMatrix());
-		colider->Render();
-	}
-#endif
+
+	#ifdef RENDER_COLIDERS
+	#ifndef __arm__
+		
+		Transformation &transform = go.GetTransformation();
+		Colider* colider = (Colider*)go.GetColider();
+		if(colider!=0)	
+		{
+			glLoadMatrixf((float*)transform.GetModelViewMatrix());
+			colider->Render();
+		}
+
+	#endif	
+	#endif
 
 	for(int i=0; i<go.GetChildCount(); ++i)
 	{
-		glPushMatrix();
 		Render2Dgo(*go.GetChild(i));
-		glPopMatrix(); 
 	}
 
-	glPopMatrix(); 
 }
 
 void Renderer::Render2D(GameObject & go)
 {
-	glMatrixMode(GL_PROJECTION);
-	glLoadIdentity();
-	gluPerspective( 22.5f, 1, 1, 200);
-	glOrtho(0, m_width, -m_height, 0, 1, -1);
-	glMatrixMode(GL_MODELVIEW);
-	glLoadIdentity();
-/*
-	GLfloat matrix[16];
-	glGetFloatv (GL_MODELVIEW_MATRIX, matrix); 
-	glm::mat4* test = (glm::mat4*)matrix;
-	std::cout<<"glOrtho matrix: " << glm::to_string(*test)<<std::endl;
-*/
-	glScalef(1.0f, -1.0f, 1.0f);
-	glTranslatef(0.0, 0.0, -5.0); 
-
-	Render2Dgo(go);
 	
+	glMatrixMode(GL_PROJECTION);
+	glLoadMatrixf((float*)&Projection);
 
+
+	glMatrixMode(GL_MODELVIEW);
+	Render2Dgo(go);
+
+#ifdef NO_DEBUG_INFO
 	OGLESYSTEMS::DebugInfo.render();
+#endif
 
 }
 

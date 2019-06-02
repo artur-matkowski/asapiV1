@@ -251,7 +251,7 @@ void OGLESYSTEMS::start(float fpsLimiter)
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 
 	glutTimerFunc(miliseconds, OGLESYSTEMS::onAwake, miliseconds); //Add a timer
-	
+
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 }
 

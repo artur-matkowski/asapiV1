@@ -12,6 +12,10 @@ class Renderer
 	    glm::vec3(0.0f ,-1.0f ,0.0f)  // Head is up (set to 0,-1,0 to look upside-down)
 	    );
 
+	glm::mat4 Projection;
+
+	void UpdateProjectionMatrix();
+
 public:
 
 	Renderer(float width, float height);
@@ -33,6 +37,8 @@ public:
 	{
 		m_width = width;
 		m_height = height;
+
+		UpdateProjectionMatrix();
 	}
 
 	const glm::mat4& getViewMatrix() const
