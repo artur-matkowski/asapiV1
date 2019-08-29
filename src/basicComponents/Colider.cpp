@@ -6,10 +6,6 @@
 
 #include <iostream>
 
-void Colider::OnAttach(GameObject & _go)
-{
-	go = &_go;
-};
 
 Vector2f World2ScreenSpace(const Vector3f & point)
 {
@@ -36,10 +32,6 @@ Vector2f World2ScreenSpace(const Vector3f & point)
 
 }
 
-void CircleColider::OnAttach(GameObject & _go)
-{
-	go = &_go;
-};
 
 CircleColider::CircleColider(const Vector3f & _position, const float & _radius)
 	:position(_position)
@@ -54,7 +46,6 @@ bool CircleColider::IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelat
 {
 	if(!go->IsActive())
 		return false;
-
 
 	return false;
 }
@@ -84,11 +75,6 @@ void CircleColider::Render()
     glEnd();
 }
 
-
-void BoxColider::OnAttach(GameObject & _go)
-{
-	go = &_go;
-};
 
 BoxColider::BoxColider(const Vector2f & _boxDim, const Vector2f & _boxOffset)
 {

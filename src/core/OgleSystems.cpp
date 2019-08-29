@@ -77,12 +77,12 @@ int getFreeVideoMemory()
 
 void OGLESYSTEMS::onAwake(int value) {
 
-	glutPostRedisplay(); 
-    OGLESYSTEMS::getobj().root3D.OnAwake();
-    OGLESYSTEMS::getobj().root2D.OnAwake();
-	OGLESYSTEMS::DebugInfo.OnAwake();
+	//glutPostRedisplay(); 
+    //OGLESYSTEMS::getobj().root3D.OnAwake();
+    //OGLESYSTEMS::getobj().root2D.OnAwake();
+	//OGLESYSTEMS::DebugInfo.OnAwake();
 	
-	OGLESYSTEMS::update(value);
+	//OGLESYSTEMS::update(value);
 }
 
 void OGLESYSTEMS::update(int value) {
@@ -95,9 +95,22 @@ void OGLESYSTEMS::update(int value) {
 
 	//OGLESYSTEMS::DebugInfo.update(dTime);
 
-	glutPostRedisplay(); 
-	OGLESYSTEMS::getobj().root2D.Update(dTime);
+	//OGLESYSTEMS::getobj().root2D.Update(dTime);
 
+	int size = OGLESYSTEMS::UpdatableComponents.size();
+	for(int i=0; i<size; ++i)
+	{
+		OGLESYSTEMS::UpdatableComponents[i]->Update(dTime);
+	}
+
+	size = OGLESYSTEMS::AwakableComponents.size();
+	for(int i=0; i<size; ++i)
+	{
+		OGLESYSTEMS::AwakableComponents[i]->OnAwakeInternal(0.0f);
+	}
+	OGLESYSTEMS::AwakableComponents.clear();
+
+	glutPostRedisplay(); 
 	glutTimerFunc(value, update, value);
 }
 
@@ -156,6 +169,9 @@ Renderer* OGLESYSTEMS::getRenderer()
 
 
 EventMap<int> OGLESYSTEMS::EventSystem;
+vector<ComponentBase*> OGLESYSTEMS::UpdatableComponents;
+vector<ComponentBase*> OGLESYSTEMS::AwakableComponents;
+
 OGLESYSTEMS::DEBUGINFO OGLESYSTEMS::DebugInfo;
 ResourceManagerSystem OGLESYSTEMS::resourceManagerSystem;
 OGLESYSTEMS::OGLESYSTEMS()
@@ -250,7 +266,7 @@ void OGLESYSTEMS::start(float fpsLimiter)
 
     OGLESYSTEMS::getobj().timeStamp = std::chrono::system_clock::now();
 
-	glutTimerFunc(miliseconds, OGLESYSTEMS::onAwake, miliseconds); //Add a timer
+	glutTimerFunc(miliseconds, OGLESYSTEMS::update, miliseconds); //Add a timer
 
 	glutMainLoop(); //Start the main loop.  glutMainLoop doesn't return.
 }

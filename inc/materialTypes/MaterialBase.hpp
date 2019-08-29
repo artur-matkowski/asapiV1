@@ -9,7 +9,7 @@
 #include "Shader.hpp"
 #include "Types.hpp"
 
-class MaterialBase : public ComponentBase
+class MaterialBase : public Component<MaterialBase>
 {
 protected:
 	SharedPtr<Shader> m_shaderProgram;

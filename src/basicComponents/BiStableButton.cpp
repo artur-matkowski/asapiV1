@@ -7,10 +7,8 @@ BiStableButton::BiStableButton(float _width, float _height)
 {
 }
 
-void BiStableButton::OnAttach(GameObject & _go)
-{
-	go = &_go;
-	
+void BiStableButton::OnAttach()
+{	
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, BiStableButton::OnGlobalMouseClicked, this);
 
 	//_go.AddComponent(new BoxColider(Vector2f(0.0f, height), height, Vector2f(width, 0.0f), width ));

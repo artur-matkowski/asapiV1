@@ -3,7 +3,7 @@
 #include "GameObject.hpp"
 #include "Mesh.hpp"
 
-class Morph: public ComponentBase
+class Morph: public Component<Morph>
 {
 	Mesh morph0;
 	Mesh morph1;
@@ -15,7 +15,7 @@ public:
 		return MORPH;
 	}
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 

@@ -22,7 +22,7 @@ using std::map;
 using std::vector;
 using std::pair;
 
-enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE, eventCounter };
+enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE, ONUPDATE, ONAWAKE, eventCounter };
 
 class OGLESYSTEMS
 {
@@ -61,6 +61,8 @@ public:
 ///////////////////////SYSTEMS///////////////////////
 
 	static EventMap<int> EventSystem;
+	static vector<ComponentBase*> UpdatableComponents;
+	static vector<ComponentBase*> AwakableComponents;
 
 
 

@@ -9,11 +9,6 @@ Animator::Animator(float initialAnimationState, float _animationTime, float _del
 	currentLerpVal = targetLerpVal = initialAnimationState;
 }
 
-void Animator::OnAttach(GameObject & _go)
-{ 
-	go = &_go;
-}
-
 
 void Animator::Update(float deltaTime)
 {

@@ -1,9 +1,7 @@
 #include "Flame.hpp"
 
-void Flame::OnAttach(GameObject & _go)
+void Flame::OnAttach()
 {
-	go = &_go;
-
 	mat = new FlameMaterial();
 	go->AddComponent(mat);
 }

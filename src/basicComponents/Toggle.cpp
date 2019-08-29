@@ -3,11 +3,8 @@
 #include "OgleSystems.hpp"
 #include "AdditionalMathFunctions.hpp"
 
-void Toggle::OnAttach(GameObject & _go)
+void Toggle::OnAttach()
 {
-	go = &_go;
-
-
 	GameObject* toggleBG = new GameObject("togleOn");
 	knob = new GameObject("toggleKnob");
 
@@ -26,7 +23,7 @@ void Toggle::OnAttach(GameObject & _go)
 
 
 	//_go.AddComponent(new BoxColider(Vector3f(6.0, 16.0, 0.0), Vector3f(72.0, 16.0, 0.0), 30));
-	_go.AddComponent(new BoxColider(Vector2f(72.0f, 56.0f), Vector2f(0.0f, -12.5f)));
+	go->AddComponent(new BoxColider(Vector2f(72.0f, 56.0f), Vector2f(0.0f, -12.5f)));
 }
 
 void Toggle::OnMouseClicked(EVENTDATABASE * _data, void* _pointer)

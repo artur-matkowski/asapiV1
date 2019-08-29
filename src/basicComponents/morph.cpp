@@ -1,16 +1,6 @@
 #include "morph.hpp"
 #include "AdditionalMathFunctions.hpp"
 
-void Morph::OnAttach(GameObject & _go)
-{
-	go = &_go;
-}
-
-void Morph::Update(float deltaTime)
-{
-
-}
-
 
 void Morph::SetMorph0(const Mesh & mesh)
 {

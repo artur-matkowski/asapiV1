@@ -10,7 +10,7 @@ using std::mutex;
 
 typedef void (*OnFlipFunc)(bool state);
 
-class Toggle: public ComponentBase
+class Toggle: public Component<Toggle>
 {
 	bool isOn = true, isMorphing = false;
 	float transition = 0.0f;
@@ -28,7 +28,7 @@ public:
 		return TOGGLE;
 	}
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 

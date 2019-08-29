@@ -6,7 +6,7 @@
 Vector2f World2ScreenSpace(const Vector3f &);
 
 
-class Colider : public ComponentBase
+class Colider : public Component<Colider>
 {
 protected:	
 public:
@@ -15,7 +15,6 @@ public:
 		return COLIDER;
 	}
 
-	virtual void OnAttach(GameObject &);
 	virtual void Update(float deltaTime) {};
 
 	virtual bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos) = 0;
@@ -30,7 +29,6 @@ protected:
 	float radius;
 	int num_segments;
 public:
-	void OnAttach(GameObject &);
 	CircleColider(const Vector3f & _position, const float & _radius);
 
 	bool IsPointed(const glm::vec2& mousePos, glm::vec2& coliderRelativePos);
@@ -47,8 +45,6 @@ protected:
 	float DistancePoint2Line(const Vector2f& _straight, const Vector2f& p);
 
 public:
-	void OnAttach(GameObject &);
-
 	//rownania prostych przechodza przez (0.0, 0.0) i pkt straightX
 	BoxColider(const Vector2f & boxDims, const Vector2f & boxOffset = glm::vec2(0.0f, 0.0f));
 

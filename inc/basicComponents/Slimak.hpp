@@ -7,7 +7,7 @@
 
 using std::mutex;
 
-class Slimak: public ComponentBase
+class Slimak: public Component<Slimak>
 {
 protected:
 	float state = 0.0f;
@@ -27,7 +27,7 @@ public:
 
 	Slimak(float tempo);
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 

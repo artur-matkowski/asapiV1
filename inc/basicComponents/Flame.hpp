@@ -7,7 +7,7 @@
 
 using std::mutex;
 
-class Flame: public ComponentBase
+class Flame: public Component<Flame>
 {
 protected:
 	float state = 0.0f;
@@ -27,7 +27,7 @@ public:
 
 	Flame();
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 };

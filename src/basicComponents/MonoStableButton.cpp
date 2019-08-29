@@ -7,10 +7,8 @@ MonoStableButton::MonoStableButton(float _width, float _height)
 {
 }
 
-void MonoStableButton::OnAttach(GameObject & _go)
-{
-	go = &_go;
-	
+void MonoStableButton::OnAttach()
+{	
 	OGLESYSTEMS::EventSystem.RegisterCallback(MOUSEEVENT, MonoStableButton::OnGlobalMouseClicked, this);
 
 	//_go.AddComponent(new BoxColider(Vector2f(0.0f, height), height, Vector2f(width, 0.0f), width ));

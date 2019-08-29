@@ -12,7 +12,7 @@ typedef float (*fAnimationCurveFunc)(float);
 typedef void (*fAnimatorEvent)(void*);
 typedef void (*fOnAnimate)(void* tgt, float val);
 
-class Animator: public ComponentBase
+class Animator: public Component<Animator>
 {
 	float currentLerpVal = 0.0f;
 	float targetLerpVal = 0.0f;
@@ -38,7 +38,6 @@ public:
 		return ANIMATOR;
 	}
 
-	void OnAttach(GameObject & _go);
 	void OnAwake(){};
 
 	void Update(float deltaTime);

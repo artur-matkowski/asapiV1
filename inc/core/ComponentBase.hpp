@@ -17,9 +17,12 @@ protected:
 public:
 	virtual ComponentType ComponentTypeID() = 0;
 
-	virtual void OnAttach(GameObject & _go) { go = &_go; };
-	virtual void OnAwake(){};
+	void OnAttachInternal(GameObject & _go);
+	virtual void OnAttach(){};
 
+	void OnAwakeInternal(float deltaTime) ;
+	virtual void OnAwake(float deltaTime){};
+	
 	virtual void Update(float deltaTime){};
 
 	string getGoName();
@@ -27,6 +30,26 @@ public:
 
 	GameObject& GetGameObject();
 };
+
+template<class T>
+class Component: public ComponentBase
+{
+public:
+/*
+	virtual void OnAwakeInternal(float deltaTime)
+	{
+		//LOG_DEBUG("RegisterUpdate",2);
+		OnAwake(deltaTime);
+
+		//if( (void*)&ComponentBase::Update != (void*)&T::Update)
+		if( (void*)(this.*(&ComponentBase::Update)) != (void*)(&ComponentBase::Update) )
+		{
+			RegisterUpdate();
+		}
+
+	}*/
+};
+
 
 
 #endif

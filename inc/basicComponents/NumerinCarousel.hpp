@@ -3,7 +3,7 @@
 #include "GameObject.hpp"
 
 
-class NumerinCarousel: public ComponentBase
+class NumerinCarousel: public Component<NumerinCarousel>
 {
 
 };

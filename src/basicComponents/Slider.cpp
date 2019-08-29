@@ -2,11 +2,8 @@
 #include "OgleSystems.hpp"
 #include "AdditionalMathFunctions.hpp"
 
-void Slider::OnAttach(GameObject & _go)
+void Slider::OnAttach()
 {
-	go = &_go;
-
-
 	GameObject* toggleBG = new GameObject("togleOn");
 	knob = new GameObject("toggleKnob");
 

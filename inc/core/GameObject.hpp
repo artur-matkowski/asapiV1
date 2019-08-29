@@ -80,9 +80,6 @@ public:
 	GameObject* GetChild(int i);
 	int GetChildCount();
 
-	void OnAwake();
-	void Update(float deltaTime);
-
 	string getName();
 	string getPath();
 

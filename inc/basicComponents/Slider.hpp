@@ -10,7 +10,7 @@ using std::mutex;
 
 typedef void (*OnChangeValueFunc)(float state);
 
-class Slider: public ComponentBase
+class Slider: public Component<Slider>
 {
 protected:
 	float state = 0.0f;
@@ -35,7 +35,7 @@ public:
 		return SLIDER;
 	}
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 	Slider(Vector2f span);
 
 	void Update(float deltaTime);

@@ -42,7 +42,7 @@ void GameObject::AddComponent(ComponentBase * component)
 
 	Components.push_back(component);
 
-	component->OnAttach(*this);
+	component->OnAttachInternal(*this);
 }
 
 ComponentBase* GameObject::GetComponent(ComponentType t)
@@ -103,36 +103,6 @@ int GameObject::GetChildCount()
 {
 	return Children.size();
 }
-
-void GameObject::Update(float deltaTime)
-{
-	if(!m_active)
-		return;
-
-	for(int i=0; i<Children.size(); ++i)
-	{
-		Children[i]->Update(deltaTime);
-	}
-
-	for(int i=0; i<Components.size(); ++i)
-	{
-		Components[i]->Update(deltaTime);
-	}
-}
-
-void GameObject::OnAwake()
-{
-	for(int i=0; i<Children.size(); ++i)
-	{
-		Children[i]->OnAwake();
-	}
-
-	for(int i=0; i<Components.size(); ++i)
-	{
-		Components[i]->OnAwake();
-	}
-}
-
 
 string GameObject::getName()
 {

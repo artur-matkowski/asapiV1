@@ -7,7 +7,7 @@
 #include "OpenGL.hpp"
 
 
-class Texture: public ComponentBase
+class Texture: public Component<Texture>
 {
 	std::string path;
 

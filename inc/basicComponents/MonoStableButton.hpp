@@ -13,7 +13,7 @@ public:
 };
 
 
-class MonoStableButton: public ComponentBase
+class MonoStableButton: public Component<MonoStableButton>
 {
 	Event onMouseClicked;
 
@@ -30,7 +30,7 @@ public:
 		return GENERALCOMPONENT;
 	}
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 

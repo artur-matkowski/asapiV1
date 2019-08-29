@@ -1,9 +1,7 @@
 #include "Slimak.hpp"
 
-void Slimak::OnAttach(GameObject & _go)
+void Slimak::OnAttach()
 {
-	go = &_go;
-
 	slimakMat = new ShadedMaterial("slimak", Vector2f(90.0f, 30.0f), {new Uniform<float, 1>("state"), 
 												new Uniform<Vector3f, 1>("color")});
 

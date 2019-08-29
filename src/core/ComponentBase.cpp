@@ -1,6 +1,6 @@
 #include "ComponentBase.hpp"
 #include "GameObject.hpp"
-
+#include "OgleSystems.hpp"
 
 string ComponentBase::getGoName()
 {
@@ -15,4 +15,20 @@ string ComponentBase::getGoPath()
 GameObject& ComponentBase::GetGameObject()
 {
 	return *go;
+}
+
+void ComponentBase::OnAttachInternal(GameObject & _go) 
+{ 
+	go = &_go;
+	OnAttach();
+
+	OGLESYSTEMS::AwakableComponents.push_back(this);
+}
+
+
+void ComponentBase::OnAwakeInternal(float deltaTime)
+{
+	OnAwake(deltaTime);
+
+	OGLESYSTEMS::UpdatableComponents.push_back(this);
 }

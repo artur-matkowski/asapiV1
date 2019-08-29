@@ -15,7 +15,7 @@ public:
 };
 
 
-class BiStableButton: public ComponentBase
+class BiStableButton: public Component<BiStableButton>
 {
 	Event onMouseClicked;
 
@@ -34,7 +34,7 @@ public:
 		return GENERALCOMPONENT;
 	}
 
-	void OnAttach(GameObject &);
+	void OnAttach();
 
 	void Update(float deltaTime);
 

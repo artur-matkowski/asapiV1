@@ -1,7 +1,7 @@
 OUT		  	= $(shell basename $(CURDIR))
 EXTENSION 	= .out
 PREFIX 		= 
-CC 		  	= g++ -std=c++11
+CC 		  	= g++ -std=c++11 -g
 
 CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
 
