@@ -25,7 +25,10 @@ public:
 	Uniform(GLuint _shaderProgramID, const string& _name);
 	~Uniform();
 
-	inline void SetUniform(const T& value, int arreyPosition = 0);
+	inline void SetUniform(const T& value, int arreyPosition = 0)
+	{
+		LOG_WARNING("No valid glUniform overload for specified types", 0);
+	}
 };
 
 
@@ -61,6 +64,11 @@ public:
 
 		glActiveTexture(activeTextureUnit);
 		val->BindTexture();
+	}
+
+	inline SharedPtr<Texture> GetTexture()
+	{
+		return val;
 	}
 };
 

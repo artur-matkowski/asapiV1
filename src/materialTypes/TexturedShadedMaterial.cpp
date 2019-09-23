@@ -7,10 +7,11 @@ TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
 	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured");
 
 	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
+	tex->SetUniform( OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath), 0);
 	blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
 
-	height = (float)texA->GetHeight();
-	width = (float)texA->GetWidth();
+	height = (float)tex->GetTexture()->GetHeight();
+	width = (float)tex->GetTexture()->GetWidth();
 }
 TexturedShadedMaterial::~TexturedShadedMaterial()
 {
