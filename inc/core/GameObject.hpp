@@ -103,8 +103,6 @@ public:
 		return m_active;
 	}
 
-	void SetOpacityRecursive(const float& opacity);
-	void SetOpacityLocal(const float& opacity);
 
 	GameObject* GetParrent();
 };

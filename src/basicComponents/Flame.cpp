@@ -1,5 +1,5 @@
 #include "Flame.hpp"
-
+/*
 void Flame::OnAttach()
 {
 	mat = new FlameMaterial();
@@ -16,3 +16,4 @@ void Flame::Update(float deltaTime)
 {
 	mat->Update(deltaTime);
 }
+*/

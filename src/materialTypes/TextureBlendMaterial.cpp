@@ -1,6 +1,6 @@
 #include "TextureBlendMaterial.hpp"
 #include "OgleSystems.hpp"
-
+/*
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
 	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("TextureBlend");
@@ -17,7 +17,7 @@ TextureBlendMaterial::~TextureBlendMaterial()
 
 void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
 {
-	this->blendValue = blendValue;
+	this->blendValue.SetUniform(blendValue, 0);
 }
 
 void TextureBlendMaterial::Render()
@@ -71,3 +71,4 @@ void TextureBlendMaterial::Render()
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, 0);
 }
+*/

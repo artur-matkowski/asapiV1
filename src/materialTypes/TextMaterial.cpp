@@ -51,17 +51,12 @@ void Text::Render()
 	m_shaderProgram->ResetShaderProgram();
 
 	glPushMatrix();
-	glScalef(1.0, -1.0, 1.0);	
+	glScalef(1.0f, -1.0f, 1.0f);	
 	
-	glColor4f(color.x, color.y, color.z, m_opacity);
+	glColor4f(color.x, color.y, color.z, 1.0f);
 	mut.lock();
 	textWidthPx = print(*our_font, cachedOffset.x, cachedOffset.y, text);
 	mut.unlock();
 	glPopMatrix();
 };
 
-
-void TextDS::setFontDS(const char * path, int size)
-{
-	our_fontDS = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
-}

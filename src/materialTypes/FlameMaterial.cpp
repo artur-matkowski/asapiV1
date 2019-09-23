@@ -6,7 +6,7 @@
 #include "OgleSystems.hpp"
 #include <iostream>
 
-
+/*
 FlameMaterial::FlameMaterial()
 {
 	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("flame");
@@ -66,3 +66,4 @@ void FlameMaterial::Update(float deltaTime)
 	time += deltaTime;
 }
 
+*/

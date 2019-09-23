@@ -32,7 +32,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 {
 	Text* textMat;
 
-
+/*
 	GameObject* buttonGradientA = new GameObject("buttonGradientA");
 	TexturedShadedMaterial* buttonGradientAmat = new TexturedShadedMaterial("selectedGradient.png");
 	buttonGradientA->AddComponent(buttonGradientAmat);
@@ -112,7 +112,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	SliderRuszt->GetTransformation().Move2DBy(Vector2f(100.0f, 369.0f));
 	periferalMenu->AddChild(SliderRuszt);
 */
-
+/*
 	GameObject* Sliders = new GameObject("Sliders");
 	Sliders->AddComponent(new Slider(Vector2f(180.0, 0.0)));
 	Sliders->GetTransformation().Move2DBy(Vector2f(100.0f, 449.0f));
@@ -133,6 +133,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 	textMat->setText_ThSafe("Wentylator");
 	TextWentylator->AddComponent(textMat);
 	periferalMenu->AddChild(TextWentylator);
+	*/
 }
 
 int main(int argc, char** argv) {
@@ -145,7 +146,7 @@ int main(int argc, char** argv) {
 	GameObject* RefBG = new GameObject("background");
 	RefBG->AddComponent(new TexturedShadedMaterial("background.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
-
+/*
 
 	GameObject* periferalMenu = new GameObject("periferalMenu");
 	OGLESYSTEMS::pushNodeTo2DHierarchy(periferalMenu);
@@ -208,7 +209,7 @@ int main(int argc, char** argv) {
 	//FlameGO->GetTransformation().Move2DBy(Vector2f(640.0f, 360.0f));
 	FlameGO->GetTransformation().Move2DBy(Vector2f(800.0f, 360.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(FlameGO);
-
+//*/
 
 	OGLESYSTEMS::EventSystem.RegisterCallback(KEYBORDEVENT, OnKeyboardDown, 0);
 

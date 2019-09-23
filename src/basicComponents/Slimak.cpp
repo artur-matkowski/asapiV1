@@ -1,5 +1,5 @@
 #include "Slimak.hpp"
-
+/*
 void Slimak::OnAttach()
 {
 	slimakMat = new ShadedMaterial("slimak", Vector2f(90.0f, 30.0f), {new Uniform<float, 1>("state"), 
@@ -46,3 +46,4 @@ void Slimak::SetSlimakTempo_ThSafe(float _tempo)
 		(*(Uniform<Vector3f, 1>*) slimakMat->GetUniform("color"))[0] = Vector3f(0.78f, 0.91f, 0.99f);
 	}
 }
+*/

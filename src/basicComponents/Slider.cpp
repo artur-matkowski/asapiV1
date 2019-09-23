@@ -1,7 +1,7 @@
 #include "Slider.hpp"
 #include "OgleSystems.hpp"
 #include "AdditionalMathFunctions.hpp"
-
+/*
 void Slider::OnAttach()
 {
 	GameObject* toggleBG = new GameObject("togleOn");
@@ -132,3 +132,4 @@ float Slider::GetState_ThSafe()
 
 	return ret;
 }
+*/

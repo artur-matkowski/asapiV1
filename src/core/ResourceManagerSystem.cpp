@@ -47,3 +47,19 @@ SharedPtr<font_data> ResourceManagerSystem::ObtainFontData(const string& filenam
 
 	return filename_size2LoadedFontDataMap[pair<string, int>(filename, size)];
 }
+/*
+template<typename T, int size>
+SharedPtr<Uniform<T, size>> ResourceManagerSystem::ObtainUniformData(GLuint shaderID, const string& uniformname)
+{
+	map<pair<GLuint, string>, SharedPtr<UniformBase>>::iterator it;
+	it = shaderID_uniformname2ShaderUniformMap.find(pair<GLuint, string>(shaderID, uniformname));
+
+
+	if(it == shaderID_uniformname2ShaderUniformMap.end())
+	{
+		shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(pair<GLuint, string>(shaderID, uniformname), new Uniform<T, size>(shaderID, uniformname)));
+	}
+
+	return shaderID_uniformname2ShaderUniformMap[pair<GLuint, string>(shaderID, uniformname)];
+}
+*/

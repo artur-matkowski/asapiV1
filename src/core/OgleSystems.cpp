@@ -247,7 +247,20 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	
 	OGLESYSTEMS::getobj().renderer = new Renderer(width , height);
 
-	glewInit();
+	//glewExperimental = GL_TRUE ;
+
+	GLenum err = glewInit();
+
+	if (err != GLEW_OK)
+	{
+		LOG_ERROR("Can't initialize GLEW", 0);
+		exit(1); 
+	}
+	if (!GLEW_VERSION_2_1) 
+	{
+		LOG_ERROR("No support for GLEW 2.1 API", 0);
+	}
+
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
 {

@@ -68,6 +68,40 @@ public:
 	    }
 	    return *this;
 	}
+
+
+
+	template<typename C>
+	SharedPtr(const SharedPtr<C>& sp) 
+    	:pData((T*)sp.pData)
+    	,reference(sp.reference)
+    {
+	    ++(*reference);
+	}
+
+	template<typename C>
+	SharedPtr<T>& operator = (const SharedPtr<C>& sp)
+	{
+	    if (this != &sp)
+	    {
+	    	if( reference != 0 )
+	    	{
+	            --(*reference);
+		        if( *reference == 0 )
+		        {
+		            delete pData;
+		            delete reference;
+		        }
+	    	}
+
+	        pData = (T*)sp.pData;
+	        reference = sp.reference;
+	        ++(*reference);
+	    }
+	    return *this;
+	}
+
+	template<typename> friend class SharedPtr;
 };
 
 

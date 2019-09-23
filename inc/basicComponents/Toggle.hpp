@@ -5,7 +5,7 @@
 #include "Event.hpp"
 #include "TextureBlendMaterial.hpp"
 #include <mutex>
-
+/*
 using std::mutex;
 
 typedef void (*OnFlipFunc)(bool state);
@@ -38,5 +38,5 @@ public:
 	void SetState_ThSafe(bool state);
 	bool GetState_ThSafe();
 };
-
+*/
 #endif

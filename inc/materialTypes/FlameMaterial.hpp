@@ -4,7 +4,7 @@
 #include "Texture.hpp"
 #include "Types.hpp"
 
-
+/*
 class FlameMaterial : public MaterialBase
 {
 	GLuint shaderID;
@@ -24,5 +24,5 @@ public:
 	void Update(float deltaTime);
 
 };
-
+*/
 #endif

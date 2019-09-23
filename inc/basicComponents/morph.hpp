@@ -2,7 +2,7 @@
 #define H_MOPRH
 #include "GameObject.hpp"
 #include "Mesh.hpp"
-
+/*
 class Morph: public Component<Morph>
 {
 	Mesh morph0;
@@ -27,5 +27,5 @@ public:
 
 Vector3f lerp(Vector3f & val1, Vector3f & val2, float part);
 Vector2f lerp(Vector2f & val1, Vector2f & val2, float part);
-
+*/
 #endif

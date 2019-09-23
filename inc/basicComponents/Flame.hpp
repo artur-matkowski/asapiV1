@@ -4,7 +4,7 @@
 #include "OgleSystems.hpp"
 #include "Types.hpp"
 #include <mutex>
-
+/*
 using std::mutex;
 
 class Flame: public Component<Flame>
@@ -31,5 +31,5 @@ public:
 
 	void Update(float deltaTime);
 };
-
+*/
 #endif

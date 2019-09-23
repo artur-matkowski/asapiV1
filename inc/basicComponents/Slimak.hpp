@@ -4,7 +4,7 @@
 //#include "OgleSystems.hpp"
 //#include "Types.hpp"
 #include <mutex>
-
+/*
 using std::mutex;
 
 class Slimak: public Component<Slimak>
@@ -33,6 +33,6 @@ public:
 
 	void SetSlimakTempo_ThSafe(float tempo);
 
-};
+};*/
 
 #endif

@@ -2,7 +2,7 @@
 #include "Materials.hpp"
 #include "OgleSystems.hpp"
 #include "AdditionalMathFunctions.hpp"
-
+/*
 void Toggle::OnAttach()
 {
 	GameObject* toggleBG = new GameObject("togleOn");
@@ -108,3 +108,4 @@ bool Toggle::GetState_ThSafe()
 
 	return ret;
 }
+*/

@@ -4,7 +4,7 @@
 #include "Event.hpp"
 #include "Types.hpp"
 #include <mutex>
-
+/*
 using std::mutex;
 
 
@@ -48,5 +48,5 @@ public:
 	void SetState_ThSafe(float state);
 	float GetState_ThSafe();
 };
-
+*/
 #endif
