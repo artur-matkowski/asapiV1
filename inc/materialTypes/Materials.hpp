@@ -5,6 +5,7 @@
 #include "TextureBlendMaterial.hpp"
 #include "FlameMaterial.hpp"
 #include "TexturedShadedMaterial.hpp"
+#include "SlimakMaterial.hpp"
 
 
 #endif

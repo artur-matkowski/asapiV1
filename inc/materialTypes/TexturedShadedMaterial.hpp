@@ -10,6 +10,8 @@ class TexturedShadedMaterial : public MaterialBase
 {
 	float blendValue = 1.0;
 
+	SharedPtr<Texture> texture;
+
 	SharedPtr<Uniform<Texture, 1>> tex;
 	SharedPtr<Uniform<float, 1>> blend;
 

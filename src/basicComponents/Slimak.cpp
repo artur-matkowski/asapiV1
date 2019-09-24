@@ -1,11 +1,12 @@
 #include "Slimak.hpp"
-/*
+
 void Slimak::OnAttach()
 {
-	slimakMat = new ShadedMaterial("slimak", Vector2f(90.0f, 30.0f), {new Uniform<float, 1>("state"), 
-												new Uniform<Vector3f, 1>("color")});
+	slimakMat = new SlimakMaterial();
 
-	(*(Uniform<Vector3f, 1>*) slimakMat->GetUniform("color"))[0] = Vector3f(0.05f, 0.47f, 0.65f);
+	slimakMat->SetColor(Vector3f(0.05f, 0.47f, 0.65f));
+	//slimakMat->SetColor(Vector3f(1.0f, 0.47f, 0.65f));
+	slimakMat->SetState(1.0f);
 
 	go->AddComponent(slimakMat);	
 }
@@ -26,8 +27,9 @@ void Slimak::Update(float deltaTime)
 		state += 1.0;
 	mut.unlock();
 
-	(*(Uniform<float, 1>*) slimakMat->GetUniform("state"))[0] = state;
 
+	slimakMat->SetState(state);
+	//LOG_DEBUG("slimakstate %f", state);
 }
 
 
@@ -39,11 +41,10 @@ void Slimak::SetSlimakTempo_ThSafe(float _tempo)
 
 	if(_tempo==0.0f)
 	{
-		(*(Uniform<Vector3f, 1>*) slimakMat->GetUniform("color"))[0] = Vector3f(0.05f, 0.47f, 0.65f);
+		slimakMat->SetColor(Vector3f(0.05f, 0.47f, 0.65f));
 	}
 	else
 	{
-		(*(Uniform<Vector3f, 1>*) slimakMat->GetUniform("color"))[0] = Vector3f(0.78f, 0.91f, 0.99f);
+		slimakMat->SetColor(Vector3f(0.78f, 0.91f, 0.99f));
 	}
 }
-*/

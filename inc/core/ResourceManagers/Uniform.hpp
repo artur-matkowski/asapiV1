@@ -10,6 +10,8 @@ using std::string;
 
 class UniformBase
 {
+protected:
+	GLuint m_shaderProgram;
 public:
 	UniformBase(GLuint _shaderProgramID, const string& _name){};
 	~UniformBase(){};
@@ -25,10 +27,7 @@ public:
 	Uniform(GLuint _shaderProgramID, const string& _name);
 	~Uniform();
 
-	inline void SetUniform(const T& value, int arreyPosition = 0)
-	{
-		LOG_WARNING("No valid glUniform overload for specified types", 0);
-	}
+	void SetUniform(const T& value, int arreyPosition = 0);
 };
 
 

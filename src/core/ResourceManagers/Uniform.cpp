@@ -8,7 +8,10 @@ template<typename T, int size>
 Uniform<T, size>::Uniform(GLuint _shaderProgramID, const string& _name)
 	:UniformBase(_shaderProgramID, _name)
 {
+	m_shaderProgram = _shaderProgramID;
+	glUseProgram(m_shaderProgram);
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+	LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
 
 template<typename T, int size>
@@ -25,8 +28,9 @@ void Uniform<T, size>::SetUniform(const T& value, int arreyPosition)
 template<>
 void Uniform<float, 1>::SetUniform(const float& value, int arreyPosition)
 {
-	if(val[0] != value)
+	//if(val[0] != value)
 	{
+		glUseProgram(m_shaderProgram);
 		val[0] = value;
 		glUniform1f(location, this->val[0]);
 	}
@@ -34,8 +38,9 @@ void Uniform<float, 1>::SetUniform(const float& value, int arreyPosition)
 template<>
 void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value, int arreyPosition)
 {
-	if(val[0] != value)
+	//if(val[0] != value)
 	{
+		glUseProgram(m_shaderProgram);
 		val[0] = value;
 		glUniform3fv(location, 1, (float*)this->val);
 	}
@@ -43,8 +48,9 @@ void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value, int arreyPosition)
 template<>
 void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value, int arreyPosition)
 {
-	if(val[0] != value)
+	//if(val[0] != value)
 	{
+		glUseProgram(m_shaderProgram);
 		val[0] = value;
 		glUniform2fv(location, 1, (float*)this->val);
 	}
