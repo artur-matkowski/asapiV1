@@ -1,9 +1,6 @@
 #ifndef H_SlimakMaterial
 #define H_SlimakMaterial
 #include "MaterialBase.hpp"
-#include "SharedPtr.hpp"
-#include "Texture.hpp"
-#include "Types.hpp"
 
 
 class SlimakMaterial : public MaterialBase

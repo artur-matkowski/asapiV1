@@ -53,10 +53,15 @@ void Text::Render()
 	glPushMatrix();
 	glScalef(1.0f, -1.0f, 1.0f);	
 	
-	glColor4f(color.x, color.y, color.z, 1.0f);
+	glColor4f(color.x, color.y, color.z, f_blendValue);
 	mut.lock();
 	textWidthPx = print(*our_font, cachedOffset.x, cachedOffset.y, text);
 	mut.unlock();
 	glPopMatrix();
 };
 
+
+void Text::SetBlendValue(float blend)
+{
+	f_blendValue = blend;
+}

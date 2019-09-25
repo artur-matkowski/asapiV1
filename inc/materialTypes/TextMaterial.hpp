@@ -2,7 +2,6 @@
 #define H_TEXT
 #include <mutex>
 #include "MaterialBase.hpp"
-#include "SharedPtr.hpp"
 #include "FontData.hpp"
 //Using the STL exception library increases the
 //chances that someone else using our code will corretly
@@ -32,6 +31,8 @@ protected:
 	mutex mut;
 
 	float textWidthPx;
+
+	float f_blendValue = 1.0f;
 
 public:
 	Text()
@@ -92,6 +93,9 @@ public:
 	{
 		return textWidthPx;
 	}
+
+
+	void SetBlendValue(float blend);
 };
 
 

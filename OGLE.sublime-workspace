@@ -184,45 +184,54 @@
 	"buffers":
 	[
 		{
-			"file": "main.cpp",
+			"file": "inc/materialTypes/TextureBlendMaterial.hpp",
 			"settings":
 			{
-				"buffer_size": 6465,
+				"buffer_size": 820,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/materialTypes/Materials.hpp",
+			"file": "src/materialTypes/TextureBlendMaterial.cpp",
 			"settings":
 			{
-				"buffer_size": 216,
+				"buffer_size": 2002,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "assets/Shaders/flame.vert.glsl",
+			"file": "src/core/ResourceManagerSystem.cpp",
 			"settings":
 			{
-				"buffer_size": 289,
+				"buffer_size": 1653,
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/core/OgleSystems.hpp",
+			"file": "inc/core/ResourceManagerSystem.hpp",
 			"settings":
 			{
-				"buffer_size": 4739,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "inc/OGLE.hpp",
-			"settings":
-			{
-				"buffer_size": 396,
+				"buffer_size": 1715,
 				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/core/ResourceManagers/Uniform.hpp",
+			"settings":
+			{
+				"buffer_size": 1571,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/ResourceManagers/Texture.cpp",
+			"settings":
+			{
+				"buffer_size": 1248,
 				"line_ending": "Unix"
 			}
 		}
@@ -278,40 +287,50 @@
 	"expanded_folders":
 	[
 		"/home/artur/Dokumenty/Sternik/03_OGLE",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/Utilities",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes"
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/Utilities"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Uniform.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/TextureBlend.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterial.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TexturedShadedMaterial.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/SlimakMaterial.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextureBlendMaterial.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/OGLE.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/main.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents/Flame.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/OGLE.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Uniform.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Texture.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Uniform.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagerSystem.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextureBlendMaterial.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/SlimakMaterial.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/SlimakMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.frag.glsl",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/main.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents/Slimak.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents/Slimak.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.vert.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Shader.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextureBlendMaterial.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TexturedShadedMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents/Slider.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents/Slider.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents/Toggle.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Shader.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/Utilities/SharedPtr.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagerSystem.hpp",
 		"/C/Users/Artur/AppData/Local/Packages/CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc/LocalState/rootfs/home/artur/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
@@ -409,10 +428,7 @@
 		"/home/artur/Dokumenty/projekty/Sternik/build_dbg.sh",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build_dbg.sh",
 		"/home/artur/Dokumenty/projekty/Sternik/02_Common/build_rel.sh",
-		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/makefile",
-		"/media/artur/boot/config.txt",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/makefile",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TextMaterial.hpp"
+		"/home/artur/Dokumenty/projekty/Sternik/02_Common/02_Config/makefile"
 	],
 	"find":
 	{
@@ -496,24 +512,24 @@
 	"groups":
 	[
 		{
-			"selected": 2,
+			"selected": 4,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "main.cpp",
+					"file": "inc/materialTypes/TextureBlendMaterial.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 6465,
+						"buffer_size": 820,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								6336,
-								6336
+								787,
+								787
 							]
 						],
 						"settings":
@@ -522,32 +538,33 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 2865.0,
+						"translation.y": 228.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 4,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
 					"buffer": 1,
-					"file": "inc/materialTypes/Materials.hpp",
+					"file": "src/materialTypes/TextureBlendMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 216,
+						"buffer_size": 2002,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								139,
-								139
+								567,
+								567
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.sublime-syntax"
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
@@ -558,39 +575,11 @@
 				},
 				{
 					"buffer": 2,
-					"file": "assets/Shaders/flame.vert.glsl",
-					"semi_transient": true,
-					"settings":
-					{
-						"buffer_size": 289,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								0,
-								0
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
-					"type": "text"
-				},
-				{
-					"buffer": 3,
-					"file": "inc/core/OgleSystems.hpp",
+					"file": "src/core/ResourceManagerSystem.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 4739,
+						"buffer_size": 1653,
 						"regions":
 						{
 						},
@@ -606,8 +595,37 @@
 							"syntax": "Packages/C++/C++.sublime-syntax",
 							"translate_tabs_to_spaces": false
 						},
+						"translation.x": 74.0,
+						"translation.y": 285.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "inc/core/ResourceManagerSystem.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1715,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1585,
+								1585
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 342.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 3,
@@ -615,19 +633,48 @@
 				},
 				{
 					"buffer": 4,
-					"file": "inc/OGLE.hpp",
+					"file": "inc/core/ResourceManagers/Uniform.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 396,
+						"buffer_size": 1571,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								252,
-								252
+								1495,
+								1495
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 912.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "src/core/ResourceManagers/Texture.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1248,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								717,
+								717
 							]
 						],
 						"settings":
@@ -635,7 +682,7 @@
 							"syntax": "Packages/C++/C++.sublime-syntax"
 						},
 						"translation.x": 0.0,
-						"translation.y": 0.0,
+						"translation.y": 315.0,
 						"zoom_level": 1.0
 					},
 					"stack_index": 2,
@@ -729,7 +776,7 @@
 	"show_open_files": false,
 	"show_tabs": true,
 	"side_bar_visible": true,
-	"side_bar_width": 424.0,
+	"side_bar_width": 332.0,
 	"status_bar_visible": true,
 	"template_settings":
 	{

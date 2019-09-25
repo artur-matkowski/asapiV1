@@ -4,13 +4,14 @@
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
 
-	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("TextureBlend");
+	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("TextureBlend");
+	m_shaderProgram->UseShaderProgram();
 
 	textureA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 	textureB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
 	texA = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
-	texA->SetUniform( textureA, 1);
+	texA->SetUniform( textureA, 0);
 
 	texB = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texB");
 	texB->SetUniform( textureB, 1);
@@ -27,9 +28,14 @@ TextureBlendMaterial::~TextureBlendMaterial()
 {
 }
 
-void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
+void TextureBlendMaterial::SetBlendValue(const GLfloat& val)
 {
-	this->blendValue->SetUniform(blendValue);
+	f_blendValue = val;
+}
+
+void TextureBlendMaterial::SetOpacity(const GLfloat& val)
+{
+	f_opacity = val;
 }
 
 void TextureBlendMaterial::Render()
@@ -43,6 +49,8 @@ void TextureBlendMaterial::Render()
 
 	texA->SetUniform( textureA, 0);
 	texB->SetUniform( textureB, 1);
+	blendValue->SetUniform(f_blendValue);
+	opacity->SetUniform(f_opacity);
 
 	glBegin(GL_QUADS);
 

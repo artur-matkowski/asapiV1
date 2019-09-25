@@ -28,16 +28,21 @@ public:
 	template<typename T, int size>
 	SharedPtr<Uniform<T, size>>  		ObtainUniformData(GLuint shaderID, const string& uniformname)
 	{
+		pair<GLuint, string> keyPair(shaderID, uniformname.c_str());
+
+		LOG_DEBUG("Obtaining Uniform name:%s programID:%d   key:%d-%s", uniformname.c_str(), shaderID, keyPair.first, keyPair.second.c_str());
 		map<pair<GLuint, string>, SharedPtr<UniformBase>>::iterator it;
-		it = shaderID_uniformname2ShaderUniformMap.find(pair<GLuint, string>(shaderID, uniformname));
+		it = shaderID_uniformname2ShaderUniformMap.find(keyPair);
 
 
 		if(it == shaderID_uniformname2ShaderUniformMap.end())
 		{
-			shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(pair<GLuint, string>(shaderID, uniformname), new Uniform<T, size>(shaderID, uniformname)));
+			shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(keyPair, new Uniform<T, size>(shaderID, string(uniformname))));
 		}
 
-		return shaderID_uniformname2ShaderUniformMap[pair<GLuint, string>(shaderID, uniformname)];
+		LOG_DEBUG("Returning obtained uniform addres:%d", (long int)&(*shaderID_uniformname2ShaderUniformMap[keyPair]));
+
+		return shaderID_uniformname2ShaderUniformMap[keyPair];
 	}
 
 };

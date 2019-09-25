@@ -1,9 +1,6 @@
 #ifndef H_TexturedShadedMaterial
 #define H_TexturedShadedMaterial
 #include "MaterialBase.hpp"
-#include "SharedPtr.hpp"
-#include "Texture.hpp"
-#include "Types.hpp"
 
 
 class TexturedShadedMaterial : public MaterialBase

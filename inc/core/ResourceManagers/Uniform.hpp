@@ -6,6 +6,8 @@
 #include "SharedPtr.hpp"
 #include "Texture.hpp"
 
+#include "LOG.hpp"
+
 using std::string;
 
 class UniformBase
@@ -41,7 +43,10 @@ public:
 	Uniform(GLuint _shaderProgramID, const string& _name)
 		:UniformBase(_shaderProgramID, _name)
 	{
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform()
 	{
@@ -51,18 +56,20 @@ public:
 	{
 		val = value;
 
-	    glUniform1i(location, activeTextureUnit);
+		glActiveTexture(GL_TEXTURE0 + activeTextureUnit);
 
-		glActiveTexture(activeTextureUnit);
 		val->BindTexture();
+		
+	    glUniform1i(location, activeTextureUnit);
 	}
 
 	inline void SendUniform(GLenum activeTextureUnit)
 	{
-	    glUniform1i(location, activeTextureUnit);
+		glActiveTexture(GL_TEXTURE0 + activeTextureUnit);
 
-		glActiveTexture(activeTextureUnit);
 		val->BindTexture();
+		
+	    glUniform1i(location, activeTextureUnit);
 	}
 
 	inline SharedPtr<Texture> GetTexture()

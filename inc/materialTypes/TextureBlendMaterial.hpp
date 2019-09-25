@@ -1,16 +1,10 @@
 #ifndef H_TextureBlendMaterial
 #define H_TextureBlendMaterial
 #include "MaterialBase.hpp"
-#include "SharedPtr.hpp"
-#include "Texture.hpp"
-#include "Types.hpp"
 
 
 class TextureBlendMaterial : public MaterialBase
 {
-	float height;
-	float width;
-
 public:
 	/*
 	SharedPtr<Texture> texA;
@@ -28,6 +22,12 @@ public:
 	SharedPtr<Uniform<float, 1>> blendValue;
 
 
+
+	float height;
+	float width;
+	float f_opacity;
+	float f_blendValue;
+
 public:
 	TextureBlendMaterial(const char* texAPath, const char* texBPath);
 	~TextureBlendMaterial();
@@ -36,7 +36,8 @@ public:
 
 	virtual void Render();
 
-	void SetBlendValue(const GLfloat& blendValue);
+	void SetBlendValue(const GLfloat& val);
+	void SetOpacity(const GLfloat& val);
 };
 
 #endif
