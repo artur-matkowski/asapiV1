@@ -2,7 +2,7 @@
 #define H_BiStableButton
 #include "GameObject.hpp"
 #include "Event.hpp"
-
+/*
 class BiStableButtonClickedEventData: public EVENTDATABASE
 {
 public:
@@ -44,5 +44,5 @@ public:
 
 
 };
-
+*/
 #endif

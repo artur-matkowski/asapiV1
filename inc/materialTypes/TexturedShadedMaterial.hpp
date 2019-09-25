@@ -1,15 +1,16 @@
 #ifndef H_TexturedShadedMaterial
 #define H_TexturedShadedMaterial
 #include "MaterialBase.hpp"
-#include "SharedPtr.hpp"
-#include "Texture.hpp"
-#include "Types.hpp"
 
 
 class TexturedShadedMaterial : public MaterialBase
 {
-	SharedPtr<Texture> texA;
 	float blendValue = 1.0;
+
+	SharedPtr<Texture> texture;
+
+	SharedPtr<Uniform<Texture, 1>> tex;
+	SharedPtr<Uniform<float, 1>> blend;
 
 	float height;
 	float width;

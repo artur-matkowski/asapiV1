@@ -1,6 +1,6 @@
 #include "morph.hpp"
 #include "AdditionalMathFunctions.hpp"
-
+/*
 
 void Morph::SetMorph0(const Mesh & mesh)
 {
@@ -48,3 +48,4 @@ void Morph::DoMorph(float part)
 		target->UVs[i] = lerp(morph0.UVs[i], morph1.UVs[i], part);
 	}
 }
+*/

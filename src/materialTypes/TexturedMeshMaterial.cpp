@@ -2,7 +2,7 @@
 #include "GameObject.hpp"
 #include "OgleSystems.hpp"
 
-
+/*
 TexturedMeshMaterial::TexturedMeshMaterial(const char * assetPath, Mesh* _mesh)
 {
 	tex = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(assetPath);
@@ -60,3 +60,4 @@ void TexturedMeshMaterial::Render()
 	glDisable(GL_TEXTURE_2D);
 	
 }
+*/

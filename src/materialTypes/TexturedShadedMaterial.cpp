@@ -2,13 +2,18 @@
 #include "OgleSystems.hpp"
 
 TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
+	//:MaterialBase( )
 {
-	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured");
+	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured");
 
-	texA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
+	texture = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 
-	height = (float)texA->GetHeight();
-	width = (float)texA->GetWidth();
+	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
+	tex->SetUniform( texture, 0);
+	blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
+
+	height = (float)tex->GetTexture()->GetHeight();
+	width = (float)tex->GetTexture()->GetWidth();
 }
 TexturedShadedMaterial::~TexturedShadedMaterial()
 {
@@ -21,20 +26,26 @@ void TexturedShadedMaterial::SetBlendValue(const GLfloat& blendValue)
 
 void TexturedShadedMaterial::Render()
 {
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	
 	glLoadMatrixf((float*)modelView_matrix);
 
 	m_shaderProgram->UseShaderProgram();
 
 
-	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
+	//glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
+	blend->SetUniform(1.0f);
 
-
+/*
     GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
 
     glUniform1i(t1Location, 0);
 
 
 	texA->BindTexture();
+*/
+	tex->SetUniform( texture, 0);
 
 	glBegin(GL_QUADS);
 

@@ -5,6 +5,7 @@
 #include "Texture.hpp"
 #include "Mesh.hpp"
 
+/*
 class TexturedMeshMaterial : public MaterialBase
 {
 	SharedPtr<Texture> tex;
@@ -18,5 +19,5 @@ public:
 	virtual void Render();
 
 };
-
+*/
 #endif

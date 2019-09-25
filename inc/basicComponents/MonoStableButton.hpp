@@ -2,7 +2,7 @@
 #define H_MonoStableButton
 #include "GameObject.hpp"
 #include "Event.hpp"
-
+/*
 class MonoStableButtonClickedEventData: public EVENTDATABASE
 {
 public:
@@ -38,5 +38,5 @@ public:
 	void RegisterCallback(eventFunc func, void* target);
 	void UnregisterCallback(eventFunc func, void* target);
 };
-
+*/
 #endif

@@ -3,46 +3,54 @@
 
 TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* texBPath)
 {
+
 	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("TextureBlend");
+	m_shaderProgram->UseShaderProgram();
 
-	texA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
-	texB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
+	textureA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
+	textureB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
-	height = (float)texA->GetHeight();
-	width = (float)texA->GetWidth();
+	texA = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
+	texA->SetUniform( textureA, 0);
+
+	texB = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texB");
+	texB->SetUniform( textureB, 1);
+
+
+	opacity = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "opacity" );
+	blendValue = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
+
+
+	height = (float)texA->GetTexture()->GetHeight();
+	width = (float)texA->GetTexture()->GetWidth();
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {
 }
 
-void TextureBlendMaterial::SetBlendValue(const GLfloat& blendValue)
+void TextureBlendMaterial::SetBlendValue(const GLfloat& val)
 {
-	this->blendValue = blendValue;
+	f_blendValue = val;
+}
+
+void TextureBlendMaterial::SetOpacity(const GLfloat& val)
+{
+	f_opacity = val;
 }
 
 void TextureBlendMaterial::Render()
 {
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
 	glLoadMatrixf((float*)modelView_matrix);
 	
 	m_shaderProgram->UseShaderProgram();
 
-
-	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
-	glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "opacity"), this->m_opacity);
-
-
-    //GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
-    //GLuint t2Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB");
-
-    glUniform1i(glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA"), 0);
-    glUniform1i(glGetUniformLocation(m_shaderProgram->GetProgramID(), "texB"), 1);
-
-
-	glActiveTexture(GL_TEXTURE0);
-	texA->BindTexture();
-
-	glActiveTexture(GL_TEXTURE1);
-	texB->BindTexture();
+	texA->SetUniform( textureA, 0);
+	texB->SetUniform( textureB, 1);
+	blendValue->SetUniform(f_blendValue);
+	opacity->SetUniform(f_opacity);
 
 	glBegin(GL_QUADS);
 

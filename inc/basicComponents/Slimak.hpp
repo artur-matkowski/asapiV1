@@ -18,7 +18,7 @@ protected:
 
 	mutex mut;
 
-	ShadedMaterial* slimakMat;
+	SlimakMaterial* slimakMat;
 public:
 	ComponentType ComponentTypeID()
 	{
