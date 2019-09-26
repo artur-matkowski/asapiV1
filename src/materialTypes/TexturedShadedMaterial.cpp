@@ -5,6 +5,7 @@ TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
 	//:MaterialBase( )
 {
 	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured");
+	m_shaderProgram->UseShaderProgram();
 
 	texture = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 
@@ -19,9 +20,9 @@ TexturedShadedMaterial::~TexturedShadedMaterial()
 {
 }
 
-void TexturedShadedMaterial::SetBlendValue(const GLfloat& blendValue)
+void TexturedShadedMaterial::SetBlendValue(const float& blendValue)
 {
-	this->blendValue = blendValue;
+	f_blendValue = blendValue;
 }
 
 void TexturedShadedMaterial::Render()
@@ -33,18 +34,7 @@ void TexturedShadedMaterial::Render()
 
 	m_shaderProgram->UseShaderProgram();
 
-
-	//glUniform1f(glGetUniformLocation(m_shaderProgram->GetProgramID(), "blendValue"), this->blendValue);
-	blend->SetUniform(1.0f);
-
-/*
-    GLuint t1Location = glGetUniformLocation(m_shaderProgram->GetProgramID(), "texA");
-
-    glUniform1i(t1Location, 0);
-
-
-	texA->BindTexture();
-*/
+	blend->SetUniform(f_blendValue);
 	tex->SetUniform( texture, 0);
 
 	glBegin(GL_QUADS);
@@ -94,5 +84,5 @@ float TexturedShadedMaterial::GetWidth()
 
 float& TexturedShadedMaterial::GetBlendValueReference()
 {
-	return blendValue;
+	return f_blendValue;
 }

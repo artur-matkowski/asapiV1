@@ -4,6 +4,7 @@
 SlimakMaterial::SlimakMaterial()
 {
 	m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("slimak");
+	m_shaderProgram->UseShaderProgram();
 
 	color = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Vector3f, 1>(m_shaderProgram->GetProgramID(), "color" );
 	state = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "state" );

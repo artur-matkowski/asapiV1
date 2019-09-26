@@ -30,7 +30,7 @@ public:
 	{
 		pair<GLuint, string> keyPair(shaderID, uniformname.c_str());
 
-		LOG_DEBUG("Obtaining Uniform name:%s programID:%d   key:%d-%s", uniformname.c_str(), shaderID, keyPair.first, keyPair.second.c_str());
+		//LOG_DEBUG("Obtaining Uniform name:%s programID:%d   key:%d-%s", uniformname.c_str(), shaderID, keyPair.first, keyPair.second.c_str());
 		map<pair<GLuint, string>, SharedPtr<UniformBase>>::iterator it;
 		it = shaderID_uniformname2ShaderUniformMap.find(keyPair);
 
@@ -40,7 +40,7 @@ public:
 			shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(keyPair, new Uniform<T, size>(shaderID, string(uniformname))));
 		}
 
-		LOG_DEBUG("Returning obtained uniform addres:%d", (long int)&(*shaderID_uniformname2ShaderUniformMap[keyPair]));
+		//LOG_DEBUG("Returning obtained uniform addres:%d", (long int)&(*shaderID_uniformname2ShaderUniformMap[keyPair]));
 
 		return shaderID_uniformname2ShaderUniformMap[keyPair];
 	}

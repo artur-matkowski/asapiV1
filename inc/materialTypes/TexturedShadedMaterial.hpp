@@ -5,7 +5,7 @@
 
 class TexturedShadedMaterial : public MaterialBase
 {
-	float blendValue = 1.0;
+	float f_blendValue = 1.0f;
 
 	SharedPtr<Texture> texture;
 
@@ -24,7 +24,7 @@ public:
 
 	virtual void Render();
 
-	void SetBlendValue(const GLfloat& blendValue);
+	void SetBlendValue(const float& blendValue);
 
 	void SetHeight(float height);
 	void SetWidth(float width);

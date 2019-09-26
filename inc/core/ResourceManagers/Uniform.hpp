@@ -2,13 +2,17 @@
 #define H_ShaderUniformBase
 #include <string>
 #include <string.h>
+#include <math.h>
 #include "OpenGL.hpp"
 #include "SharedPtr.hpp"
 #include "Texture.hpp"
-
+#include "Types.hpp"
 #include "LOG.hpp"
 
+
 using std::string;
+
+#define PRECISION 0.0001f
 
 class UniformBase
 {
@@ -19,19 +23,65 @@ public:
 	~UniformBase(){};
 };
 
+
 template<typename T, int size>
 class Uniform: public UniformBase
 {
 	T val[size];
 	GLint location;
 
-public:
-	Uniform(GLuint _shaderProgramID, const string& _name);
-	~Uniform();
 
-	void SetUniform(const T& value, int arreyPosition = 0);
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name)
+		:UniformBase(_shaderProgramID, _name)
+	{
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+	}
+	~Uniform(){};
+
+
+	inline void SetUniform(const T& value, int arreyPosition)
+	{
+		LOG_ERROR("No valid glUniform overload for specified types", 0);
+	};
+	inline void SetUniform(const T& value)
+	{
+		LOG_ERROR("No valid glUniform overload for specified types", 0);
+	};
 };
 
+template<> inline void Uniform<float, 1>::SetUniform(const float& value)
+{
+    if( fabs(val[0]-value) > PRECISION )
+	{
+		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
+		val[0] = value;
+		glUniform1f(location, this->val[0]);
+	}
+};
+
+template<> inline void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value)
+{
+	if( glm::distance( val[0], value) > PRECISION )
+	{
+		//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
+		val[0] = value;
+		glUniform3fv(location, 1, (float*)this->val);
+	}
+}
+
+template<> inline void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value)
+{
+	if( glm::distance( val[0], value) > PRECISION )
+	{
+		//LOG_DEBUG("UPDATING Uniform Vector2f", 0);
+		val[0] = value;
+		glUniform2fv(location, 1, (float*)this->val);
+	}
+}
 
 template<>
 class Uniform<Texture, 1>: public UniformBase
@@ -41,16 +91,14 @@ class Uniform<Texture, 1>: public UniformBase
 
 public:
 	Uniform(GLuint _shaderProgramID, const string& _name)
-		:UniformBase(_shaderProgramID, _name)
+	:UniformBase(_shaderProgramID, _name)
 	{
 		m_shaderProgram = _shaderProgramID;
 		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
-		LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
-	~Uniform()
-	{
-	}
+	~Uniform(){};
 
 	inline void SetUniform(const SharedPtr<Texture>& value, GLenum activeTextureUnit)
 	{

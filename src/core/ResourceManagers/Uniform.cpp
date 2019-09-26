@@ -1,62 +1,44 @@
 #include "Uniform.hpp"
-#include "LOG.hpp"
-#include "Types.hpp"
 #include <stdio.h>
 #include <string.h>
 
-template<typename T, int size>
-Uniform<T, size>::Uniform(GLuint _shaderProgramID, const string& _name)
+
+template<>
+Uniform<float , 1>::Uniform(GLuint _shaderProgramID, const string& _name)
 	:UniformBase(_shaderProgramID, _name)
 {
 	m_shaderProgram = _shaderProgramID;
 	glUseProgram(m_shaderProgram);
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
-	LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+
+	val[0] = 1.0f;
+	glUniform1f(location, this->val[0]);
+	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
 
-template<typename T, int size>
-Uniform<T, size>::~Uniform()
-{
-}
 
-template<typename T, int size>
-void Uniform<T, size>::SetUniform(const T& value, int arreyPosition)
+template<>
+Uniform<Vector3f , 1>::Uniform(GLuint _shaderProgramID, const string& _name)
+	:UniformBase(_shaderProgramID, _name)
 {
-	LOG_WARNING("No valid glUniform overload for specified types", 0);
+	m_shaderProgram = _shaderProgramID;
+	glUseProgram(m_shaderProgram);
+	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+
+	val[0] = Vector3f(1.0f, 0.0f, 0.0f);
+	glUniform3fv(location, 1, (float*)this->val);
+	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
 
 template<>
-void Uniform<float, 1>::SetUniform(const float& value, int arreyPosition)
+Uniform<Vector2f , 1>::Uniform(GLuint _shaderProgramID, const string& _name)
+	:UniformBase(_shaderProgramID, _name)
 {
-	//if(val[0] != value)
-	{
-		glUseProgram(m_shaderProgram);
-		val[0] = value;
-		glUniform1f(location, this->val[0]);
-	}
-}
-template<>
-void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value, int arreyPosition)
-{
-	//if(val[0] != value)
-	{
-		glUseProgram(m_shaderProgram);
-		val[0] = value;
-		glUniform3fv(location, 1, (float*)this->val);
-	}
-}
-template<>
-void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value, int arreyPosition)
-{
-	//if(val[0] != value)
-	{
-		glUseProgram(m_shaderProgram);
-		val[0] = value;
-		glUniform2fv(location, 1, (float*)this->val);
-	}
-}
+	m_shaderProgram = _shaderProgramID;
+	glUseProgram(m_shaderProgram);
+	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 
-template class Uniform<float, 1>;
-template class Uniform<Vector3f, 1>;
-template class Uniform<Vector2f, 1>;
-template class Uniform<Texture, 1>;
+	val[0] = Vector2f(0.0f, 0.0f);
+	glUniform2fv(location, 1, (float*)this->val);
+	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+}
