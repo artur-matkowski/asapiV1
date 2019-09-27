@@ -7,9 +7,8 @@
 #include <unistd.h>
 #include <libgen.h>
 
+
 #include "SharedPtr.hpp"
-
-
 #include "OGLE.hpp"
 
 using namespace std;
@@ -139,6 +138,7 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 int main(int argc, char** argv) {
 
 	OGLESYSTEMS::init(argc, argv, 1024, 600, "OGLE by Artur Matkowski");
+	OGLESYSTEMS::ProvideProfilingOptions("<IP_REDACTED>", 9000);
 
 
 	Text* textMat;

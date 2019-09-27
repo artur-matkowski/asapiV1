@@ -8,7 +8,7 @@
 #include "Texture.hpp"
 #include "Types.hpp"
 #include "LOG.hpp"
-
+#include "Profiler.hpp"
 
 using std::string;
 
@@ -57,6 +57,7 @@ template<> inline void Uniform<float, 1>::SetUniform(const float& value)
 {
     if( fabs(val[0]-value) > PRECISION )
 	{
+		UNIFORMUPDATE();
 		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
 		val[0] = value;
 		glUniform1f(location, this->val[0]);
@@ -67,6 +68,7 @@ template<> inline void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value)
 {
 	if( glm::distance( val[0], value) > PRECISION )
 	{
+		UNIFORMUPDATE();
 		//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
 		val[0] = value;
 		glUniform3fv(location, 1, (float*)this->val);
@@ -77,6 +79,7 @@ template<> inline void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value)
 {
 	if( glm::distance( val[0], value) > PRECISION )
 	{
+		UNIFORMUPDATE();
 		//LOG_DEBUG("UPDATING Uniform Vector2f", 0);
 		val[0] = value;
 		glUniform2fv(location, 1, (float*)this->val);
@@ -109,6 +112,8 @@ public:
 		val->BindTexture();
 		
 	    glUniform1i(location, activeTextureUnit);
+
+	    TEXTURESWITCH();
 	}
 
 	inline void SendUniform(GLenum activeTextureUnit)
@@ -118,6 +123,8 @@ public:
 		val->BindTexture();
 		
 	    glUniform1i(location, activeTextureUnit);
+	    
+	    TEXTURESWITCH();
 	}
 
 	inline SharedPtr<Texture> GetTexture()

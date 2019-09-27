@@ -112,6 +112,9 @@ void OGLESYSTEMS::update(int value) {
 
 	glutPostRedisplay(); 
 	glutTimerFunc(value, update, value);
+
+	FRAMEMS(dTime);
+    COMPILEPROFILEDATA(OGLESYSTEMS::getobj().IP, OGLESYSTEMS::getobj().port);
 }
 
 //Called when the window is resized
@@ -172,7 +175,6 @@ EventMap<int> OGLESYSTEMS::EventSystem;
 vector<ComponentBase*> OGLESYSTEMS::UpdatableComponents;
 vector<ComponentBase*> OGLESYSTEMS::AwakableComponents;
 
-OGLESYSTEMS::DEBUGINFO OGLESYSTEMS::DebugInfo;
 ResourceManagerSystem OGLESYSTEMS::resourceManagerSystem;
 OGLESYSTEMS::OGLESYSTEMS()
 	:root3D("root3D")
@@ -292,4 +294,10 @@ string OGLESYSTEMS::getPathToExeFolder()
 string OGLESYSTEMS::getPathToAssetFolder()
 {
 	return OGLESYSTEMS::getobj().pathToAssetFolder;
+}
+
+void OGLESYSTEMS::ProvideProfilingOptions(const char* IP, const int port)
+{
+	OGLESYSTEMS::getobj().port = port;
+	strcpy(OGLESYSTEMS::getobj().IP, IP);
 }
