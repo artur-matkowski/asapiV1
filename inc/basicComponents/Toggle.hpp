@@ -1,7 +1,6 @@
 #ifndef H_TOGGLE
 #define H_TOGGLE
 #include "GameObject.hpp"
-#include "morph.hpp"
 #include "Event.hpp"
 #include "TextureBlendMaterial.hpp"
 #include <mutex>

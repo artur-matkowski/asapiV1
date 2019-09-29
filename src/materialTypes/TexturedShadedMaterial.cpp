@@ -4,7 +4,7 @@
 TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
 	//:MaterialBase( )
 {
-	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured");
+	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured2");
 	m_shaderProgram->UseShaderProgram();
 
 	texture = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
@@ -15,6 +15,33 @@ TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
 
 	height = (float)tex->GetTexture()->GetHeight();
 	width = (float)tex->GetTexture()->GetWidth();
+
+
+	float vertices[] = {
+	     0.0f,  0.0f, 0.0f, 0.0f, 1.0f,
+	     width, 0.0f, 0.0f, 1.0f, 1.0f,
+	     width, height, 0.0f, 1.0f, 0.0f,
+	     0.0f, height, 0.0f, 0.0f, 0.0f
+	};
+
+
+    glGenVertexArrays(1, &VAO);
+	glGenBuffers(1, &VBO);
+	glBindVertexArray(VAO);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO); 
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
+	// texture coord attribute
+ 	auto texCoord0Loc = glGetAttribLocation(m_shaderProgram->GetProgramID(), "InTexCoord0");
+			//LOG_DEBUG("uniform location shader:%d uniform loc:%d", _shaderProgramID, texCoord0Loc);
+    glVertexAttribPointer(texCoord0Loc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+    //glTexCoordPointer(2, GL_FLOAT, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(texCoord0Loc);
+
+	glBindBuffer(GL_ARRAY_BUFFER, 0); 
+	glBindVertexArray(0); 
 }
 TexturedShadedMaterial::~TexturedShadedMaterial()
 {
@@ -36,7 +63,7 @@ void TexturedShadedMaterial::Render()
 
 	blend->SetUniform(f_blendValue);
 	tex->SetUniform( texture, 0);
-
+/*
 	glBegin(GL_QUADS);
 
 	glNormal3f(0.0, 0.0, 1.0);
@@ -55,7 +82,9 @@ void TexturedShadedMaterial::Render()
 
 
 	glEnd();
-
+*/
+	glBindVertexArray(VAO);
+    glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
 
 	glDisable(GL_BLEND);
 

@@ -144,20 +144,27 @@ int main(int argc, char** argv) {
 	Text* textMat;
 
 	GameObject* RefBG = new GameObject("background");
-	RefBG->AddComponent(new TexturedShadedMaterial("background.png"));
+	RefBG->AddComponent(new TexturedShadedMaterial("toggleB.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
 
 
 	GameObject* periferalMenu = new GameObject("periferalMenu");
 	OGLESYSTEMS::pushNodeTo2DHierarchy(periferalMenu);
 
-	SetupPeriferalMenu(periferalMenu);
+	//SetupPeriferalMenu(periferalMenu);
 
 ///////////////////////////
 	
+/*
+	GameObject* TextV2Test = new GameObject("TextV2Test");
+	TextV2Test->GetTransformation().Move2DBy(Vector2f(512.0f, 300.0f));
+	TextV2* textMat2 = new TextV2();
+	textMat2->setFont("Lato-Regular.ttf", 20);
+	textMat2->setText_ThSafe("test -eęaą-");
+	TextV2Test->AddComponent(textMat2);
+	OGLESYSTEMS::pushNodeTo2DHierarchy(TextV2Test);
 
-
-
+/*
 	GameObject* TempCO = new GameObject("TempCO");
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
 	textMat = new Text();
@@ -202,7 +209,7 @@ int main(int argc, char** argv) {
 	SlimakPieca->AddComponent(new Slimak(-0.2));
 	SlimakPieca->GetTransformation().Move2DBy(Vector2f(780.0f, 350.0f));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(SlimakPieca);
-
+*/
 
 
 	OGLESYSTEMS::EventSystem.RegisterCallback(KEYBORDEVENT, OnKeyboardDown, 0);

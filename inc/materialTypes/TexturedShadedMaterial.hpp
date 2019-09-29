@@ -16,6 +16,8 @@ class TexturedShadedMaterial : public MaterialBase
 	float width;
 
 
+	unsigned int VBO, VAO;
+
 public:
 	TexturedShadedMaterial(const char* texAPath);
 	~TexturedShadedMaterial();

@@ -38,6 +38,10 @@ public:
 		m_shaderProgram = _shaderProgramID;
 		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			LOG_ERROR("Can not determine uniform location shader:%d uniform name:%s", _shaderProgramID, _name.c_str());
+		}		
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform(){};
@@ -99,6 +103,10 @@ public:
 		m_shaderProgram = _shaderProgramID;
 		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			LOG_ERROR("Can not determine uniform location shader:%d uniform name:%s", _shaderProgramID, _name.c_str());
+		}
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform(){};
