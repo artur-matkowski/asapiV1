@@ -184,10 +184,54 @@
 	"buffers":
 	[
 		{
-			"file": "src/core/ResourceManagerSystem.cpp",
+			"file": "main.cpp",
 			"settings":
 			{
-				"buffer_size": 1653,
+				"buffer_size": 6850,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/Transformation.cpp",
+			"settings":
+			{
+				"buffer_size": 2663,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/materialTypes/TexturedShadedMaterial.hpp",
+			"settings":
+			{
+				"buffer_size": 686,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/materialTypes/TexturedShadedMaterial.cpp",
+			"settings":
+			{
+				"buffer_size": 2414,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "inc/core/ResourceManagers/Uniform.hpp",
+			"settings":
+			{
+				"buffer_size": 3360,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/ResourceManagers/Texture.cpp",
+			"settings":
+			{
+				"buffer_size": 1248,
 				"line_ending": "Unix"
 			}
 		},
@@ -195,53 +239,17 @@
 			"file": "inc/materialTypes/TextMaterialV2.hpp",
 			"settings":
 			{
-				"buffer_size": 1252,
+				"buffer_size": 1875,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#include \"TextMaterialV2.hpp\"\n#include \"OgleSystems.hpp\"\n\n//FreeType Headers\n#include <ft2build.h>\n#include <freetype.h>\n#include <ftglyph.h>\n#include <ftoutln.h>\n#include <fttrigon.h>\n\n#include <stdarg.h> \n\n\n/// Holds all state information relevant to a character as loaded using FreeType\nstruct Character {\n    GLuint TextureID;   // ID handle of the glyph texture\n    glm::ivec2 Size;    // Size of glyph\n    glm::ivec2 Bearing;  // Offset from baseline to left/top of glyph\n    GLuint Advance;    // Horizontal offset to advance to next glyph\n};\n\nstd::map<GLchar, Character> Characters;\nGLuint VAO, VBO;\n\n\n\n\nvoid TextV2::setFont(const char * path, int size)\n{\n\tour_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);\n}\nvoid TextV2::setText_ThSafe(const char * fmt, ...)\n{\n\tm_shader = OGLESYSTEMS::resourceManagerSystem.ObtainShader(\"text\");\n\n\t\n    // FreeType\n    FT_Library ft;\n    // All functions return a value different than 0 whenever an error occurred\n    if (FT_Init_FreeType(&ft))\n        std::cout << \"ERROR::FREETYPE: Could not init FreeType Library\" << std::endl;\n\n    // Load font as face\n    FT_Face face;\n    if (FT_New_Face(ft, (OGLESYSTEMS::getPathToAssetFolder() + \"/assets/Fonts/Lato-Regular.ttf\").c_str(), 0, &face))\n        std::cout << \"ERROR::FREETYPE: Failed to load font\" << std::endl;\n\n    // Set size to load glyphs as\n    FT_Set_Pixel_Sizes(face, 0, 48);\n\n    // Disable byte-alignment restriction\n    glPixelStorei(GL_UNPACK_ALIGNMENT, 1); \n\n    // Load first 128 characters of ASCII set\n    for (GLubyte c = 0; c < 128; c++)\n    {\n        // Load character glyph \n        if (FT_Load_Char(face, c, FT_LOAD_RENDER))\n        {\n            std::cout << \"ERROR::FREETYTPE: Failed to load Glyph\" << std::endl;\n            continue;\n        }\n        // Generate texture\n        GLuint texture;\n        glGenTextures(1, &texture);\n        glBindTexture(GL_TEXTURE_2D, texture);\n        glTexImage2D(\n            GL_TEXTURE_2D,\n            0,\n            GL_RED,\n            face->glyph->bitmap.width,\n            face->glyph->bitmap.rows,\n            0,\n            GL_RED,\n            GL_UNSIGNED_BYTE,\n            face->glyph->bitmap.buffer\n        );\n        // Set texture options\n        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);\n        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);\n        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);\n        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);\n        // Now store character for later use\n        Character character = {\n            texture,\n            glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),\n            glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),\n            face->glyph->advance.x\n        };\n        Characters.insert(std::pair<GLchar, Character>(c, character));\n    }\n    glBindTexture(GL_TEXTURE_2D, 0);\n    // Destroy FreeType once we're finished\n    FT_Done_Face(face);\n    FT_Done_FreeType(ft);\n\n    \n    // Configure VAO/VBO for texture quads\n    glGenVertexArrays(1, &VAO);\n    glGenBuffers(1, &VBO);\n    glBindVertexArray(VAO);\n    glBindBuffer(GL_ARRAY_BUFFER, VBO);\n    glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * 6 * 5, NULL, GL_DYNAMIC_DRAW);\n    glEnableVertexAttribArray(0);\n    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(GLfloat), 0);\n    glBindBuffer(GL_ARRAY_BUFFER, 0);\n    glBindVertexArray(0);\n\n}\n\n\nvoid TextV2::OnAwake()\n{\n\n\tcachedOffset = offset;\n\n\t//LOG_DEBUG(\"TEXT_MATERIAL OnAwake: %f %s\", textWidthPx, go->getName().c_str());\n}\n\n\nvoid RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y, GLfloat scale, glm::vec3 color)\n{\n    // Activate corresponding render state\t\n    glUniform3f(glGetUniformLocation(shaderId, \"textColor\"), color.x, color.y, color.z);\n    glActiveTexture(GL_TEXTURE0);\n    glBindVertexArray(VAO);\n\n    // Iterate through all characters\n    std::string::const_iterator c;\n    for (c = text.begin(); c != text.end(); c++) \n    {\n        Character ch = Characters[*c];\n\n        GLfloat xpos = x + ch.Bearing.x * scale;\n        GLfloat ypos = y - (ch.Size.y - ch.Bearing.y) * scale;\n\n        GLfloat w = ch.Size.x * scale;\n        GLfloat h = ch.Size.y * scale;\n        // Update VBO for each character\n        GLfloat vertices[6][5] = {\n            { xpos,     ypos + h,   0.0, 0.0, 0.0 },            \n            { xpos,     ypos,       0.0, 0.0, 1.0 },\n            { xpos + w, ypos,       0.0, 1.0, 1.0 },\n\n            { xpos,     ypos + h,   0.0, 0.0, 0.0 },\n            { xpos + w, ypos,       0.0, 1.0, 1.0 },\n            { xpos + w, ypos + h,   0.0, 1.0, 0.0 }           \n        };\n        // Render glyph texture over quad\n        glBindTexture(GL_TEXTURE_2D, ch.TextureID);\n        // Update content of VBO memory\n        glBindBuffer(GL_ARRAY_BUFFER, VBO);\n        glBufferSubData(GL_ARRAY_BUFFER, 0, sizeof(vertices), vertices); // Be sure to use glBufferSubData and not glBufferData\n\n        glBindBuffer(GL_ARRAY_BUFFER, 0);\n        // Render quad\n        glDrawArrays(GL_TRIANGLES, 0, 6);\n        // Now advance cursors for next glyph (note that advance is number of 1/64 pixels)\n        x += (ch.Advance >> 6) * scale; // Bitshift by 6 to get value in pixels (2^6 = 64 (divide amount of 1/64th pixels by 64 to get amount of pixels))\n    }\n    glBindVertexArray(0);\n    glBindTexture(GL_TEXTURE_2D, 0);\n}\n\nvoid TextV2::Render()\n{\n\tm_shader->UseShaderProgram();\n    \n    RenderText(m_shader->GetProgramID(), \"This is sample text\", 25.0f, 25.0f, 1.0f, glm::vec3(0.5, 0.8f, 0.2f));\n    RenderText(m_shader->GetProgramID(), \"(C) LearnOpenGL.com\", 540.0f, 570.0f, 0.5f, glm::vec3(0.3, 0.7f, 0.9f));\n};\n\n\nvoid TextV2::SetBlendValue(float blend)\n{\n\tf_blendValue = blend;\n}\n",
 			"file": "src/materialTypes/TextMaterialV2.cpp",
-			"file_size": 5795,
-			"file_write_time": 132141664965099487,
 			"settings":
 			{
-				"buffer_size": 5795,
+				"buffer_size": 7028,
 				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "assets/Shaders/text.frag.glsl",
-			"settings":
-			{
-				"buffer_size": 205,
-				"encoding": "UTF-8",
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "assets/Shaders/text.vert.glsl",
-			"settings":
-			{
-				"buffer_size": 112,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "assets/Shaders/TextureBlend.frag.glsl",
-			"settings":
-			{
-				"buffer_size": 298,
-				"line_ending": "Unix"
-			}
-		},
-		{
-			"file": "src/materialTypes/SlimakMaterial.cpp",
-			"settings":
-			{
-				"buffer_size": 1417,
 				"line_ending": "Unix"
 			}
 		},
@@ -254,10 +262,38 @@
 			}
 		},
 		{
-			"file": "src/core/ResourceManagers/FontData.cpp",
+			"file": "inc/core/ResourceManagers/Font.hpp",
 			"settings":
 			{
-				"buffer_size": 10050,
+				"buffer_size": 0,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/core/ResourceManagers/Font.cpp",
+			"settings":
+			{
+				"buffer_size": 0,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "assets/Shaders/text.frag.glsl",
+			"settings":
+			{
+				"buffer_size": 223,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "assets/Shaders/text.vert.glsl",
+			"settings":
+			{
+				"buffer_size": 249,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		}
@@ -316,38 +352,50 @@
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes"
 	],
 	"file_history":
 	[
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.frag.glsl",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.vert.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/Textured2.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/Textured2.vert.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Uniform.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/Textured.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/Textured.vert.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagerSystem.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterialV2.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterialV2.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontData.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/FontData.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/SlimakMaterial.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/TextureBlend.frag.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.vert.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.vert.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/main.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents/Toggle.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterial.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Uniform.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/TexturingSystem.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/TexturingSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Uniform.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/SlimakMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TexturedShadedMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/Profiler.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/Profiler.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagerSystem.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagerSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextureBlendMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextureBlendMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Texture.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/TextureBlend.frag.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/SlimakMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/OGLE.hpp",
@@ -441,15 +489,7 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/TextureBlendMaterial.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Toggle.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Slider.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TextureBlendMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/TexturedMeshMaterial.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/ShadedMaterial.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/Utilities/Uniform.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/Utilities/Uniform.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/main.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TexturedShadedMaterial.hpp"
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/materialTypes/TextureBlendMaterial.hpp"
 	],
 	"find":
 	{
@@ -533,24 +573,82 @@
 	"groups":
 	[
 		{
-			"selected": 2,
+			"selected": 9,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "src/core/ResourceManagerSystem.cpp",
+					"file": "main.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1653,
+						"buffer_size": 6850,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								312,
-								312
+								5555,
+								5555
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 2565.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 6,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "src/core/Transformation.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2663,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								820,
+								820
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 1083.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 12,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "inc/materialTypes/TexturedShadedMaterial.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 686,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								177,
+								177
 							]
 						],
 						"settings":
@@ -566,20 +664,20 @@
 					"type": "text"
 				},
 				{
-					"buffer": 1,
-					"file": "inc/materialTypes/TextMaterialV2.hpp",
+					"buffer": 3,
+					"file": "src/materialTypes/TexturedShadedMaterial.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1252,
+						"buffer_size": 2414,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								355,
-								355
+								844,
+								844
 							]
 						],
 						"settings":
@@ -591,24 +689,24 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 8,
 					"type": "text"
 				},
 				{
-					"buffer": 2,
-					"file": "src/materialTypes/TextMaterialV2.cpp",
+					"buffer": 4,
+					"file": "inc/core/ResourceManagers/Uniform.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 5795,
+						"buffer_size": 3360,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								3360,
-								3360
+								475,
+								475
 							]
 						],
 						"settings":
@@ -617,32 +715,119 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 1533.0,
+						"translation.y": 34.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 0,
+					"stack_index": 11,
 					"type": "text"
 				},
 				{
-					"buffer": 3,
-					"file": "assets/Shaders/text.frag.glsl",
+					"buffer": 5,
+					"file": "src/core/ResourceManagers/Texture.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 205,
+						"buffer_size": 1248,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								140,
-								140
+								902,
+								902
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 9,
+					"type": "text"
+				},
+				{
+					"buffer": 6,
+					"file": "inc/materialTypes/TextMaterialV2.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1875,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								713,
+								713
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 741.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				},
+				{
+					"buffer": 7,
+					"file": "src/materialTypes/TextMaterialV2.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 7028,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1051,
+								1051
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 8,
+					"file": "inc/core/ResourceManagers/FontData.hpp",
+					"semi_transient": true,
+					"settings":
+					{
+						"buffer_size": 584,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								575,
+								575
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
@@ -652,12 +837,12 @@
 					"type": "text"
 				},
 				{
-					"buffer": 4,
-					"file": "assets/Shaders/text.vert.glsl",
+					"buffer": 9,
+					"file": "inc/core/ResourceManagers/Font.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 112,
+						"buffer_size": 0,
 						"regions":
 						{
 						},
@@ -670,87 +855,30 @@
 						],
 						"settings":
 						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
+							"syntax": "Packages/C++/C++.sublime-syntax"
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 0,
 					"type": "text"
 				},
 				{
-					"buffer": 5,
-					"file": "assets/Shaders/TextureBlend.frag.glsl",
+					"buffer": 10,
+					"file": "src/core/ResourceManagers/Font.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 298,
+						"buffer_size": 0,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								162,
-								162
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 4,
-					"type": "text"
-				},
-				{
-					"buffer": 6,
-					"file": "src/materialTypes/SlimakMaterial.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 1417,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								316,
-								316
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
-						},
-						"translation.x": 0.0,
-						"translation.y": 0.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 6,
-					"type": "text"
-				},
-				{
-					"buffer": 7,
-					"file": "inc/core/ResourceManagers/FontData.hpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 584,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								216,
-								216
+								0,
+								0
 							]
 						],
 						"settings":
@@ -761,30 +889,57 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 8,
+					"stack_index": 1,
 					"type": "text"
 				},
 				{
-					"buffer": 8,
-					"file": "src/core/ResourceManagers/FontData.cpp",
+					"buffer": 11,
+					"file": "assets/Shaders/text.frag.glsl",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 10050,
+						"buffer_size": 223,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								4818,
-								4818
+								144,
+								144
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"translate_tabs_to_spaces": false
+							"syntax": "Packages/Text/Plain text.tmLanguage"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 10,
+					"type": "text"
+				},
+				{
+					"buffer": 12,
+					"file": "assets/Shaders/text.vert.glsl",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 249,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								194,
+								194
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/Text/Plain text.tmLanguage"
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,

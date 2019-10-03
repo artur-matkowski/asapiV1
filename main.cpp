@@ -155,25 +155,25 @@ int main(int argc, char** argv) {
 
 ///////////////////////////
 	
-/*
+
 	GameObject* TextV2Test = new GameObject("TextV2Test");
-	TextV2Test->GetTransformation().Move2DBy(Vector2f(512.0f, 300.0f));
+	TextV2Test->GetTransformation().Move2DBy(Vector2f(0.0f, 100.0f));
 	TextV2* textMat2 = new TextV2();
 	textMat2->setFont("Lato-Regular.ttf", 20);
-	textMat2->setText_ThSafe("test -eęaą-");
+	textMat2->setText_ThSafe("T");
 	TextV2Test->AddComponent(textMat2);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextV2Test);
 
-/*
+
 	GameObject* TempCO = new GameObject("TempCO");
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
 	textMat = new Text();
 	textMat->setFont("Lato-Regular.ttf", 20);
-	textMat->setText_ThSafe("68C");
+	textMat->setText_ThSafe("Tyra");
 	TempCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempCO);
 
-
+/*
 
 	GameObject* TempPow = new GameObject("TempPow");
 	TempPow->GetTransformation().Move2DBy(Vector2f(470.0f, 386.0f));

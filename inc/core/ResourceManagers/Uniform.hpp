@@ -18,9 +18,15 @@ class UniformBase
 {
 protected:
 	GLuint m_shaderProgram;
+	GLint location;
 public:
 	UniformBase(GLuint _shaderProgramID, const string& _name){};
 	~UniformBase(){};
+
+	GLint GetLocation()
+	{
+		return location;
+	}
 };
 
 
@@ -28,7 +34,6 @@ template<typename T, int size>
 class Uniform: public UniformBase
 {
 	T val[size];
-	GLint location;
 
 
 public:
@@ -94,7 +99,6 @@ template<>
 class Uniform<Texture, 1>: public UniformBase
 {
 	SharedPtr<Texture> val;
-	GLint location;
 
 public:
 	Uniform(GLuint _shaderProgramID, const string& _name)
