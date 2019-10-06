@@ -3,6 +3,7 @@
 #include <mutex>
 #include "MaterialBase.hpp"
 #include "FontData.hpp"
+#include "FontStyle.hpp"
 //Using the STL exception library increases the
 //chances that someone else using our code will corretly
 //catch any exceptions that we throw.
@@ -11,14 +12,6 @@
 
 using std::mutex;
 
-/// Holds all state information relevant to a character as loaded using FreeType
-struct Character2 {
-    GLuint TextureID;   // ID handle of the glyph texture
-    glm::ivec2 Size;    // Size of glyph
-    glm::ivec2 Bearing;  // Offset from baseline to left/top of glyph
-    GLuint Advance;    // Horizontal offset to advance to next glyph
-	GLuint VAO, VBO;
-};
 
 class TextV2 : public MaterialBase
 {
@@ -31,7 +24,9 @@ class TextV2 : public MaterialBase
 	SharedPtr<Uniform<float, 16>> og_ProjectionMatrix;
 
 
-	std::map<GLchar, Character2> Characters;
+	std::map<GLchar, Character> Characters;
+
+	FontStyle* style = 0;
 protected:
 	Vector3f 				color;
 

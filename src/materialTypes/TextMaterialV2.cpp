@@ -16,6 +16,8 @@
 void TextV2::setFont(const char * path, int size)
 {
 	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
+
+    style = new FontStyle( (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str() , 20);
 }
 void TextV2::setText_ThSafe(const char * fmt, ...)
 {
@@ -118,14 +120,14 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
 
 
         // Now store character for later use
-        Character2 character = {
+        Character character = {
             texture,
             glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
             glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
             face->glyph->advance.x >> 6,
             VAO, VBO
         };
-        Characters.insert(std::pair<GLchar, Character2>(c, character));
+        Characters.insert(std::pair<GLchar, Character>(c, character));
     }
     // Destroy FreeType once we're finished
     FT_Done_Face(face);
@@ -167,7 +169,7 @@ void TextV2::RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y,
     std::string::const_iterator c;
     for (c = text.begin(); c != text.end(); c++) 
     {
-        Character2 ch = Characters[*c];
+        Character ch = style->Characters[*c];
 
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

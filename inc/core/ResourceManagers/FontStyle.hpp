@@ -15,16 +15,12 @@ struct Character {
 
 class FontStyle
 {
+public:
 	SharedPtr<Texture> texture;
-
-	SharedPtr<Uniform<Texture, 1>> tex;
-	SharedPtr<Uniform<float, 1>> blend;
-	SharedPtr<Uniform<float, 1>> OffsetX;
 
 
 	std::map<GLchar, Character> Characters;
 
-public:
 	FontStyle(const string& path, int size);
 
 	Character* ObtainCharacterData(GLchar);
