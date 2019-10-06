@@ -10,6 +10,22 @@
 #include "LOG.hpp"
 #include "Profiler.hpp"
 
+
+#define POSITION_UNIFORM_NAME				"og_Position"
+#define POSITION_UNIFORM_LOCATION			0
+
+#define TEXCOORD0_UNIFORM_NAME				"og_TexCoord0"
+#define TEXCOORD0_UNIFORM_LOCATION			1
+
+#define MODELVIEWMATRIX_UNIFORM_NAME		"og_ModelViewMatrix"
+#define MODELVIEWMATRIX_UNIFORM_LOCATION	2
+
+#define PROJECTIONMATRIX_UNIFORM_NAME		"og_ProjectionMatrix"
+#define PROJECTIONMATRIX_UNIFORM_LOCATION	7
+/*
+#define _UNIFORM_NAME		""
+#define _UNIFORM_LOCATION	0
+*/
 using std::string;
 
 #define PRECISION 0.0001f
@@ -52,7 +68,7 @@ public:
 	~Uniform(){};
 
 
-	inline void SetUniform(const T& value, int arreyPosition)
+	inline void SetUniform(const T* value)
 	{
 		LOG_ERROR("No valid glUniform overload for specified types", 0);
 	};
@@ -70,6 +86,26 @@ template<> inline void Uniform<float, 1>::SetUniform(const float& value)
 		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
 		val[0] = value;
 		glUniform1f(location, this->val[0]);
+	}
+};
+
+template<> inline void Uniform<float, 16>::SetUniform(const float* value)
+{
+	float diff = 0.0f;
+	for(int i=0; i<16; ++i)
+	{
+		diff += fabs(val[i]-value[i]);
+	}
+
+    if( diff > PRECISION )
+	{
+		UNIFORMUPDATE();
+		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
+		for(int i=0; i<16; ++i)
+		{
+			val[i] = value[i];
+		}
+		glUniformMatrix4fv(location, 1, GL_FALSE, this->val);
 	}
 };
 

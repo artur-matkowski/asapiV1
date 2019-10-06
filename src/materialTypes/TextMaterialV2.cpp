@@ -77,6 +77,9 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
         tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "tex");
         blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
         OffsetX = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "OffsetX" );
+        og_ModelViewMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), "og_ModelViewMatrix" );
+        og_ProjectionMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), "og_ProjectionMatrix" );
+
 
         float height = face->glyph->bitmap.rows;
         float width = face->glyph->bitmap.width;
@@ -101,12 +104,14 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
         glBindBuffer(GL_ARRAY_BUFFER, VBO); 
         glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
-        glEnableVertexAttribArray(0);
 
-        auto texCoord0Loc = glGetAttribLocation(m_shaderProgram->GetProgramID(), "InTexCoord0");
-        glVertexAttribPointer(texCoord0Loc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
-        glEnableVertexAttribArray(texCoord0Loc);
+
+        glVertexAttribPointer(POSITION_UNIFORM_LOCATION, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+        glEnableVertexAttribArray(POSITION_UNIFORM_LOCATION);
+
+        //auto texCoord0Loc = glGetAttribLocation(m_shaderProgram->GetProgramID(), "InTexCoord0");
+        glVertexAttribPointer(TEXCOORD0_UNIFORM_LOCATION, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+        glEnableVertexAttribArray(TEXCOORD0_UNIFORM_LOCATION);
 
         glBindBuffer(GL_ARRAY_BUFFER, 0); 
         glBindVertexArray(0); 
@@ -147,8 +152,17 @@ void TextV2::RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y,
 
     glLoadMatrixf((float*)modelView_matrix);
 
-    m_shaderProgram->UseShaderProgram();
+    auto mvLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ModelViewMatrix");
+    auto pLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ProjectionMatrix");
 
+    LOG_DEBUG("mv loc:%d, p loc:%d", mvLoc, pLoc);
+
+    m_shaderProgram->UseShaderProgram();
+    og_ModelViewMatrix->SetUniform((float*)modelView_matrix);
+    float projetion[16];
+    glGetFloatv(GL_PROJECTION_MATRIX, projetion);
+    og_ProjectionMatrix->SetUniform((float*)projetion);
+    
     float offsetX = 0.0f;
 
     // Iterate through all characters

@@ -27,6 +27,8 @@ class TextV2 : public MaterialBase
 	SharedPtr<Uniform<Texture, 1>> tex;
 	SharedPtr<Uniform<float, 1>> blend;
 	SharedPtr<Uniform<float, 1>> OffsetX;
+	SharedPtr<Uniform<float, 16>> og_ModelViewMatrix;
+	SharedPtr<Uniform<float, 16>> og_ProjectionMatrix;
 
 
 	std::map<GLchar, Character> Characters;

@@ -77,6 +77,13 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 	GLuint ProgramID = glCreateProgram();
 	glAttachShader(ProgramID, VertexShaderID);
 	glAttachShader(ProgramID, FragmentShaderID);
+
+
+	glBindAttribLocation(ProgramID, POSITION_UNIFORM_LOCATION, POSITION_UNIFORM_NAME);
+	glBindAttribLocation(ProgramID, TEXCOORD0_UNIFORM_LOCATION, TEXCOORD0_UNIFORM_NAME);
+	glBindAttribLocation(ProgramID, MODELVIEWMATRIX_UNIFORM_LOCATION, MODELVIEWMATRIX_UNIFORM_NAME);
+	//glBindAttribLocation(ProgramID, PROJECTIONMATRIX_UNIFORM_LOCATION, PROJECTIONMATRIX_UNIFORM_NAME);
+
 	glLinkProgram(ProgramID);
 
 	// Check the program
