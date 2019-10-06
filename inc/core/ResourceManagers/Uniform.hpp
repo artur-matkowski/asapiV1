@@ -91,21 +91,22 @@ template<> inline void Uniform<float, 1>::SetUniform(const float& value)
 
 template<> inline void Uniform<float, 16>::SetUniform(const float* value)
 {
+	/*
 	float diff = 0.0f;
 	for(int i=0; i<16; ++i)
 	{
 		diff += fabs(val[i]-value[i]);
 	}
 
-    if( diff > PRECISION )
+    if( diff > PRECISION )*/
 	{
 		UNIFORMUPDATE();
-		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
+		/*
 		for(int i=0; i<16; ++i)
 		{
 			val[i] = value[i];
-		}
-		glUniformMatrix4fv(location, 1, GL_FALSE, this->val);
+		}*/
+		glUniformMatrix4fv(location, 1, GL_FALSE, value);
 	}
 };
 

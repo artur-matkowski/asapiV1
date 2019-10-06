@@ -12,7 +12,7 @@
 using std::mutex;
 
 /// Holds all state information relevant to a character as loaded using FreeType
-struct Character {
+struct Character2 {
     GLuint TextureID;   // ID handle of the glyph texture
     glm::ivec2 Size;    // Size of glyph
     glm::ivec2 Bearing;  // Offset from baseline to left/top of glyph
@@ -31,7 +31,7 @@ class TextV2 : public MaterialBase
 	SharedPtr<Uniform<float, 16>> og_ProjectionMatrix;
 
 
-	std::map<GLchar, Character> Characters;
+	std::map<GLchar, Character2> Characters;
 protected:
 	Vector3f 				color;
 

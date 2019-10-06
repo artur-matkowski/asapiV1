@@ -118,14 +118,14 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
 
 
         // Now store character for later use
-        Character character = {
+        Character2 character = {
             texture,
             glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
             glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
             face->glyph->advance.x >> 6,
             VAO, VBO
         };
-        Characters.insert(std::pair<GLchar, Character>(c, character));
+        Characters.insert(std::pair<GLchar, Character2>(c, character));
     }
     // Destroy FreeType once we're finished
     FT_Done_Face(face);
@@ -155,8 +155,6 @@ void TextV2::RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y,
     auto mvLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ModelViewMatrix");
     auto pLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ProjectionMatrix");
 
-    LOG_DEBUG("mv loc:%d, p loc:%d", mvLoc, pLoc);
-
     m_shaderProgram->UseShaderProgram();
     og_ModelViewMatrix->SetUniform((float*)modelView_matrix);
     float projetion[16];
@@ -169,7 +167,7 @@ void TextV2::RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y,
     std::string::const_iterator c;
     for (c = text.begin(); c != text.end(); c++) 
     {
-        Character ch = Characters[*c];
+        Character2 ch = Characters[*c];
 
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

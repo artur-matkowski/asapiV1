@@ -2,7 +2,7 @@
 #define H_FONTSTYLE
 #include "MaterialBase.hpp"
 
-/*
+
 /// Holds all state information relevant to a character as loaded using FreeType
 struct Character {
     GLuint TextureID;   // ID handle of the glyph texture
@@ -26,6 +26,8 @@ class FontStyle
 
 public:
 	FontStyle(const string& path, int size);
+
+	Character* ObtainCharacterData(GLchar);
 };
-*/
+
 #endif

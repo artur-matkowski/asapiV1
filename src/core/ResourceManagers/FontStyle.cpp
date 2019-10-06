@@ -10,19 +10,20 @@
 #include <fttrigon.h>
 
 #include "Uniform.hpp"
-/*
+
 FontStyle::FontStyle(const string& path, int size){
 
     // FreeType
     FT_Library ft;
     // All functions return a value different than 0 whenever an error occurred
     if (FT_Init_FreeType(&ft))
-        std::cout << "ERROR::FREETYPE: Could not init FreeType Library" << std::endl;
+    	LOG_ERROR("ERROR::FREETYPE: Could not init FreeType Library", 0);
 
     // Load font as face
     FT_Face face;
-    if (FT_New_Face(ft, (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str(), 0, &face))
-        std::cout << "ERROR::FREETYPE: Failed to load font" << std::endl;
+    //if (FT_New_Face(ft, (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str(), 0, &face))
+    if (FT_New_Face(ft, path.c_str(), 0, &face))
+        LOG_ERROR("ERROR::FREETYPE: Failed to load font", 0);
 
     // Set size to load glyphs as
     FT_Set_Pixel_Sizes(face, 0, 20);
@@ -36,7 +37,7 @@ FontStyle::FontStyle(const string& path, int size){
         // Load character glyph 
         if (FT_Load_Char(face, c, FT_LOAD_RENDER))
         {
-            std::cout << "ERROR::FREETYTPE: Failed to load Glyph" << std::endl;
+            LOG_ERROR("ERROR::FREETYTPE: Failed to load Glyph", 0);
             continue;
         }
         // Generate texture
@@ -84,8 +85,8 @@ FontStyle::FontStyle(const string& path, int size){
         glBindBuffer(GL_ARRAY_BUFFER, VBO); 
         glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 
-        glVertexAttribPointer(VERTEX_UNIFORM_LOCATION, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
-        glVertexAttribPointer(TEXCOORD0_UNIFORM_LOATION, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+        glVertexAttribPointer(POSITION_UNIFORM_LOCATION, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+        glVertexAttribPointer(TEXCOORD0_UNIFORM_LOCATION, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
 
 
         glBindBuffer(GL_ARRAY_BUFFER, 0); 
@@ -106,4 +107,8 @@ FontStyle::FontStyle(const string& path, int size){
     FT_Done_Face(face);
     FT_Done_FreeType(ft);
 }
-*/
+
+Character* FontStyle::ObtainCharacterData(GLchar c)
+{
+	return &Characters[c];
+}
