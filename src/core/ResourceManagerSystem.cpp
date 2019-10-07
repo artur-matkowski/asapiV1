@@ -47,3 +47,17 @@ SharedPtr<font_data> ResourceManagerSystem::ObtainFontData(const string& filenam
 
 	return filename_size2LoadedFontDataMap[pair<string, int>(filename, size)];
 }
+
+SharedPtr<FontStyle> ResourceManagerSystem::ObtainFontStyle(const string& filename, int size)
+{
+	map<pair<string, int>, SharedPtr<FontStyle>>::iterator it;
+	it = filename_size2LoadedFontStyleMap.find(pair<string, int>(filename, size));
+
+
+	if(it == filename_size2LoadedFontStyleMap.end())
+	{
+		filename_size2LoadedFontStyleMap.insert( pair<pair<string, int>, SharedPtr<FontStyle>>(pair<string, int>(filename, size), new FontStyle(FONTRPATH(filename).c_str(), size)));
+	}
+
+	return filename_size2LoadedFontStyleMap[pair<string, int>(filename, size)];
+}

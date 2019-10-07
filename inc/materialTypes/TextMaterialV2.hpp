@@ -17,17 +17,18 @@ class TextV2 : public MaterialBase
 {
 	SharedPtr<Texture> texture;
 
-	SharedPtr<Uniform<Texture, 1>> tex;
-	SharedPtr<Uniform<float, 1>> blend;
-	SharedPtr<Uniform<float, 1>> OffsetX;
+	SharedPtr<Uniform<Texture, 1>> 	tex;
+	SharedPtr<Uniform<float, 1>> 	blend;
+	SharedPtr<Uniform<float, 1>> 	OffsetX;
 	SharedPtr<Uniform<Vector3f, 1>> textColor;
-	SharedPtr<Uniform<float, 16>> og_ModelViewMatrix;
-	SharedPtr<Uniform<float, 16>> og_ProjectionMatrix;
+	SharedPtr<Uniform<float, 16>> 	og_ModelViewMatrix;
+	SharedPtr<Uniform<float, 16>> 	og_ProjectionMatrix;
 
 
-	std::map<GLchar, Character> Characters;
+	Character** 					characters = 0;
+	int 							charactersCount = 0;
 
-	FontStyle* style = 0;
+	SharedPtr<FontStyle> 			style;
 protected:
 	Vector3f				color;
 
@@ -45,9 +46,6 @@ protected:
 	float textWidthPx;
 
 	float f_blendValue = 1.0f;
-
-
-	void RenderText(std::string text);
 
 public:
 	TextV2()

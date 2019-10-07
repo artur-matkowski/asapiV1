@@ -17,7 +17,8 @@ void TextV2::setFont(const char * path, int size)
 {
 	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
 
-    style = new FontStyle( (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str() , 20);
+    //style = new FontStyle( (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str() , 20);
+    style = OGLESYSTEMS::resourceManagerSystem.ObtainFontStyle(path, size);
 
 
     m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader("text");
@@ -32,7 +33,7 @@ void TextV2::setFont(const char * path, int size)
     og_ProjectionMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), "og_ProjectionMatrix" );
 
 
-    color = glm::vec3(0.5, 0.8f, 0.9f);
+    color = glm::vec3(1.0f, 1.0f, 1.0f);
 
 }
 void TextV2::setText_ThSafe(const char * fmt, ...)
@@ -46,7 +47,22 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
     vsprintf(text, fmt, ap);                        // And Converts Symbols To Actual Numbers
     va_end(ap);                                         // Results Are Stored In Text
 
+
+    if(characters!=0)
+        delete characters;
+
+    charactersCount = strlen(text);
+
+    characters = new Character*[charactersCount];
+
+    for (int i = 0; i < charactersCount; ++i)
+    {
+        characters[i] = &(style->Characters[text[i]]);
+    }
+
     mut.unlock();
+
+
 }
 
 
@@ -59,12 +75,15 @@ void TextV2::OnAwake()
 }
 
 
-void TextV2::RenderText(std::string texto)
+
+void TextV2::Render()
 {
-    // Activate corresponding render state	
+    glLoadMatrixf((float*)modelView_matrix);
+	m_shaderProgram->UseShaderProgram();
+
+
     textColor->SetUniform(color);
     glActiveTexture(GL_TEXTURE0);
-
 
     glLoadMatrixf((float*)modelView_matrix);
 
@@ -78,37 +97,30 @@ void TextV2::RenderText(std::string texto)
     
     float offsetX = 0.0f;
 
-    // Iterate through all characters
-    for (char* c = text; *c != '\0'; c++) 
-    {
-        Character ch = style->Characters[*c];
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-        glEnable(GL_BLEND);
-        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-        
+
+    for (int i = 0; i < charactersCount; ++i)
+    {
+        mut.lock();
+        Character *ch = characters[i];
+        mut.unlock();
 
         //blend->SetUniform(f_blendValue);
         OffsetX->SetUniform(offsetX);
-        offsetX += (ch.Advance);
+        offsetX += (ch->Advance);
 
-        glBindTexture(GL_TEXTURE_2D, ch.TextureID);
-        glUniform1i(tex->GetLocation(), 0);
+        glBindTexture(GL_TEXTURE_2D, ch->TextureID);
         
-        glBindVertexArray(ch.VAO);
+        glBindVertexArray(ch->VAO);
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
 
-        glDisable(GL_BLEND);
     }
+    
+    glDisable(GL_BLEND);
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
-}
-
-void TextV2::Render()
-{
-    glLoadMatrixf((float*)modelView_matrix);
-	m_shaderProgram->UseShaderProgram();
-    
-    RenderText("Tyra");
 };
 
 
