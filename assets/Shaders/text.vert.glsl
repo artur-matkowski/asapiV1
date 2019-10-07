@@ -12,6 +12,6 @@ uniform float OffsetX;
 void main()
 {
 	texCoord0 = og_TexCoord0;
-	//gl_Position = gl_ModelViewProjectionMatrix * (gl_Vertex + vec4(OffsetX * 1.0, 0.0, 0.0, 0.0));
+	
 	gl_Position = og_ProjectionMatrix * og_ModelViewMatrix * (gl_Vertex + vec4(OffsetX * 1.0, 0.0, 0.0, 0.0));
 } 

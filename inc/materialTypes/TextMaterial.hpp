@@ -11,9 +11,9 @@
 
 using std::mutex;
 
-enum eAlignmentType {AlignLeft, AlignCenter, AlignRight};
+//enum eAlignmentType {AlignLeft, AlignCenter, AlignRight};
 
-class Text : public MaterialBase
+class Text_DEPRECATED : public MaterialBase
 {
 protected:
 	Vector3f 				color;
@@ -25,7 +25,7 @@ protected:
 	SharedPtr<font_data> 	our_font;
 	char 					text[256];
 
-	eAlignmentType 			alignmentType;
+	//eAlignmentType 			alignmentType;
 
 
 	mutex mut;
@@ -35,13 +35,13 @@ protected:
 	float f_blendValue = 1.0f;
 
 public:
-	Text()
+	Text_DEPRECATED()
 	{
 		color = Vector3f(1.0, 1.0, 1.0);
 		offset = Vector2f(0.0, 0.0);
 		cachedOffset = Vector2f(0.0, 0.0);
 		alignmentOffset = Vector2f(0.0, 0.0);
-		alignmentType = AlignLeft;
+		//alignmentType = AlignLeft;
 	}
 
 	void Init(GameObject & _go)
@@ -60,6 +60,7 @@ public:
 	{
 		color = _color;
 	}	
+	/*
 	void setAlignment(eAlignmentType _aligment)
 	{
 		alignmentType = _aligment;
@@ -79,6 +80,7 @@ public:
 
 		cachedOffset = offset + alignmentOffset;
 	}
+	*/
 
 	void setText_ThSafe(const char * fmt, ...);
 

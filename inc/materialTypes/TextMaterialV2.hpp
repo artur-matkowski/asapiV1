@@ -12,8 +12,9 @@
 
 using std::mutex;
 
+enum eAlignmentType {AlignLeft, AlignCenter, AlignRight};
 
-class TextV2 : public MaterialBase
+class Text : public MaterialBase
 {
 	SharedPtr<Texture> texture;
 
@@ -48,7 +49,7 @@ protected:
 	float f_blendValue = 1.0f;
 
 public:
-	TextV2()
+	Text()
 	{
 		offset = Vector2f(0.0, 0.0);
 		cachedOffset = Vector2f(0.0, 0.0);
@@ -71,6 +72,9 @@ public:
 	{
 		color = _color;
 	}	
+	void setAlignment(eAlignmentType _aligment)
+	{
+	}
 
 	void setText_ThSafe(const char * fmt, ...);
 

@@ -3,11 +3,11 @@
 
 #include <stdarg.h> 
 
-void Text::setFont(const char * path, int size)
+void Text_DEPRECATED::setFont(const char * path, int size)
 {
 	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
 }
-void Text::setText_ThSafe(const char * fmt, ...)
+void Text_DEPRECATED::setText_ThSafe(const char * fmt, ...)
 {
 	mut.lock();
 	bzero(text, 256);
@@ -22,9 +22,9 @@ void Text::setText_ThSafe(const char * fmt, ...)
 }
 
 
-void Text::OnAwake()
+void Text_DEPRECATED::OnAwake()
 {
-
+/*
 	switch(alignmentType)
 	{
 		case AlignLeft:
@@ -37,14 +37,14 @@ void Text::OnAwake()
 			alignmentOffset = Vector2f(-textWidthPx, 0.0f);
 			break;
 	}
-
+*/
 	cachedOffset = offset + alignmentOffset;
 
 	//LOG_DEBUG("TEXT_MATERIAL OnAwake: %f %s", textWidthPx, go->getName().c_str());
 }
 
 
-void Text::Render()
+void Text_DEPRECATED::Render()
 {
 	glLoadMatrixf((float*)modelView_matrix);
 	
@@ -61,7 +61,7 @@ void Text::Render()
 };
 
 
-void Text::SetBlendValue(float blend)
+void Text_DEPRECATED::SetBlendValue(float blend)
 {
 	f_blendValue = blend;
 }

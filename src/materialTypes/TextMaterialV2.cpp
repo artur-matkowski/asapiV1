@@ -13,7 +13,7 @@
 
 
 
-void TextV2::setFont(const char * path, int size)
+void Text::setFont(const char * path, int size)
 {
 	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
 
@@ -36,7 +36,7 @@ void TextV2::setFont(const char * path, int size)
     color = glm::vec3(1.0f, 1.0f, 1.0f);
 
 }
-void TextV2::setText_ThSafe(const char * fmt, ...)
+void Text::setText_ThSafe(const char * fmt, ...)
 {
     mut.lock();
     bzero(text, 256);
@@ -66,7 +66,7 @@ void TextV2::setText_ThSafe(const char * fmt, ...)
 }
 
 
-void TextV2::OnAwake()
+void Text::OnAwake()
 {
 
 	cachedOffset = offset;
@@ -76,7 +76,7 @@ void TextV2::OnAwake()
 
 
 
-void TextV2::Render()
+void Text::Render()
 {
     glLoadMatrixf((float*)modelView_matrix);
 	m_shaderProgram->UseShaderProgram();
@@ -112,6 +112,7 @@ void TextV2::Render()
         offsetX += (ch->Advance);
 
         glBindTexture(GL_TEXTURE_2D, ch->TextureID);
+        TEXTURESWITCH();
         
         glBindVertexArray(ch->VAO);
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
@@ -124,7 +125,7 @@ void TextV2::Render()
 };
 
 
-void TextV2::SetBlendValue(float blend)
+void Text::SetBlendValue(float blend)
 {
 	f_blendValue = blend;
 }

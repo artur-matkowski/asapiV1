@@ -175,6 +175,7 @@ public:
 	    glUniform1i(location, activeTextureUnit);
 
 	    TEXTURESWITCH();
+		UNIFORMUPDATE();
 	}
 
 	inline void SendUniform(GLenum activeTextureUnit)
@@ -186,6 +187,7 @@ public:
 	    glUniform1i(location, activeTextureUnit);
 	    
 	    TEXTURESWITCH();
+		UNIFORMUPDATE();
 	}
 
 	inline SharedPtr<Texture> GetTexture()
