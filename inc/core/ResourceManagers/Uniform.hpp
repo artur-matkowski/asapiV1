@@ -121,6 +121,18 @@ template<> inline void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value)
 	}
 }
 
+template<> inline void Uniform<Vector4f, 1>::SetUniform(const Vector4f& value)
+{
+	if( glm::distance( val[0], value) > PRECISION )
+	{
+		UNIFORMUPDATE();
+		//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
+		val[0] = value;
+		glUniform4fv(location, 1, (float*)this->val);
+	}
+}
+
+
 template<> inline void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value)
 {
 	if( glm::distance( val[0], value) > PRECISION )

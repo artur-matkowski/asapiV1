@@ -160,7 +160,7 @@ int main(int argc, char** argv) {
 	TextV2Test->GetTransformation().Move2DBy(Vector2f(0.0f, 100.0f));
 	TextV2* textMat2 = new TextV2();
 	textMat2->setFont("Lato-Regular.ttf", 20);
-	textMat2->setText_ThSafe("T");
+	textMat2->setText_ThSafe("Tyra");
 	TextV2Test->AddComponent(textMat2);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TextV2Test);
 
@@ -169,7 +169,7 @@ int main(int argc, char** argv) {
 	TempCO->GetTransformation().Move2DBy(Vector2f(480.0f, 226.0f));
 	textMat = new Text();
 	textMat->setFont("Lato-Regular.ttf", 20);
-	textMat->setText_ThSafe("Tyra");
+	textMat->setText_ThSafe("Gyra");
 	TempCO->AddComponent(textMat);
 	OGLESYSTEMS::pushNodeTo2DHierarchy(TempCO);
 

@@ -20,6 +20,7 @@ class TextV2 : public MaterialBase
 	SharedPtr<Uniform<Texture, 1>> tex;
 	SharedPtr<Uniform<float, 1>> blend;
 	SharedPtr<Uniform<float, 1>> OffsetX;
+	SharedPtr<Uniform<Vector3f, 1>> textColor;
 	SharedPtr<Uniform<float, 16>> og_ModelViewMatrix;
 	SharedPtr<Uniform<float, 16>> og_ProjectionMatrix;
 
@@ -28,14 +29,14 @@ class TextV2 : public MaterialBase
 
 	FontStyle* style = 0;
 protected:
-	Vector3f 				color;
+	Vector3f				color;
 
 	Vector2f				offset;
 	Vector2f				alignmentOffset;
 	Vector2f 				cachedOffset;
 
 	SharedPtr<font_data> 	our_font;
-	char 					text[256];
+	char					text[256] = {0};
 
 
 
@@ -46,12 +47,11 @@ protected:
 	float f_blendValue = 1.0f;
 
 
-	void RenderText(GLuint shaderId, std::string text, GLfloat x, GLfloat y, GLfloat scale, glm::vec3 color);
+	void RenderText(std::string text);
 
 public:
 	TextV2()
 	{
-		color = Vector3f(1.0, 1.0, 1.0);
 		offset = Vector2f(0.0, 0.0);
 		cachedOffset = Vector2f(0.0, 0.0);
 		alignmentOffset = Vector2f(0.0, 0.0);
