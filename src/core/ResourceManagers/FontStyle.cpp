@@ -21,15 +21,12 @@ FontStyle::FontStyle(const string& path, int size){
 
     // Load font as face
     FT_Face face;
-    //if (FT_New_Face(ft, (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str(), 0, &face))
     if (FT_New_Face(ft, path.c_str(), 0, &face))
         LOG_ERROR("ERROR::FREETYPE: Failed to load font", 0);
 
     // Set size to load glyphs as
     FT_Set_Pixel_Sizes(face, 0, size);
 
-    // Disable byte-alignment restriction
-    //glPixelStorei(GL_UNPACK_ALIGNMENT, 1); 
 
     // Load first 128 characters of ASCII set
     for (GLubyte c = 0; c < 128; c++)
@@ -56,8 +53,6 @@ FontStyle::FontStyle(const string& path, int size){
             face->glyph->bitmap.buffer
         );
         // Set texture options
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
