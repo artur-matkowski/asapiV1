@@ -113,7 +113,9 @@ void Text::Render()
         OffsetX->SetUniform(offsetX);
         offsetX += (ch->Advance);
 
-        glBindTexture(GL_TEXTURE_2D, ch->TextureID);
+        glBindTexture(GL_TEXTURE_2D, ch->TextureID);        
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         TEXTURESWITCH();
         
         glBindVertexArray(ch->VAO);
