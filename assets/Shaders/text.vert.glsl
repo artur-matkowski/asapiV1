@@ -1,3 +1,4 @@
+#version 100
 
 attribute vec4 og_Position;
 attribute vec2 og_TexCoord0;
@@ -13,5 +14,5 @@ void main()
 {
 	texCoord0 = og_TexCoord0;
 	
-	gl_Position = og_ProjectionMatrix * og_ModelViewMatrix * (gl_Vertex + vec4(OffsetX * 1.0, 0.0, 0.0, 0.0));
+	gl_Position = og_ProjectionMatrix * og_ModelViewMatrix * (og_Position + vec4(OffsetX * 1.0, 0.0, 0.0, 0.0));
 } 

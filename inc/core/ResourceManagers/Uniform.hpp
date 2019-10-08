@@ -36,7 +36,7 @@ protected:
 	GLuint m_shaderProgram;
 	GLint location;
 public:
-	UniformBase(GLuint _shaderProgramID, const string& _name){};
+	UniformBase(GLuint _shaderProgramID, const string& _name, const string& shaderName){};
 	~UniformBase(){};
 
 	GLint GetLocation()
@@ -53,16 +53,19 @@ class Uniform: public UniformBase
 
 
 public:
-	Uniform(GLuint _shaderProgramID, const string& _name)
-		:UniformBase(_shaderProgramID, _name)
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
 	{
+		/*
 		m_shaderProgram = _shaderProgramID;
 		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 		if(location<0)
 		{
-			LOG_ERROR("Can not determine uniform location shader:%d uniform name:%s", _shaderProgramID, _name.c_str());
-		}		
+			LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		}
+		*/
+		LOG_ERROR("Shader uniform type for uniform '%s' in shader '%s', not suported", _name.c_str(), shaderName.c_str());
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform(){};
@@ -150,15 +153,15 @@ class Uniform<Texture, 1>: public UniformBase
 	SharedPtr<Texture> val;
 
 public:
-	Uniform(GLuint _shaderProgramID, const string& _name)
-	:UniformBase(_shaderProgramID, _name)
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+	:UniformBase(_shaderProgramID, _name, shaderName)
 	{
 		m_shaderProgram = _shaderProgramID;
 		glUseProgram(m_shaderProgram);
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 		if(location<0)
 		{
-			LOG_ERROR("Can not determine uniform location shader:%d uniform name:%s", _shaderProgramID, _name.c_str());
+			LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
 		}
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}

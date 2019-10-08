@@ -144,7 +144,7 @@ int main(int argc, char** argv) {
 	Text* textMat;
 
 	GameObject* RefBG = new GameObject("background");
-	RefBG->AddComponent(new TexturedShadedMaterial("toggleB.png"));
+	RefBG->AddComponent(new TexturedShadedMaterial("background.png"));
 	OGLESYSTEMS::pushNodeTo2DHierarchy(RefBG);
 
 

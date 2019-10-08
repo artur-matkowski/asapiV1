@@ -19,7 +19,6 @@ class Text : public MaterialBase
 	SharedPtr<Texture> texture;
 
 	SharedPtr<Uniform<Texture, 1>> 	tex;
-	SharedPtr<Uniform<float, 1>> 	blend;
 	SharedPtr<Uniform<float, 1>> 	OffsetX;
 	SharedPtr<Uniform<Vector3f, 1>> textColor;
 	SharedPtr<Uniform<float, 16>> 	og_ModelViewMatrix;

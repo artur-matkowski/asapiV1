@@ -9,9 +9,9 @@ TexturedShadedMaterial::TexturedShadedMaterial(const char* texAPath)
 
 	texture = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 
-	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
+	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA", "Textured2");
 	tex->SetUniform( texture, 0);
-	blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
+	blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue", "Textured2");
 
 	height = (float)tex->GetTexture()->GetHeight();
 	width = (float)tex->GetTexture()->GetWidth();

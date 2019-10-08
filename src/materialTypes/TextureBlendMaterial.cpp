@@ -10,19 +10,20 @@ TextureBlendMaterial::TextureBlendMaterial(const char* texAPath, const char* tex
 	textureA = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texAPath);
 	textureB = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(texBPath);
 
-	texA = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA");
+	texA = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA", "TextureBlend");
 	texA->SetUniform( textureA, 0);
 
-	texB = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texB");
+	texB = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texB", "TextureBlend");
 	texB->SetUniform( textureB, 1);
 
 
-	opacity = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "opacity" );
-	blendValue = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue" );
+	opacity = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "opacity", "TextureBlend");
+	blendValue = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue", "TextureBlend");
 
 
 	height = (float)texA->GetTexture()->GetHeight();
 	width = (float)texA->GetTexture()->GetWidth();
+
 }
 TextureBlendMaterial::~TextureBlendMaterial()
 {

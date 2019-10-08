@@ -25,7 +25,7 @@ public:
 
 	float height;
 	float width;
-	float f_opacity;
+	float f_opacity = 1.0f;
 	float f_blendValue;
 
 public:

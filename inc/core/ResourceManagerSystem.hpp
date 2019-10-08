@@ -29,7 +29,7 @@ public:
 	SharedPtr<FontStyle>  			ObtainFontStyle(const string& filename, int fontSize);
 	
 	template<typename T, int size>
-	SharedPtr<Uniform<T, size>>  		ObtainUniformData(GLuint shaderID, const string& uniformname)
+	SharedPtr<Uniform<T, size>>  		ObtainUniformData(GLuint shaderID, const string& uniformname, const string& shadermname)
 	{
 		pair<GLuint, string> keyPair(shaderID, uniformname.c_str());
 
@@ -40,7 +40,7 @@ public:
 
 		if(it == shaderID_uniformname2ShaderUniformMap.end())
 		{
-			shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(keyPair, new Uniform<T, size>(shaderID, string(uniformname))));
+			shaderID_uniformname2ShaderUniformMap.insert( pair<pair<GLuint, string>, SharedPtr<UniformBase>>(keyPair, new Uniform<T, size>(shaderID, uniformname, shadermname)));
 		}
 
 		//LOG_DEBUG("Returning obtained uniform addres:%d", (long int)&(*shaderID_uniformname2ShaderUniformMap[keyPair]));
