@@ -15,9 +15,6 @@
 
 void Text::setFont(const char * path, int size)
 {
-	our_font = OGLESYSTEMS::resourceManagerSystem.ObtainFontData(path, size);
-
-    //style = new FontStyle( (OGLESYSTEMS::getPathToAssetFolder() + "/assets/Fonts/Lato-Regular.ttf").c_str() , 20);
     style = OGLESYSTEMS::resourceManagerSystem.ObtainFontStyle(path, size);
 
 
@@ -98,6 +95,12 @@ void Text::Render()
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+
+
+    glActiveTexture(GL_TEXTURE0);
+    
+    glUniform1i(tex->GetLocation(), 0);
 
 
     for (int i = 0; i < charactersCount; ++i)

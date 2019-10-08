@@ -36,7 +36,6 @@ protected:
 	Vector2f				alignmentOffset;
 	Vector2f 				cachedOffset;
 
-	SharedPtr<font_data> 	our_font;
 	char					text[256] = {0};
 
 
