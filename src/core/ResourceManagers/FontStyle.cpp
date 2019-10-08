@@ -29,7 +29,7 @@ FontStyle::FontStyle(const string& path, int size){
     FT_Set_Pixel_Sizes(face, 0, size);
 
     // Disable byte-alignment restriction
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 1); 
+    //glPixelStorei(GL_UNPACK_ALIGNMENT, 1); 
 
     // Load first 128 characters of ASCII set
     for (GLubyte c = 0; c < 128; c++)
@@ -47,7 +47,7 @@ FontStyle::FontStyle(const string& path, int size){
         glTexImage2D(
             GL_TEXTURE_2D,
             0,
-            GL_RED,
+            GL_RGBA,
             face->glyph->bitmap.width,
             face->glyph->bitmap.rows,
             0,
