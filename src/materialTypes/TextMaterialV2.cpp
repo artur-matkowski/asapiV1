@@ -98,25 +98,32 @@ void Text::Render()
 
 
 
-    glActiveTexture(GL_TEXTURE0);
-    
-    glUniform1i(tex->GetLocation(), 0);
-
-
     for (int i = 0; i < charactersCount; ++i)
     {
         mut.lock();
         Character *ch = characters[i];
         mut.unlock();
 
-        //blend->SetUniform(f_blendValue);
-        OffsetX->SetUniform(offsetX);
-        offsetX += (ch->Advance);
+
+        glActiveTexture(GL_TEXTURE0);
 
         glBindTexture(GL_TEXTURE_2D, ch->TextureID);        
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
+        
+        glUniform1i(tex->GetLocation(), 0);
+
         TEXTURESWITCH();
+
+
+
+        //blend->SetUniform(f_blendValue);
+        OffsetX->SetUniform(offsetX);
+        offsetX += (ch->Advance);
+
         
         glBindVertexArray(ch->VAO);
         glDrawArrays(GL_TRIANGLE_FAN, 0, 4);
