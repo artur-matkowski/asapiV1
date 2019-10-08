@@ -263,6 +263,8 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 		LOG_ERROR("No support for GLEW 2.1 API", 0);
 	}
 
+	LOG_INFO("GL initialized with version: %s", glGetString(GL_VERSION));
+
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)
 {
