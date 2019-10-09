@@ -20,6 +20,7 @@ class Text : public MaterialBase
 
 	SharedPtr<Uniform<Texture, 1>> 	tex;
 	SharedPtr<Uniform<float, 1>> 	OffsetX;
+	SharedPtr<Uniform<float, 1>> 	OffsetY;
 	SharedPtr<Uniform<Vector3f, 1>> textColor;
 	SharedPtr<Uniform<float, 16>> 	og_ModelViewMatrix;
 	SharedPtr<Uniform<float, 16>> 	og_ProjectionMatrix;
@@ -29,12 +30,12 @@ class Text : public MaterialBase
 	int 							charactersCount = 0;
 
 	SharedPtr<FontStyle> 			style;
+
+	float 							fontSize;
 protected:
 	Vector3f				color;
 
-	Vector2f				offset;
-	Vector2f				alignmentOffset;
-	Vector2f 				cachedOffset;
+	//Vector2f				alignmentOffset;
 
 	char					text[256] = {0};
 
@@ -49,9 +50,6 @@ protected:
 public:
 	Text()
 	{
-		offset = Vector2f(0.0, 0.0);
-		cachedOffset = Vector2f(0.0, 0.0);
-		alignmentOffset = Vector2f(0.0, 0.0);
 	}
 
 	void Init(GameObject & _go)
@@ -63,8 +61,8 @@ public:
 	void setFont(const char * path, int size);
 	void setOffset(const Vector2f & _offset)
 	{
-		offset = _offset;
-		cachedOffset = offset + alignmentOffset;
+		//offset = _offset;
+		//cachedOffset = offset + alignmentOffset;
 	}
 	void setColor(const Vector3f & _color)
 	{

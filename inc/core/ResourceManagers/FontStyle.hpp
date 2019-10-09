@@ -10,6 +10,7 @@ struct Character {
     glm::ivec2 Bearing;  // Offset from baseline to left/top of glyph
     GLuint Advance;    // Horizontal offset to advance to next glyph
 	GLuint VAO, VBO;
+	char actualCharacter;
 };
 
 

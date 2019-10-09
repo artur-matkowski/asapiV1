@@ -15,6 +15,8 @@
 
 void Text::setFont(const char * path, int size)
 {
+    fontSize = (float)size;
+
     style = OGLESYSTEMS::resourceManagerSystem.ObtainFontStyle(path, size);
 
 
@@ -24,6 +26,7 @@ void Text::setFont(const char * path, int size)
 
     tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "tex", "text");
     OffsetX = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "OffsetX", "text");
+    OffsetY = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "OffsetY", "text");
     textColor = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Vector3f, 1>(m_shaderProgram->GetProgramID(), "textColor", "text");
     og_ModelViewMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), "og_ModelViewMatrix", "text");
     og_ProjectionMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), "og_ProjectionMatrix", "text");
@@ -65,8 +68,6 @@ void Text::setText_ThSafe(const char * fmt, ...)
 void Text::OnAwake()
 {
 
-	cachedOffset = offset;
-
 	//LOG_DEBUG("TEXT_MATERIAL OnAwake: %f %s", textWidthPx, go->getName().c_str());
 }
 
@@ -92,6 +93,7 @@ void Text::Render()
     og_ProjectionMatrix->SetUniform((float*)projetion);
     
     float offsetX = 0.0f;
+    float offsetY = 0.0f;
 
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -103,6 +105,14 @@ void Text::Render()
         mut.lock();
         Character *ch = characters[i];
         mut.unlock();
+
+        if(ch->actualCharacter == '\n')
+        {
+            offsetX = 0.0f;
+            offsetY += fontSize;
+            continue;
+        }
+
 
 
         glActiveTexture(GL_TEXTURE0);
@@ -123,6 +133,7 @@ void Text::Render()
 
         //blend->SetUniform(f_blendValue);
         OffsetX->SetUniform(offsetX);
+        OffsetY->SetUniform(offsetY);
         offsetX += (ch->Advance);
 
         

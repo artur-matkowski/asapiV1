@@ -98,7 +98,8 @@ FontStyle::FontStyle(const string& path, int size){
             glm::ivec2(face->glyph->bitmap.width, face->glyph->bitmap.rows),
             glm::ivec2(face->glyph->bitmap_left, face->glyph->bitmap_top),
             face->glyph->advance.x >> 6,
-            VAO, VBO
+            VAO, VBO,
+            c
         };
         Characters.insert(std::pair<GLchar, Character>(c, character));
     }
