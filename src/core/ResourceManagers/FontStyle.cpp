@@ -85,7 +85,6 @@ FontStyle::FontStyle(const string& path, int size){
         glVertexAttribPointer(POSITION_UNIFORM_LOCATION, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
         glEnableVertexAttribArray(POSITION_UNIFORM_LOCATION);
 
-        //auto texCoord0Loc = glGetAttribLocation(m_shaderProgram->GetProgramID(), "InTexCoord0");
         glVertexAttribPointer(TEXCOORD0_UNIFORM_LOCATION, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
         glEnableVertexAttribArray(TEXCOORD0_UNIFORM_LOCATION);
 

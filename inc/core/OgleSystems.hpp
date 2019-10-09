@@ -10,7 +10,6 @@
 #include "Renderer.hpp"
 #include "ResourceManagerSystem.hpp"
 #include "EventMap.hpp"
-#include "MonoStableButton.hpp"
 #include "Profiler.hpp"
 
 #include <iostream>
