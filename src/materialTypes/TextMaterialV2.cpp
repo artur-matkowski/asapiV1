@@ -75,14 +75,13 @@ void Text::OnAwake()
 
 void Text::Render()
 {
-    glLoadMatrixf((float*)modelView_matrix);
 	m_shaderProgram->UseShaderProgram();
 
 
     textColor->SetUniform(color);
+    glUniform1i(tex->GetLocation(), 0);
     glActiveTexture(GL_TEXTURE0);
 
-    glLoadMatrixf((float*)modelView_matrix);
 
     auto mvLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ModelViewMatrix");
     auto pLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),"og_ProjectionMatrix");
@@ -113,25 +112,10 @@ void Text::Render()
             continue;
         }
 
-
-
-        glActiveTexture(GL_TEXTURE0);
-
-        glBindTexture(GL_TEXTURE_2D, ch->TextureID); 
-        /*       
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
-        */
-        glUniform1i(tex->GetLocation(), 0);
+        glBindTexture(GL_TEXTURE_2D, ch->TextureID);
 
         TEXTURESWITCH();
 
-
-
-        //blend->SetUniform(f_blendValue);
         OffsetX->SetUniform(offsetX);
         OffsetY->SetUniform(offsetY);
         offsetX += (ch->Advance);
