@@ -196,10 +196,10 @@
 	"buffers":
 	[
 		{
-			"file": "assets/Shaders/text.frag.glsl",
+			"file": "inc/core/ResourceManagers/FontStyle.hpp",
 			"settings":
 			{
-				"buffer_size": 259,
+				"buffer_size": 647,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
@@ -208,19 +208,46 @@
 			"file": "src/core/ResourceManagers/FontStyle.cpp",
 			"settings":
 			{
-				"buffer_size": 3341,
+				"buffer_size": 3257,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#include \"TextMaterialV2.hpp\"\n#include \"OgleSystems.hpp\"\n\n//FreeType Headers\n#include <ft2build.h>\n#include <freetype.h>\n#include <ftglyph.h>\n#include <ftoutln.h>\n#include <fttrigon.h>\n\n#include <stdarg.h> \n\n\n\n\nvoid Text::setFont(const char * path, int size)\n{\n    style = OGLESYSTEMS::resourceManagerSystem.ObtainFontStyle(path, size);\n\n\n    m_shaderProgram = OGLESYSTEMS::resourceManagerSystem.ObtainShader(\"text\");\n\n    m_shaderProgram->UseShaderProgram();\n\n    tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), \"tex\", \"text\");\n    OffsetX = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), \"OffsetX\", \"text\");\n    textColor = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Vector3f, 1>(m_shaderProgram->GetProgramID(), \"textColor\", \"text\");\n    og_ModelViewMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), \"og_ModelViewMatrix\", \"text\");\n    og_ProjectionMatrix = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 16>(m_shaderProgram->GetProgramID(), \"og_ProjectionMatrix\", \"text\");\n\n\n    color = glm::vec3(1.0f, 1.0f, 1.0f);\n\n}\nvoid Text::setText_ThSafe(const char * fmt, ...)\n{\n    mut.lock();\n    bzero(text, 256);\n\n    va_list     ap;                                     // Pointer To List Of Arguments\n\n    va_start(ap, fmt);                                  // Parses The String For Variables\n    vsprintf(text, fmt, ap);                        // And Converts Symbols To Actual Numbers\n    va_end(ap);                                         // Results Are Stored In Text\n\n\n    if(characters!=0)\n        delete characters;\n\n    charactersCount = strlen(text);\n\n    characters = new Character*[charactersCount];\n\n    for (int i = 0; i < charactersCount; ++i)\n    {\n        characters[i] = &(style->Characters[text[i]]);\n    }\n\n    mut.unlock();\n\n\n}\n\n\nvoid Text::OnAwake()\n{\n\n\tcachedOffset = offset;\n\n\t//LOG_DEBUG(\"TEXT_MATERIAL OnAwake: %f %s\", textWidthPx, go->getName().c_str());\n}\n\n\n\nvoid Text::Render()\n{\n    glLoadMatrixf((float*)modelView_matrix);\n\tm_shaderProgram->UseShaderProgram();\n\n\n    textColor->SetUniform(color);\n    glActiveTexture(GL_TEXTURE0);\n\n    glLoadMatrixf((float*)modelView_matrix);\n\n    auto mvLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),\"og_ModelViewMatrix\");\n    auto pLoc = glGetUniformLocation(m_shaderProgram->GetProgramID(),\"og_ProjectionMatrix\");\n\n    og_ModelViewMatrix->SetUniform((float*)modelView_matrix);\n    float projetion[16];\n    glGetFloatv(GL_PROJECTION_MATRIX, projetion);\n    og_ProjectionMatrix->SetUniform((float*)projetion);\n    \n    float offsetX = 0.0f;\n\n    glEnable(GL_BLEND);\n    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);\n\n\n\n    for (int i = 0; i < charactersCount; ++i)\n    {\n        mut.lock();\n        Character *ch = characters[i];\n        mut.unlock();\n\n\n        glActiveTexture(GL_TEXTURE0);\n\n        glBindTexture(GL_TEXTURE_2D, ch->TextureID); \n        glUniform1i(tex->GetLocation(), 0);\n\n        TEXTURESWITCH();\n\n\n\n        //blend->SetUniform(f_blendValue);\n        OffsetX->SetUniform(offsetX);\n        offsetX += (ch->Advance);\n\n        \n        glBindVertexArray(ch->VAO);\n        glDrawArrays(GL_TRIANGLE_FAN, 0, 4);\n\n    }\n    \n    glDisable(GL_BLEND);\n    glBindVertexArray(0);\n    glBindTexture(GL_TEXTURE_2D, 0);\n};\n\n\nvoid Text::SetBlendValue(float blend)\n{\n\tf_blendValue = blend;\n}\n",
-			"file": "src/materialTypes/TextMaterialV2.cpp",
-			"file_size": 3873,
-			"file_write_time": 132150356699520114,
+			"file": "inc/materialTypes/TextMaterialV2.hpp",
 			"settings":
 			{
-				"buffer_size": 3463,
+				"buffer_size": 1560,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "src/materialTypes/TextMaterialV2.cpp",
+			"settings":
+			{
+				"buffer_size": 3625,
+				"encoding": "UTF-8",
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"contents": "#include <turbojpeg.h>",
+			"file": "ExternalLibs/main.cpp",
+			"file_size": -1,
+			"file_write_time": -1,
+			"settings":
+			{
+				"buffer_size": 22,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "assets/Shaders/text.vert.glsl",
+			"settings":
+			{
+				"buffer_size": 366,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		}
@@ -277,8 +304,11 @@
 	[
 		"/home/artur/Dokumenty/Sternik/03_OGLE",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents",
@@ -289,19 +319,26 @@
 	],
 	"file_history":
 	[
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontData.cpp",
+		"/home/artur/share/index.html",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.frag.glsl",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/TexturingSystem.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/TexturingSystem.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ComponentBase.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ComponentBase.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontStyle.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterialV2.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontData.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/Image.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/inc/Image.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Texture.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterialV2.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterialV2.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/FontData.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Texture.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/main.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.frag.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TexturedShadedMaterial.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Uniform.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Uniform.hpp",
@@ -316,7 +353,6 @@
 		"/home/artur/Dokumenty/Sternik/02_Common/01_C-Logger/src/LOG.cpp",
 		"/home/artur/Dokumenty/Sternik/02_Common/01_C-Logger/inc/LOG.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.vert.glsl",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagerSystem.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagerSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
@@ -335,9 +371,6 @@
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/Textured.vert.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.frag.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/slimak.vert.glsl",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/TexturingSystem.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/TexturingSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/Profiler.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/Profiler.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/MaterialBase.hpp",
@@ -413,10 +446,7 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/Transformation.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/Transformation.cpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Colider.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/OgleSystems.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/materialTypes/ShadedMaterial.cpp"
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Colider.cpp"
 	],
 	"find":
 	{
@@ -500,24 +530,169 @@
 	"groups":
 	[
 		{
-			"selected": 2,
+			"selected": 4,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "assets/Shaders/text.frag.glsl",
+					"file": "inc/core/ResourceManagers/FontStyle.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 259,
+						"buffer_size": 647,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								165,
-								165
+								448,
+								448
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 5,
+					"type": "text"
+				},
+				{
+					"buffer": 1,
+					"file": "src/core/ResourceManagers/FontStyle.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3257,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								671,
+								671
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 171.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 4,
+					"type": "text"
+				},
+				{
+					"buffer": 2,
+					"file": "inc/materialTypes/TextMaterialV2.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1560,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								1007,
+								1007
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 513.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 3,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "src/materialTypes/TextMaterialV2.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 3625,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								2225,
+								2225
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"tab_size": 4,
+							"translate_tabs_to_spaces": true
+						},
+						"translation.x": 0.0,
+						"translation.y": 608.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 1,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "ExternalLibs/main.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 22,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								22,
+								22
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 0,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "assets/Shaders/text.vert.glsl",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 366,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								325,
+								325
 							]
 						],
 						"settings":
@@ -529,66 +704,6 @@
 						"zoom_level": 1.0
 					},
 					"stack_index": 2,
-					"type": "text"
-				},
-				{
-					"buffer": 1,
-					"file": "src/core/ResourceManagers/FontStyle.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 3341,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								537,
-								537
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
-						},
-						"translation.x": 0.0,
-						"translation.y": 342.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 1,
-					"type": "text"
-				},
-				{
-					"buffer": 2,
-					"file": "src/materialTypes/TextMaterialV2.cpp",
-					"semi_transient": false,
-					"settings":
-					{
-						"buffer_size": 3463,
-						"regions":
-						{
-						},
-						"selection":
-						[
-							[
-								3013,
-								3013
-							]
-						],
-						"settings":
-						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
-						},
-						"translation.x": 0.0,
-						"translation.y": 1140.0,
-						"zoom_level": 1.0
-					},
-					"stack_index": 0,
 					"type": "text"
 				}
 			]

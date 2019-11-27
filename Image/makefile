@@ -23,6 +23,9 @@ DEPS_INC		= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ		= 	$(addsuffix /obj/*,$(DEPS))
 
 
+STATIC_LINK		= ../ExternalLibs/libjpeg-turbo/build/libturbojpeg.a
+STATIC_INC		= -I../ExternalLibs/libjpeg-turbo
+
 #################################################################################
 
 debug: CC += -g
@@ -35,11 +38,11 @@ l:
 	echo $(SOURCES) 
 
 $(OUT): $(OBJECTS)
-	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPS_OBJ) main.cpp $(DEPOBJ) 
+	$(CC) -o $@ $(CPPFLAGS) $(OBJECTS) $(DEPS_INC) $(DEPS_OBJ) main.cpp $(DEPOBJ) $(STATIC_LINK)
 
 
 $(SOURCES): $(INCDIR)$(@:%.cpp=%.hpp) $(SRCDIR)$@
-	$(CC) -c $(CPPFLAGS) $(HEADER_DEPS) $(DEPS_INC) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o) $(DEPOBJ) 
+	$(CC) -c $(CPPFLAGS) $(HEADER_DEPS) $(DEPS_INC) $(STATIC_INC) $(SRCDIR)$@ -o $(@:%.cpp=$(OBJDIR)%.o) $(DEPOBJ) 
 
 test:
 	@$(MAKE) ${OUT} -B

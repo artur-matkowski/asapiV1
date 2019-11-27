@@ -5,6 +5,9 @@
 
 class ImageConstructor
 {
+protected:
+	void* LoadBinaryDataFromFile(const char* filename, int & size);
+	void Dispouse(void*);
 public:
 	virtual Image CunstructImageObject()
 	{
