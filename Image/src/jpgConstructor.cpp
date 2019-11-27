@@ -17,9 +17,15 @@ Image jpgConstructor::CunstructImageObject()
 
 	tjDecompressHeader2(_jpegDecompressor, _compressedImage, _jpegSize, &width, &height, &jpegSubsamp);
 
-	unsigned char buffer[width*height*COLOR_COMPONENTS]; //!< will contain the decompressed image
-	tjDecompress2(_jpegDecompressor, _compressedImage, _jpegSize, buffer, width, 0/*pitch*/, height, TJPF_RGB, TJFLAG_FASTDCT);
+	unsigned char * buffer = new unsigned char[width*height*COLOR_COMPONENTS]; //!< will contain the decompressed image
+	
+	int result = tjDecompress2(_jpegDecompressor, _compressedImage, _jpegSize, buffer, width, 0/*pitch*/, height, TJPF_RGBA, TJFLAG_ACCURATEDCT);
 
+	if(result != 0)
+	{
+        LOG_WARNING("Failed to decompress \"%s\" ", filename.c_str());
+        return Image(false);
+	}
 
     LOG_DEBUG("jpg loaded w:%d h:%d fsize:%d", width, height, _jpegSize);
 
@@ -29,5 +35,5 @@ Image jpgConstructor::CunstructImageObject()
 
 
 
-    return Image(width, height, true, _compressedImage, -1);
+    return Image(width, height, true, buffer, -1);
 }

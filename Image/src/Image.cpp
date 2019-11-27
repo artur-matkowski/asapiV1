@@ -45,7 +45,7 @@ void Image::PrepareTexture()
 	
 	glBindTexture(GL_TEXTURE_2D, m_textureID);
 
-	glTexImage2D(GL_TEXTURE_2D, 0, 4, m_width,
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, m_width,
              m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
              m_textureImage);
 
