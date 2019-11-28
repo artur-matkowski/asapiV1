@@ -17,6 +17,7 @@
 using namespace std;
 
 ImageData *img;
+uint textureID = -1;
 
 void handleKeypress(unsigned char key, int x, int y) {
 	switch (key) {
@@ -38,6 +39,16 @@ void initRendering() {
     //ImageDataConstructor* imgConstructor = new jpgConstructor("plik.jpeg");
     ImageDataConstructor* imgConstructor = new jpgConstructor("website.jpg");
     img = new ImageData(ImageDataBuilder::BuildImageData(imgConstructor));
+
+
+	glGenTextures(1, &textureID);
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glBindTexture(GL_TEXTURE_2D, textureID);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, img->GetWidth(),
+             img->GetHeight(), 0, GL_RGBA, GL_UNSIGNED_BYTE,
+             img->GetData());
+
+
     delete imgConstructor;
 }
 
@@ -67,7 +78,7 @@ void drawScene() {
 	
 	glEnable(GL_TEXTURE_2D);
 	
-	glBindTexture(GL_TEXTURE_2D, img->GetTextureID());
+	glBindTexture(GL_TEXTURE_2D, textureID);
 
 
 	

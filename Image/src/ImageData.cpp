@@ -15,9 +15,6 @@ ImageData::ImageData(int width, int height, bool hasAlpha, void *textureImage, i
 	,m_textureImage(textureImage)
 	,m_sizeOfImage(sizeOfImage)
 {
-	glGenTextures(1, &m_textureID);
-
-	PrepareTexture();
 }
 
 ImageData::ImageData(const ImageData& cpy)
@@ -39,36 +36,4 @@ ImageData::~ImageData()
 {
 	if(m_textureImage!=0)
 		free(m_textureImage);
-
-	//glDeleteTextures(1, &m_textureID);
-}
-
-void ImageData::PrepareTexture()
-{
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	
-	glBindTexture(GL_TEXTURE_2D, m_textureID);
-
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, m_width,
-             m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
-             m_textureImage);
-
-	free(m_textureImage);
-	m_textureImage = 0;
-}
-
-void ImageData::SendTextureToGPU(int width, int height, void *textureImage)
-{
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	
-	glBindTexture(GL_TEXTURE_2D, m_textureID);
-
-	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width,
-             height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
-             textureImage);
-}
-
-uint ImageData::GetTextureID()
-{
-	return m_textureID;
 }

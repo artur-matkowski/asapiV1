@@ -7,16 +7,15 @@ Texture::Texture(std::string filename)
 {
 	ImageDataConstructor* imgConstructor = new pngConstructor(filename);
     ImageData * texture = new ImageData(ImageDataBuilder::BuildImageData(imgConstructor));
-	//texture->PrepareTexture();
-    delete imgConstructor;
 
-    m_previouslyBindedTextureID = 0;
-    m_textureID = texture->GetTextureID();
-    m_width = texture->GetWidth();
-    m_height = texture->GetHeight();
+	glGenTextures(1, &m_textureID);
+	//texture->PrepareTexture();
+
+    SendTextureToGPU(texture->GetWidth(), texture->GetHeight(), texture->GetData());
 
     LOG_DEBUG("Loading texture for first time %s textureId:%d, W:%d, H:%d", filename.c_str(), m_textureID, m_width, m_height);
 
+    delete imgConstructor;
     delete texture;
 }
 
@@ -46,6 +45,9 @@ void Texture::BindTexture()
 
 void Texture::SendTextureToGPU(int width, int height, void *textureImage)
 {
+    m_width = width;
+    m_height = height;
+
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	
 	glBindTexture(GL_TEXTURE_2D, m_textureID);
