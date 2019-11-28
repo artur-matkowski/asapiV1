@@ -4,7 +4,7 @@
 
 #define COLOR_COMPONENTS 4
 
-Image jpgConstructor::CunstructImageObject()
+ImageData jpgConstructor::CunstructImageObject()
 {
 	int _jpegSize; //!< _jpegSize from above
 	unsigned char* _compressedImage; //!< _compressedImage from above
@@ -24,7 +24,7 @@ Image jpgConstructor::CunstructImageObject()
 	if(result != 0)
 	{
         LOG_WARNING("Failed to decompress \"%s\" ", filename.c_str());
-        return Image(false);
+        return ImageData(false);
 	}
 
     LOG_DEBUG("jpg loaded w:%d h:%d fsize:%d", width, height, _jpegSize);
@@ -35,5 +35,5 @@ Image jpgConstructor::CunstructImageObject()
 
 
 
-    return Image(width, height, true, buffer, -1);
+    return ImageData(width, height, true, buffer, -1);
 }

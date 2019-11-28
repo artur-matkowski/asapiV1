@@ -1,14 +1,14 @@
-#include "Image.hpp"
+#include "ImageData.hpp"
 #include <cstring>
 #include <GL/glut.h>
 
-Image::Image(bool hasCompletedWithNoErrors)
+ImageData::ImageData(bool hasCompletedWithNoErrors)
 	:m_hasCompletedWithNoErrors(hasCompletedWithNoErrors)
 {
 
 }
 
-Image::Image(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage)
+ImageData::ImageData(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage)
 	:m_width(width)
 	,m_height(height)
 	,m_hasAlpha(hasAlpha)
@@ -16,9 +16,11 @@ Image::Image(int width, int height, bool hasAlpha, void *textureImage, int sizeO
 	,m_sizeOfImage(sizeOfImage)
 {
 	glGenTextures(1, &m_textureID);
+
+	PrepareTexture();
 }
 
-Image::Image(const Image& cpy)
+ImageData::ImageData(const ImageData& cpy)
 	:m_width(cpy.m_width)
 	,m_height(cpy.m_height)
 	,m_hasAlpha(cpy.m_hasAlpha)
@@ -33,13 +35,15 @@ Image::Image(const Image& cpy)
 }
 
 
-Image::~Image()
+ImageData::~ImageData()
 {
 	if(m_textureImage!=0)
 		free(m_textureImage);
+
+	//glDeleteTextures(1, &m_textureID);
 }
 
-void Image::PrepareTexture()
+void ImageData::PrepareTexture()
 {
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	
@@ -53,7 +57,18 @@ void Image::PrepareTexture()
 	m_textureImage = 0;
 }
 
-uint Image::GetTextureID()
+void ImageData::SendTextureToGPU(int width, int height, void *textureImage)
+{
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	
+	glBindTexture(GL_TEXTURE_2D, m_textureID);
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width,
+             height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+             textureImage);
+}
+
+uint ImageData::GetTextureID()
 {
 	return m_textureID;
 }

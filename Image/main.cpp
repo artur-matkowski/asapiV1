@@ -10,13 +10,13 @@
 #include <png.h>
 #include <iostream>
 #include <cstring>
-#include "ImageBuilder.hpp"
+#include "ImageDataBuilder.hpp"
 #include "LOG.hpp"
  
 
 using namespace std;
 
-Image *img;
+ImageData *img;
 
 void handleKeypress(unsigned char key, int x, int y) {
 	switch (key) {
@@ -33,14 +33,12 @@ void initRendering() {
 	glEnable(GL_COLOR_MATERIAL);
 
 
-    ImageConstructor* imgConstructor = new pngConstructor("logo.png");
-    //ImageConstructor* imgConstructor = new pngConstructor("logo2.png");
-    //ImageConstructor* imgConstructor = new jpgConstructor("plik.jpeg");
-    //ImageConstructor* imgConstructor = new jpgConstructor("website.jpg");
-    img = new Image(ImageBuilder::BuildImage(imgConstructor));
+    //ImageDataConstructor* imgConstructor = new pngConstructor("logo.png");
+    //ImageDataConstructor* imgConstructor = new pngConstructor("logo2.png");
+    //ImageDataConstructor* imgConstructor = new jpgConstructor("plik.jpeg");
+    ImageDataConstructor* imgConstructor = new jpgConstructor("website.jpg");
+    img = new ImageData(ImageDataBuilder::BuildImageData(imgConstructor));
     delete imgConstructor;
-
-    img->PrepareTexture();
 }
 
 void handleResize(int w, int h) {

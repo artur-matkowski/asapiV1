@@ -1,11 +1,11 @@
-#include "ImageConstructor.hpp"
+#include "ImageDataConstructor.hpp"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "LOG.hpp"
 
 
-void* ImageConstructor::LoadBinaryDataFromFile(const char* filename,  int & size)
+void* ImageDataConstructor::LoadBinaryDataFromFile(const char* filename,  int & size)
 {
 	FILE *fp;
  
@@ -29,10 +29,4 @@ void* ImageConstructor::LoadBinaryDataFromFile(const char* filename,  int & size
 	}
 
 	return mem;
-}
-
-
-void ImageConstructor::Dispouse(void* mem)
-{
-	free(mem);
 }

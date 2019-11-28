@@ -5,9 +5,9 @@ uint Texture::m_previouslyBindedTextureID = 0;
 
 Texture::Texture(std::string filename)
 {
-	ImageConstructor* imgConstructor = new pngConstructor(filename);
-    Image * texture = new Image(ImageBuilder::BuildImage(imgConstructor));
-	texture->PrepareTexture();
+	ImageDataConstructor* imgConstructor = new pngConstructor(filename);
+    ImageData * texture = new ImageData(ImageDataBuilder::BuildImageData(imgConstructor));
+	//texture->PrepareTexture();
     delete imgConstructor;
 
     m_previouslyBindedTextureID = 0;
@@ -25,7 +25,7 @@ Texture::Texture(std::string filename)
 Texture::~Texture()
 {
 	{
-		//TODO delete texture from openGL
+		glDeleteTextures(1, &m_textureID);
 	}
 }
 
@@ -41,10 +41,20 @@ void Texture::BindTexture()
 
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, minSamplerMode);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, magSamplerMode);
-
 	}
 }
 
+void Texture::SendTextureToGPU(int width, int height, void *textureImage)
+{
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	
+	glBindTexture(GL_TEXTURE_2D, m_textureID);
+	m_previouslyBindedTextureID = m_textureID;
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width,
+             height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+             textureImage);
+}
 
 void Texture::SetSamplerMode(GLint min, GLint mag)
 {

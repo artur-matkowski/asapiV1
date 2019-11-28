@@ -1,11 +1,11 @@
 #ifndef H_pngConstructor
 #define H_pngConstructor
-#include "ImageConstructor.hpp"
+#include "ImageDataConstructor.hpp"
 #include <unistd.h>
 #include <libgen.h>
 
 
-class pngConstructor : public ImageConstructor
+class pngConstructor : public ImageDataConstructor
 {
 	std::string filename;
 public:
@@ -14,7 +14,7 @@ public:
 		filename = Filename;
 	};
 
-	Image CunstructImageObject();
+	ImageData CunstructImageObject();
 };
 
 #endif

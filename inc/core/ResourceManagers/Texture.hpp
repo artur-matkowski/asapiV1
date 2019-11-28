@@ -1,6 +1,6 @@
 #ifndef H_Texture
 #define H_Texture
-#include "../Image/inc/ImageBuilder.hpp"
+#include "../Image/inc/ImageDataBuilder.hpp"
 #include "ComponentBase.hpp"
 #include <map>
 
@@ -48,6 +48,7 @@ public:
 
 	void SetSamplerMode(GLint min, GLint mag);
 
+	void SendTextureToGPU(int width, int height, void *textureImage);
 
 };
 

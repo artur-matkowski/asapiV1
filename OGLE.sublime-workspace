@@ -4,6 +4,10 @@
 		"selected_items":
 		[
 			[
+				"L",
+				"LOG_WARNING"
+			],
+			[
 				"cha",
 				"characters"
 			],
@@ -196,58 +200,79 @@
 	"buffers":
 	[
 		{
-			"file": "inc/core/ResourceManagers/FontStyle.hpp",
+			"file": "Image/src/jpgConstructor.cpp",
 			"settings":
 			{
-				"buffer_size": 647,
+				"buffer_size": 1116,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/core/ResourceManagers/FontStyle.cpp",
+			"file": "Image/src/ImageConstructor.cpp",
 			"settings":
 			{
-				"buffer_size": 3257,
+				"buffer_size": 779,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "Image/src/ImageBuilder.cpp",
+			"settings":
+			{
+				"buffer_size": 140,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "Image/inc/ImageBuilder.hpp",
+			"settings":
+			{
+				"buffer_size": 273,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "inc/materialTypes/TextMaterialV2.hpp",
+			"file": "Image/makefile",
 			"settings":
 			{
-				"buffer_size": 1560,
+				"buffer_size": 1265,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "src/materialTypes/TextMaterialV2.cpp",
+			"file": "Image/main.cpp",
 			"settings":
 			{
-				"buffer_size": 3625,
+				"buffer_size": 2917,
 				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"contents": "#include <turbojpeg.h>",
-			"file": "ExternalLibs/main.cpp",
-			"file_size": -1,
-			"file_write_time": -1,
+			"file": "Image/src/Image.cpp",
 			"settings":
 			{
-				"buffer_size": 22,
+				"buffer_size": 1201,
+				"encoding": "UTF-8",
 				"line_ending": "Unix"
 			}
 		},
 		{
-			"file": "assets/Shaders/text.vert.glsl",
+			"file": "/home/artur/Dokumenty/Sternik/02_Common/03_UdpSocket/src/Udp.cpp",
 			"settings":
 			{
-				"buffer_size": 366,
-				"encoding": "UTF-8",
+				"buffer_size": 4007,
+				"line_ending": "Unix"
+			}
+		},
+		{
+			"file": "/home/artur/Dokumenty/Sternik/02_Common/03_UdpSocket/inc/Udp.hpp",
+			"settings":
+			{
+				"buffer_size": 612,
 				"line_ending": "Unix"
 			}
 		}
@@ -302,23 +327,28 @@
 	},
 	"expanded_folders":
 	[
-		"/home/artur/Dokumenty/Sternik/03_OGLE",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/basicComponents",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/basicComponents",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/Utilities"
+		"/home/artur/Dokumenty/Sternik/03_OGLE"
 	],
 	"file_history":
 	[
+		"/home/artur/Dokumenty/Sternik/02_Common/03_UdpSocket/test.sh",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/inc/jpgConstructor.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/pngConstructor.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/inc/pngConstructor.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/Image.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/ImageConstructor.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/inc/ImageConstructor.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/ExternalLibs/makefile",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/ExternalLibs/main.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterialV2.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterialV2.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontStyle.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/FontStyle.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/main.cpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/jpgConstructor.hpp",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/ExternalLibs/libjpeg-turbo/build/tjexampletest",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/ExternalLibs/libjpeg-turbo/build/tjexample",
+		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.vert.glsl",
 		"/home/artur/share/index.html",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.frag.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/Materials.hpp",
@@ -327,14 +357,10 @@
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/TexturingSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ComponentBase.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ComponentBase.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontStyle.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterialV2.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/FontData.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/src/Image.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/Image/inc/Image.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TexturedShadedMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Texture.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/materialTypes/TextMaterialV2.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/FontData.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Texture.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/OgleSystems.cpp",
@@ -352,7 +378,6 @@
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/SlimakMaterial.cpp",
 		"/home/artur/Dokumenty/Sternik/02_Common/01_C-Logger/src/LOG.cpp",
 		"/home/artur/Dokumenty/Sternik/02_Common/01_C-Logger/inc/LOG.hpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/assets/Shaders/text.vert.glsl",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagerSystem.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagerSystem.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/materialTypes/TextMaterial.cpp",
@@ -360,7 +385,6 @@
 		"/var/sternik/Logs/06_module-presentation.out/LOG_Mon-Oct--7-22:03:15-2019.txt",
 		"/home/artur/log.txt",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/ResourceManagers/Shader.cpp",
-		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/FontStyle.hpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/Utilities/SharedPtr.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/src/core/Transformation.cpp",
 		"/home/artur/Dokumenty/Sternik/03_OGLE/inc/core/ResourceManagers/Font.hpp",
@@ -434,19 +458,7 @@
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Slider.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Slimak.hpp",
 		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/NumerinCarousel.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/morph.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/MonoStableButton.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Flame.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Colider.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/BiStableButton.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/Animator.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/02_Common/05_EventSystem/main.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/ComponentBase.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/OGLE.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/Transformation.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/core/Transformation.cpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/core/GameObject.hpp",
-		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/src/basicComponents/Colider.cpp"
+		"/home/artur/Dokumenty/projekty/Sternik/03_OGLE/inc/basicComponents/morph.hpp"
 	],
 	"find":
 	{
@@ -530,24 +542,24 @@
 	"groups":
 	[
 		{
-			"selected": 4,
+			"selected": 7,
 			"sheets":
 			[
 				{
 					"buffer": 0,
-					"file": "inc/core/ResourceManagers/FontStyle.hpp",
+					"file": "Image/src/jpgConstructor.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 647,
+						"buffer_size": 1116,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								448,
-								448
+								1062,
+								1062
 							]
 						],
 						"settings":
@@ -558,54 +570,137 @@
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 5,
+					"stack_index": 2,
 					"type": "text"
 				},
 				{
 					"buffer": 1,
-					"file": "src/core/ResourceManagers/FontStyle.cpp",
-					"semi_transient": false,
+					"file": "Image/src/ImageConstructor.cpp",
+					"semi_transient": true,
 					"settings":
 					{
-						"buffer_size": 3257,
+						"buffer_size": 779,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								671,
-								671
+								260,
+								260
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/C++/C++.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
+							"syntax": "Packages/C++/C++.sublime-syntax"
 						},
 						"translation.x": 0.0,
-						"translation.y": 171.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 4,
+					"stack_index": 3,
 					"type": "text"
 				},
 				{
 					"buffer": 2,
-					"file": "inc/materialTypes/TextMaterialV2.hpp",
+					"file": "Image/src/ImageBuilder.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 1560,
+						"buffer_size": 140,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								1007,
-								1007
+								0,
+								0
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 6,
+					"type": "text"
+				},
+				{
+					"buffer": 3,
+					"file": "Image/inc/ImageBuilder.hpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 273,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								110,
+								110
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/C++/C++.sublime-syntax"
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 7,
+					"type": "text"
+				},
+				{
+					"buffer": 4,
+					"file": "Image/makefile",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 1265,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								862,
+								862
+							]
+						],
+						"settings":
+						{
+							"syntax": "Packages/Makefile/Makefile.sublime-syntax",
+							"translate_tabs_to_spaces": false
+						},
+						"translation.x": 0.0,
+						"translation.y": 0.0,
+						"zoom_level": 1.0
+					},
+					"stack_index": 8,
+					"type": "text"
+				},
+				{
+					"buffer": 5,
+					"file": "Image/main.cpp",
+					"semi_transient": false,
+					"settings":
+					{
+						"buffer_size": 2917,
+						"regions":
+						{
+						},
+						"selection":
+						[
+							[
+								900,
+								900
 							]
 						],
 						"settings":
@@ -614,57 +709,56 @@
 							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 513.0,
+						"translation.y": 570.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 3,
+					"stack_index": 4,
 					"type": "text"
 				},
 				{
-					"buffer": 3,
-					"file": "src/materialTypes/TextMaterialV2.cpp",
+					"buffer": 6,
+					"file": "Image/src/Image.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 3625,
+						"buffer_size": 1201,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								2225,
-								2225
+								20,
+								20
 							]
 						],
 						"settings":
 						{
 							"syntax": "Packages/C++/C++.sublime-syntax",
-							"tab_size": 4,
-							"translate_tabs_to_spaces": true
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
-						"translation.y": 608.0,
+						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 1,
+					"stack_index": 5,
 					"type": "text"
 				},
 				{
-					"buffer": 4,
-					"file": "ExternalLibs/main.cpp",
+					"buffer": 7,
+					"file": "/home/artur/Dokumenty/Sternik/02_Common/03_UdpSocket/src/Udp.cpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 22,
+						"buffer_size": 4007,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								22,
-								22
+								0,
+								0
 							]
 						],
 						"settings":
@@ -679,31 +773,32 @@
 					"type": "text"
 				},
 				{
-					"buffer": 5,
-					"file": "assets/Shaders/text.vert.glsl",
+					"buffer": 8,
+					"file": "/home/artur/Dokumenty/Sternik/02_Common/03_UdpSocket/inc/Udp.hpp",
 					"semi_transient": false,
 					"settings":
 					{
-						"buffer_size": 366,
+						"buffer_size": 612,
 						"regions":
 						{
 						},
 						"selection":
 						[
 							[
-								325,
-								325
+								0,
+								0
 							]
 						],
 						"settings":
 						{
-							"syntax": "Packages/Text/Plain text.tmLanguage"
+							"syntax": "Packages/C++/C++.sublime-syntax",
+							"translate_tabs_to_spaces": false
 						},
 						"translation.x": 0.0,
 						"translation.y": 0.0,
 						"zoom_level": 1.0
 					},
-					"stack_index": 2,
+					"stack_index": 1,
 					"type": "text"
 				}
 			]

@@ -1,8 +1,8 @@
-#ifndef H_Image
-#define H_Image
+#ifndef H_ImageData
+#define H_ImageData
 #include <string>
 
-class Image
+class ImageData
 {
 	bool m_hasAlpha;
 	bool m_hasCompletedWithNoErrors = true;
@@ -12,12 +12,13 @@ class Image
 	int m_width, m_height;
 	void *m_textureImage = 0;
 
+	void PrepareTexture();
 public:
-	Image(bool isOk = false);
-	Image(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage);
-	Image(const Image& cpy);
+	ImageData(bool isOk = false);
+	ImageData(int width, int height, bool hasAlpha, void *textureImage, int sizeOfImage);
+	ImageData(const ImageData& cpy);
 
-	~Image();
+	~ImageData();
 
 	bool LoadedOk()
 	{
@@ -33,7 +34,7 @@ public:
 		return m_height;
 	}
 
-	void PrepareTexture();
+	void SendTextureToGPU(int m_width, int m_height, void *m_textureImage = 0);
 
 	uint GetTextureID();
 };

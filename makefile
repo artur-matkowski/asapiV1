@@ -30,6 +30,7 @@ DEPS 		+= 	Image
 DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
+STATIC_LINK		= ./ExternalLibs/libjpeg-turbo/build/libturbojpeg.a
 
 #################################################################################
 
@@ -40,7 +41,7 @@ release: CC += -O3
 release: $(SOURCES) $(OUT)
 
 $(OUT):
-	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) -lpthread -lfreetype -Iglm 
+	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) $(STATIC_LINK) -lpthread -lfreetype -Iglm 
 
 l:
 	$(DEPS_INC)

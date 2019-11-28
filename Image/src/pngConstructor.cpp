@@ -5,7 +5,7 @@
 #include "LOG.hpp"
 
 
-Image pngConstructor::CunstructImageObject()
+ImageData pngConstructor::CunstructImageObject()
 {
 	png_structp png_ptr;
     png_infop info_ptr;
@@ -16,7 +16,7 @@ Image pngConstructor::CunstructImageObject()
     if ((fp = fopen(filename.c_str(), "rb")) == NULL)
     {
         LOG_WARNING("File \"%s\" not founded", filename.c_str());
-        return Image(false);
+        return ImageData(false);
     }
  
     /* Create and initialize the png_struct
@@ -37,7 +37,7 @@ Image pngConstructor::CunstructImageObject()
     {
         LOG_WARNING("Failed to create png_read_struct", 0);
         fclose(fp);
-        return Image(false);
+        return ImageData(false);
     }
  
     /* Allocate/initialize the memory
@@ -47,7 +47,7 @@ Image pngConstructor::CunstructImageObject()
         fclose(fp);
         png_destroy_read_struct(&png_ptr, NULL, NULL);
         LOG_WARNING("Failed to create png_info_struct", 0);
-        return Image(false);
+        return ImageData(false);
     }
  
     /* Set error handling if you are
@@ -67,7 +67,7 @@ Image pngConstructor::CunstructImageObject()
         /* If we get here, we had a
          * problem reading the file */
         LOG_WARNING("Failed libpng", 0);
-        return Image(false);
+        return ImageData(false);
     }
  
     /* Set up the output control if
@@ -124,5 +124,5 @@ Image pngConstructor::CunstructImageObject()
     fclose(fp);
 
     /* That's it */
-    return Image(width, height, true, textureImage, row_bytes * height);
+    return ImageData(width, height, true, textureImage, row_bytes * height);
 }
