@@ -23,6 +23,7 @@ OBJECTS 	= $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
 HEADER_DEPS += 	-IExternalLibs
+HEADER_DEPS += 	-I./ExternalLibs/libjpeg-turbo
 DEPS 		+= 	../02_Common/01_C-Logger
 DEPS 		+= 	../02_Common/03_UdpSocket
 DEPS 		+=	../02_Common/05_EventSystem

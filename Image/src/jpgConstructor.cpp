@@ -11,6 +11,12 @@ ImageData jpgConstructor::CunstructImageObject()
 
 	_compressedImage = (unsigned char*) LoadBinaryDataFromFile(filename.c_str(), _jpegSize);
 
+    return CunstructImageObject(_compressedImage, _jpegSize, filename.c_str());
+}
+
+
+ImageData jpgConstructor::CunstructImageObject(unsigned char* _compressedImage, int _jpegSize, const char* sourceName)
+{
 	int jpegSubsamp, width, height;
 
 	tjhandle _jpegDecompressor = tjInitDecompress();
@@ -23,16 +29,17 @@ ImageData jpgConstructor::CunstructImageObject()
 
 	if(result != 0)
 	{
-        LOG_WARNING("Failed to decompress \"%s\" ", filename.c_str());
+		if(sourceName != 0)
+        	LOG_WARNING("Failed to decompress \"%s\" ", sourceName);
+		else
+        	LOG_WARNING("Failed to decompress jpeg stream frame", 0);
+
         return ImageData(false);
 	}
 
     LOG_DEBUG("jpg loaded w:%d h:%d fsize:%d", width, height, _jpegSize);
 
 	tjDestroy(_jpegDecompressor);
-
-	//Dispouse(_compressedImage);
-
 
 
     return ImageData(width, height, true, buffer, -1);
