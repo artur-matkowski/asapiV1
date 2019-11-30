@@ -4,3 +4,6 @@
 [submodule "ExternalLibs/libjpeg-turbo"]
 	path = ExternalLibs/libjpeg-turbo
 	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
+[submodule "ExternalLibs/C-Logger"]
+	path = ExternalLibs/C-Logger
+	url = git@gitlab.com:sternik.development.team/C-Logger.git
