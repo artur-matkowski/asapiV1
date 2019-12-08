@@ -65,7 +65,7 @@ public:
 			LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
 		}
 		*/
-		Debug::Trace << "Shader uniform type for uniform " << _name << " in shader " << shaderName << ", not suported" << std::endl;
+		Debug::Trace(DebugLevel::WARNING) << "Shader uniform type for uniform " << _name << " in shader " << shaderName << ", not suported" << std::endl;
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform(){};
