@@ -1,7 +1,2 @@
-obj/*.o
-Image/obj/*.o
-*.out
-Image/*.out
-Logs/*.txt
-*.sublime-*
-*.a
+build/*
+Logs/*

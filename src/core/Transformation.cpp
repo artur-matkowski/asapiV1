@@ -1,7 +1,7 @@
 #include "Transformation.hpp"
 #include "glm.hpp"
 #include "OgleSystems.hpp"
-#include "glm/gtx/string_cast.hpp"
+#include "gtx/string_cast.hpp"
 
 Transformation::Transformation()
 {

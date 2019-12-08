@@ -1,6 +1,6 @@
 #ifndef H_Texture
 #define H_Texture
-#include "../Image/inc/ImageDataBuilder.hpp"
+#include "ImageDataBuilder.hpp"
 #include "ComponentBase.hpp"
 #include <map>
 

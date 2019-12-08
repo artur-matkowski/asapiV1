@@ -2,7 +2,7 @@
 #define H_TextureStream
 #include <mutex>
 #include <thread>
-#include "../Image/inc/ImageDataBuilder.hpp"
+#include "ImageDataBuilder.hpp"
 #include "ComponentBase.hpp"
 #include <map>
 

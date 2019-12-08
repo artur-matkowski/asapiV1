@@ -1,9 +1,9 @@
-[submodule "libjpeg-turbo"]
-	path = libjpeg-turbo
-	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
+[submodule "modules/001-modules-c_logger"]
+	path = modules/001-modules-c_logger
+	url = git@gitlab.com:arturespl/001-modules-c_logger.git
+[submodule "modules/001-modules-events"]
+	path = modules/001-modules-events
+	url = git@gitlab.com:arturespl/001-modules-events.git
 [submodule "ExternalLibs/libjpeg-turbo"]
 	path = ExternalLibs/libjpeg-turbo
 	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
-[submodule "ExternalLibs/C-Logger"]
-	path = ExternalLibs/C-Logger
-	url = git@gitlab.com:sternik.development.team/C-Logger.git
