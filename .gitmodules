@@ -4,6 +4,6 @@
 [submodule "modules/001-modules-events"]
 	path = modules/001-modules-events
 	url = git@gitlab.com:arturespl/001-modules-events.git
-[submodule "ExternalLibs/libjpeg-turbo"]
-	path = ExternalLibs/libjpeg-turbo
+[submodule "libs/libjpeg-turbo"]
+	path = libs/libjpeg-turbo
 	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
