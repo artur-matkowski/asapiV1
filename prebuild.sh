@@ -7,8 +7,10 @@ mkdir -p Logs
 mkdir -p build 
 mkdir -p build/rel
 mkdir -p build/rel/obj
+mkdir -p build/rel/lib
 mkdir -p build/dbg
 mkdir -p build/dbg/obj
+mkdir -p build/dbg/lib
 
 ln -s ../../assets/ build/dbg/assets
 ln -s ../../assets/ build/rel/assets
@@ -19,6 +21,8 @@ if [ $1 = "--only-folders" ]; then
 		cp -r ./$i/build/rel/obj/ ./build/rel/
 		cp -r ./$i/build/dbg/obj/ ./build/dbg/
 	done
+	cp ./libs/libjpeg-turbo/build/libturbojpeg.a ./build/rel/lib/libturbojpeg.a
+	cp ./libs/libjpeg-turbo/build/libturbojpeg.a ./build/dbg/lib/libturbojpeg.a
 	exit 0
 fi
 
@@ -41,6 +45,8 @@ cd libs/libjpeg-turbo/build
 cmake -G"Unix Makefiles"  ../
 make
 cd ../../../
+cp ./libs/libjpeg-turbo/build/libturbojpeg.a ./build/rel/lib/libturbojpeg.a
+cp ./libs/libjpeg-turbo/build/libturbojpeg.a ./build/dbg/lib/libturbojpeg.a
 
 #Image/prebuild.sh
 #make -C Image

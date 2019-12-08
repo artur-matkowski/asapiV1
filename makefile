@@ -1,4 +1,4 @@
-OUT		  	= $(shell basename $(CURDIR)).out
+OUT		  	= $(shell basename $(CURDIR))
 CC 		  	= g++ -std=c++11 -g
 
 CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype
@@ -29,7 +29,7 @@ DEPS 		+= 	modules
 DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
-STATIC_LINK		= ./libs/libjpeg-turbo/build/libturbojpeg.a
+#STATIC_LINK	= ./libs/libjpeg-turbo/build/libturbojpeg.a
 
 #################################################################################
 
@@ -38,23 +38,25 @@ all:
 	make debug
 	make release
 
-debug: CC += -g -DLOG_LEVEL=DebugLevel::ALL
-debug: BUILDPATH = build/dbg/
-debug: OBJDIR = build/dbg/obj/
-debug: OBJECTS = $(SOURCES:%.cpp=$(OBJDIR)%.o)
-#debug: DEPS_OBJ		= 	$(addsuffix /build/dbg/obj/*,$(DEPS))
+debug: CC 			+= -g -DLOG_LEVEL=DebugLevel::ALL
+debug: BUILDPATH 	= build/dbg/
+debug: OBJDIR 		= build/dbg/obj/
+debug: OBJECTS 		= $(SOURCES:%.cpp=$(OBJDIR)%.o)
+debug: STATIC_LINK	= $(BUILDPATH)lib/*.a
 debug: $(SOURCES) $(OUT) 
+	ar rcs build/dbg/lib/lib$(OUT).a build/dbg/obj/*.o
 
-release: CC += -O3 -DLOG_LEVEL=DebugLevel::INFO -DNOTRACE
-release: BUILDPATH = build/rel/
-release: OBJDIR = build/rel/obj/
-release: OBJECTS = $(SOURCES:%.cpp=$(OBJDIR)%.o)
-#release: DEPS_OBJ		= 	$(addsuffix /build/rel/obj/*,$(DEPS))
+release: CC 			+= -O3 -DLOG_LEVEL=DebugLevel::INFO -DNOTRACE
+release: BUILDPATH 		= build/rel/
+release: OBJDIR 		= build/rel/obj/
+release: OBJECTS 		= $(SOURCES:%.cpp=$(OBJDIR)%.o)
+release: STATIC_LINK	= $(BUILDPATH)lib/*.a
 release: $(SOURCES) $(OUT) 
+	ar rcs build/rel/lib/lib$(OUT).a build/rel/obj/*.o
 
 
 $(OUT):
-	$(CC) -o $(BUILDPATH)$@ $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(OBJDIR)* main.cpp $(DEPGL) $(STATIC_LINK) -lpthread -lfreetype -Iglm 
+	$(CC) -o $(BUILDPATH)$@.out $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(OBJDIR)* main.cpp $(DEPGL) $(STATIC_LINK) -lpthread -lfreetype -Iglm 
 
 
 $(SOURCES): $(INCDIR)$(@.hpp) $(SRCDIR)$@
