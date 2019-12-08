@@ -1,7 +1,7 @@
 #ifndef _H_TYPES
 #define _H_TYPES
 #include "glm.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 
 #include <iostream>
 

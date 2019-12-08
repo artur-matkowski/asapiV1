@@ -1,5 +1,5 @@
 #include "FontStyle.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 #include "OgleSystems.hpp"
 
 //FreeType Headers
@@ -17,12 +17,12 @@ FontStyle::FontStyle(const string& path, int size){
     FT_Library ft;
     // All functions return a value different than 0 whenever an error occurred
     if (FT_Init_FreeType(&ft))
-    	LOG_ERROR("ERROR::FREETYPE: Could not init FreeType Library", 0);
+        Debug::Trace(DebugLevel::ERROR) << "ERROR::FREETYPE: Could not init FreeType Library" << std::endl;
 
     // Load font as face
     FT_Face face;
     if (FT_New_Face(ft, path.c_str(), 0, &face))
-        LOG_ERROR("ERROR::FREETYPE: Failed to load font", 0);
+        Debug::Trace(DebugLevel::ERROR) << "ERROR::FREETYPE: Failed to load font" << std::endl;
 
     // Set size to load glyphs as
     FT_Set_Pixel_Sizes(face, 0, size);
@@ -34,7 +34,7 @@ FontStyle::FontStyle(const string& path, int size){
         // Load character glyph 
         if (FT_Load_Char(face, c, FT_LOAD_RENDER))
         {
-            LOG_ERROR("ERROR::FREETYTPE: Failed to load Glyph", 0);
+            Debug::Trace(DebugLevel::ERROR) << "ERROR::FREETYTPE: Failed to load Glyph" << std::endl;
             continue;
         }
         // Generate texture

@@ -4,7 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include "OgleSystems.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 
 
 
@@ -25,7 +25,8 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 		VertexShaderCode = sstr.str();
 		VertexShaderStream.close();
 	}else{
-		LOG_ERROR("Impossible to open %s. Are you in the right directory ? Don't forget to read the FAQ !", vertex_file_path);
+
+		Debug::Trace(DebugLevel::ERROR) << "Impossible to open "<< vertex_file_path <<". Are you in the right directory ? Don't forget to read the FAQ !" << std::endl;
 		return -1;
 	}
 
@@ -43,7 +44,7 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 	int InfoLogLength;
 
 	// Compile Vertex Shader
-	LOG_INFO("Compiling shader : %s", vertex_file_path);
+	Debug::Trace(DebugLevel::INFO) << "Compiling shader : " << vertex_file_path << std::endl;
 	char const * VertexSourcePointer = VertexShaderCode.c_str();
 	glShaderSource(VertexShaderID, 1, &VertexSourcePointer , NULL);
 	glCompileShader(VertexShaderID);
@@ -54,11 +55,11 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 	if ( InfoLogLength > 0 ){
 		std::vector<char> VertexShaderErrorMessage(InfoLogLength+1);
 		glGetShaderInfoLog(VertexShaderID, InfoLogLength, NULL, &VertexShaderErrorMessage[0]);
-		LOG_ERROR("%s", &VertexShaderErrorMessage[0]);
+		Debug::Trace(DebugLevel::ERROR) << &VertexShaderErrorMessage[0] << std::endl;
 	}
 
 	// Compile Fragment Shader
-	LOG_INFO("Compiling shader : %s", fragment_file_path);
+	Debug::Trace(DebugLevel::INFO) << "Compiling shader : " << fragment_file_path << std::endl;
 	char const * FragmentSourcePointer = FragmentShaderCode.c_str();
 	glShaderSource(FragmentShaderID, 1, &FragmentSourcePointer , NULL);
 	glCompileShader(FragmentShaderID);
@@ -69,11 +70,11 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 	if ( InfoLogLength > 0 ){
 		std::vector<char> FragmentShaderErrorMessage(InfoLogLength+1);
 		glGetShaderInfoLog(FragmentShaderID, InfoLogLength, NULL, &FragmentShaderErrorMessage[0]);
-		LOG_ERROR("%s", &FragmentShaderErrorMessage[0]);
+		Debug::Trace(DebugLevel::ERROR) << FragmentShaderErrorMessage[0] << std::endl;
 	}
 
 	// Link the program
-	LOG_INFO("Linking program", 0);
+	Debug::Trace(DebugLevel::INFO) << "Linking program" << std::endl;
 	GLuint ProgramID = glCreateProgram();
 	glAttachShader(ProgramID, VertexShaderID);
 	glAttachShader(ProgramID, FragmentShaderID);
@@ -92,7 +93,7 @@ GLuint LoadShaders(const char * vertex_file_path,const char * fragment_file_path
 	if ( InfoLogLength > 0 ){
 		std::vector<char> ProgramErrorMessage(InfoLogLength+1);
 		glGetProgramInfoLog(ProgramID, InfoLogLength, NULL, &ProgramErrorMessage[0]);
-		LOG_ERROR("%s", &ProgramErrorMessage[0]);
+		Debug::Trace(DebugLevel::ERROR) << ProgramErrorMessage[0] << std::endl;
 	}
 	
 	glDetachShader(ProgramID, VertexShaderID);

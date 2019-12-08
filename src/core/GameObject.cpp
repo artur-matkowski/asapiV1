@@ -66,11 +66,11 @@ void GameObject::OnAttach(GameObject * _Parent)
 {
 	if(Parent!=0)
 	{
-		LOG_DEBUG("overriding parent GO: %s", getPath().c_str());
+		Debug::Trace << "overriding parent GO: " << getPath() << std::endl;
 	}
 	Parent = _Parent;
 
-	LOG_DEBUG("GameObject::OnAttach %s", name.c_str());
+	Debug::Trace << "GameObject::OnAttach " << name << std::endl;
 	transform.SetParent(&_Parent->transform);
 }
 

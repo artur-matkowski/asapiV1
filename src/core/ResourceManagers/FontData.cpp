@@ -32,7 +32,7 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
 	//Load the Glyph for our character.
 	if(FT_Load_Glyph( face, FT_Get_Char_Index( face, ch ), FT_LOAD_DEFAULT ))
 	{
-		LOG_WARNING("FT_Load_Glyph failed", 0);
+		Debug::Trace(DebugLevel::WARNING) << "FT_Load_Glyph failed" << std::endl;
 		return;
 	}
 
@@ -40,7 +40,7 @@ void make_dlist ( FT_Face face, char ch, GLuint list_base, GLuint * tex_base ) {
     FT_Glyph glyph;
     if(FT_Get_Glyph( face->glyph, &glyph ))
     {
-		LOG_WARNING("FT_Get_Glyph failed", 0);
+		Debug::Trace(DebugLevel::WARNING) << "FT_Get_Glyph failed" << std::endl;
 		return;
     }
 
@@ -161,7 +161,7 @@ font_data::font_data(const char * fname, unsigned int h) {
 	FT_Library library;
 	if (FT_Init_FreeType( &library )) 
 	{
-		LOG_WARNING("FT_Init_FreeType failed", 0);
+		Debug::Trace(DebugLevel::WARNING) << "FT_Init_FreeType failed" << std::endl;
 		return;
 	}
 
@@ -174,7 +174,7 @@ font_data::font_data(const char * fname, unsigned int h) {
 	//as FT_New_Face will die if the font file does not exist or is somehow broken.
 	if (FT_New_Face( library, fname, 0, &face )) 
 	{
-		LOG_WARNING("FT_New_Face failed (there is probably a problem with your font file)", 0);
+		Debug::Trace(DebugLevel::WARNING) << "FT_New_Face failed (there is probably a problem with your font file)" << std::endl;
 		return;
 	}
 

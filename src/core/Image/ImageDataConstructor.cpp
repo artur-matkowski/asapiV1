@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "LOG.hpp"
+#include "Log.hpp"
 
 
 void* ImageDataConstructor::LoadBinaryDataFromFile(const char* filename,  int & size)
@@ -11,7 +11,7 @@ void* ImageDataConstructor::LoadBinaryDataFromFile(const char* filename,  int & 
  
     if ((fp = fopen(filename, "rb")) == NULL)
     {
-        LOG_WARNING("File \"%s\" not founded", filename);
+        Debug::Trace(DebugLevel::WARNING) << "File \""<< filename <<"\" not founded" << std::endl;
         return 0;
     }
 
@@ -24,7 +24,7 @@ void* ImageDataConstructor::LoadBinaryDataFromFile(const char* filename,  int & 
 
 	if( fread(mem, size, 1, fp) != 1)
 	{
-		LOG_WARNING("Error while loading file %s", filename);
+		Debug::Trace(DebugLevel::WARNING) << "Error while loading file " << filename;
 		return 0;
 	}
 

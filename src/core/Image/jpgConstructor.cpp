@@ -1,6 +1,6 @@
 #include "jpgConstructor.hpp"
 #include <turbojpeg.h>
-#include "LOG.hpp"
+#include "Log.hpp"
 
 #define COLOR_COMPONENTS 4
 
@@ -30,14 +30,14 @@ ImageData jpgConstructor::CunstructImageObject(unsigned char* _compressedImage, 
 	if(result != 0)
 	{
 		if(sourceName != 0)
-        	LOG_WARNING("Failed to decompress \"%s\" ", sourceName);
+			Debug::Trace(DebugLevel::WARNING) << "Failed to decompress \""<< sourceName <<"\" " << std::endl;
 		else
-        	LOG_WARNING("Failed to decompress jpeg stream frame", 0);
+        	Debug::Trace(DebugLevel::WARNING) << "Failed to decompress jpeg stream frame" << std::endl;
 
         return ImageData(false);
 	}
 
-    LOG_DEBUG("jpg loaded w:%d h:%d fsize:%d", width, height, _jpegSize);
+    Debug::Trace << "jpg loaded w:"<< width <<" h:"<< height <<" fsize:"<< _jpegSize << std::endl;
 
 	tjDestroy(_jpegDecompressor);
 

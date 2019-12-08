@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#include "LOG.hpp"
+#include "Log.hpp"
 
 void segmentatinFoultHendler(int sig) {
 
@@ -28,7 +28,7 @@ void segmentatinFoultHendler(int sig) {
 	for (j = 0; j < nptrs; j++)
 	    buff += string("\t") + string(strings[j]) + string("\n");
 
-	LOG_ERROR("\n%s", buff.c_str());
+	Debug::Trace(DebugLevel::ERROR) << buff << std::endl;
 
 	free(strings);
   	exit(1);
@@ -207,7 +207,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 		msg += "\t" + string(argv[i]);
 	}
 
-	LOG_INFO(msg.c_str(), 0);
+	Debug::Trace(DebugLevel::INFO) << msg << std::endl;
 
 
 	char* buff = 0;
@@ -223,7 +223,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	OGLESYSTEMS::getobj().pathToAssetFolder = assetFolderPath==0 ? string(buff) : string(assetFolderPath);
 
 
-	LOG_DEBUG( "App home folder: %s", OGLESYSTEMS::getobj().pathToExeFolder.c_str());
+	Debug::Trace << "App home folder: " << OGLESYSTEMS::getobj().pathToExeFolder << std::endl;
 
 
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
@@ -245,7 +245,8 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 
 	glClearColor(0.0, 0.0, 1.0, 0.0);
 
-	LOG_DEBUG("OGLE init", 0);
+
+	Debug::Trace << "OGLE init" << std::endl;
 	
 	OGLESYSTEMS::getobj().renderer = new Renderer(width , height);
 
@@ -255,15 +256,15 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 
 	if (err != GLEW_OK)
 	{
-		LOG_ERROR("Can't initialize GLEW", 0);
+		Debug::Trace(DebugLevel::ERROR) << "Can't initialize GLEW" << std::endl;
 		exit(1); 
 	}
 	if (!GLEW_VERSION_2_1) 
 	{
-		LOG_ERROR("No support for GLEW 2.1 API", 0);
+		Debug::Trace(DebugLevel::ERROR) << "No support for GLEW 2.1 API" << std::endl;
 	}
 
-	LOG_INFO("GL initialized with version: %s", glGetString(GL_VERSION));
+	Debug::Trace(DebugLevel::INFO) << "GL initialized with version: " << glGetString(GL_VERSION) << std::endl;
 
 }
 void OGLESYSTEMS::pushNodeTo2DHierarchy(GameObject* go)

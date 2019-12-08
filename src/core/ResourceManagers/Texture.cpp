@@ -1,5 +1,5 @@
 #include "Texture.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 
 uint Texture::m_previouslyBindedTextureID = 0;
 
@@ -13,7 +13,7 @@ Texture::Texture(std::string filename)
 
     SendTextureToGPU(texture->GetWidth(), texture->GetHeight(), texture->GetData());
 
-    LOG_DEBUG("Loading texture for first time %s textureId:%d, W:%d, H:%d", filename.c_str(), m_textureID, m_width, m_height);
+    Debug::Trace << "Loading texture for first time "<< filename <<" textureId:"<< m_textureID <<", W:"<< m_width <<", H:" << m_height << std::endl;
 
     delete imgConstructor;
     delete texture;

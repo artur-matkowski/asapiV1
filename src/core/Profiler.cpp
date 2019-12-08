@@ -1,5 +1,5 @@
 #include "Profiler.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 #include <arpa/inet.h>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -54,7 +54,7 @@ void PROFILER_SYSTEM::compileDataAfterFrame()
 		,maxTextureSwitchesPerFrame
 		,minTextureSwitchesPerFrame);
 
-	LOG_DEBUG(msg, 0);
+	Debug::Trace << msg << std::endl;
 
 
 	uniformsUpdatesPerFrame = 0;
@@ -74,7 +74,7 @@ void UdpWrite(const char * buff, int buffsize, const char* host, int port)
 
     if ( (s=socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) == -1)
     {
-		LOG_ERROR("Creating socket", 0);
+    	Debug::Trace(DebugLevel::ERROR) << "Creating socket" << std::endl;
 		exit(-1);
     }
 
@@ -84,14 +84,14 @@ void UdpWrite(const char * buff, int buffsize, const char* host, int port)
 
     if (inet_aton(host , &si_other.sin_addr) == 0) 
     {
-		LOG_ERROR("inet_aton() failed", 0);
+    	Debug::Trace(DebugLevel::ERROR) << "inet_aton() failed" << std::endl;
         exit(-1);
     }
 
     //send the message
     if (sendto(s, buff, buffsize , 0 , (struct sockaddr *) &si_other, slen)==-1)
     {
-		LOG_ERROR("sendto() Error while sending udp msg: {%s} to {%s:%d}", buff, host, port);
+		Debug::Trace(DebugLevel::ERROR) << "sendto() Error while sending udp msg: {"<< buff <<"} to {"<< host <<":"<< port <<"}" << std::endl;
 		exit(-1);
     }
 

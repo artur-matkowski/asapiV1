@@ -12,7 +12,7 @@ Uniform<float , 1>::Uniform(GLuint _shaderProgramID, const string& _name, const 
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 	if(location<0)
 	{
-		LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
 	}
 	
 	val[0] = 1.0f;
@@ -29,7 +29,7 @@ Uniform<float , 16>::Uniform(GLuint _shaderProgramID, const string& _name, const
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 	if(location<0)
 	{
-		LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
 	}
 	
 	val[0] = 1.0f;
@@ -48,7 +48,7 @@ Uniform<Vector3f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 	if(location<0)
 	{
-		LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
 	}
 
 	val[0] = Vector3f(1.0f, 0.0f, 0.0f);
@@ -66,7 +66,7 @@ Uniform<Vector4f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 	if(location<0)
 	{
-		LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
 	}
 
 	val[0] = Vector4f(1.0f, 0.0f, 0.0f, 1.0f);
@@ -85,7 +85,7 @@ Uniform<Vector2f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 	if(location<0)
 	{
-		LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+		Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
 	}
 
 	val[0] = Vector2f(0.0f, 0.0f);

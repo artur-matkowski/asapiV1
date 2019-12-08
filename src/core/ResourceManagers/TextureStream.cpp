@@ -1,5 +1,5 @@
 #include "TextureStream.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 #include <arpa/inet.h>
 #include <string.h>
 #include <sys/socket.h>
@@ -123,7 +123,7 @@ void TextureStream::ListeningThreadFunc()
 
 	if ((s=socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) == -1)
 	{
-		LOG_ERROR("Creating socket", 0);
+		Debug::Trace(DebugLevel::ERROR) << "Creating socket" << std::endl;
 		return;
 	}
 
@@ -137,10 +137,11 @@ void TextureStream::ListeningThreadFunc()
 	//bind socket to port
 	if( bind(s , (struct sockaddr*)&si_me, sizeof(si_me) ) == -1)
 	{
-		LOG_ERROR("Binding socket", 0);
+		Debug::Trace(DebugLevel::ERROR) << "Binding socket" << std::endl;
 		return;
 	}
-	LOG_INFO("Listening for udp jpeg stream on port %d", port);
+
+	Debug::Trace(DebugLevel::INFO) << "Listening for udp jpeg stream on port " << port << std::endl;
 
 	while( GetIsInLoop() )
 	{
@@ -188,7 +189,7 @@ void TextureStream::ListeningThreadFunc()
 
 		if (size == -1)
 		{
-			LOG_ERROR("recvfrom2", 0);
+			Debug::Trace(DebugLevel::ERROR) << "recvfrom2" << std::endl;
 		}
 	}
 }

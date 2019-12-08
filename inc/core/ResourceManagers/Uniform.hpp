@@ -7,7 +7,7 @@
 #include "SharedPtr.hpp"
 #include "Texture.hpp"
 #include "Types.hpp"
-#include "LOG.hpp"
+#include "Log.hpp"
 #include "Profiler.hpp"
 
 
@@ -65,7 +65,7 @@ public:
 			LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
 		}
 		*/
-		LOG_ERROR("Shader uniform type for uniform '%s' in shader '%s', not suported", _name.c_str(), shaderName.c_str());
+		Debug::Trace << "Shader uniform type for uniform " << _name << " in shader " << shaderName << ", not suported" << std::endl;
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
 	~Uniform(){};
@@ -73,11 +73,11 @@ public:
 
 	inline void SetUniform(const T* value)
 	{
-		LOG_ERROR("No valid glUniform overload for specified types", 0);
+		Debug::Trace(DebugLevel::ERROR) << "No valid glUniform overload for specified types" << std::endl;
 	};
 	inline void SetUniform(const T& value)
 	{
-		LOG_ERROR("No valid glUniform overload for specified types", 0);
+		Debug::Trace(DebugLevel::ERROR) << "No valid glUniform overload for specified types" << std::endl;
 	};
 };
 
@@ -161,7 +161,7 @@ public:
 		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
 		if(location<0)
 		{
-			LOG_ERROR("Can not determine uniform location shader:%s uniform name:%s", shaderName.c_str(), _name.c_str());
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:"<< _name <<"" << std::endl;
 		}
 		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}

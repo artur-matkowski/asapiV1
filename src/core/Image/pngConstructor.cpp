@@ -2,7 +2,7 @@
 #include <png.h>
 #include <cstring>
 #include <GL/glut.h>
-#include "LOG.hpp"
+#include "Log.hpp"
 
 
 ImageData pngConstructor::CunstructImageObject()
@@ -15,7 +15,7 @@ ImageData pngConstructor::CunstructImageObject()
  
     if ((fp = fopen(filename.c_str(), "rb")) == NULL)
     {
-        LOG_WARNING("File \"%s\" not founded", filename.c_str());
+        Debug::Trace(DebugLevel::WARNING) << "File \""<< filename <<"\" not founded" << std::endl;
         return ImageData(false);
     }
  
@@ -35,7 +35,7 @@ ImageData pngConstructor::CunstructImageObject()
  
     if (png_ptr == NULL) 
     {
-        LOG_WARNING("Failed to create png_read_struct", 0);
+        Debug::Trace(DebugLevel::WARNING) << "Failed to create png_read_struct" << std::endl;
         fclose(fp);
         return ImageData(false);
     }
@@ -46,7 +46,7 @@ ImageData pngConstructor::CunstructImageObject()
     if (info_ptr == NULL) {
         fclose(fp);
         png_destroy_read_struct(&png_ptr, NULL, NULL);
-        LOG_WARNING("Failed to create png_info_struct", 0);
+        Debug::Trace(DebugLevel::WARNING) << "Failed to create png_info_struct" << std::endl;
         return ImageData(false);
     }
  
@@ -66,7 +66,7 @@ ImageData pngConstructor::CunstructImageObject()
         fclose(fp);
         /* If we get here, we had a
          * problem reading the file */
-        LOG_WARNING("Failed libpng", 0);
+        Debug::Trace(DebugLevel::WARNING) << "Failed libpng" << std::endl;
         return ImageData(false);
     }
  
