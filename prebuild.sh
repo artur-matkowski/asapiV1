@@ -36,8 +36,8 @@ done
 
 echo -e "\e[32mWorking on libjpeg-turbo file...\e[0m"
 
-mkdir -p ExternalLibs/libjpeg-turbo/build
-cd ExternalLibs/libjpeg-turbo/build
+mkdir -p libs/libjpeg-turbo/build
+cd libs/libjpeg-turbo/build
 cmake -G"Unix Makefiles"  ../
 make
 cd ../../../

@@ -1,7 +1,7 @@
 OUT		  	= $(shell basename $(CURDIR)).out
 CC 		  	= g++ -std=c++11 -g
 
-CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
+CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype
 
 INCDIR	 	= inc/
 OBJDIR	 	= obj/
@@ -20,8 +20,7 @@ OBJECTS 	= $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 
 #INCLUDES += $(SOURCES:%.cpp=$(OBJDIR)%.hpp)
 
-HEADER_DEPS += 	-IExternalLibs
-HEADER_DEPS += 	-I./ExternalLibs/libjpeg-turbo
+HEADER_DEPS += 	-I./libs/libjpeg-turbo
 HEADER_DEPS += 	-I./libs/glm/
 #DEPS 		+= 	../02_Common/01_C-Logger
 #DEPS 		+= 	../02_Common/03_UdpSocket
@@ -30,7 +29,7 @@ DEPS 		+= 	modules
 DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
-STATIC_LINK		= ./ExternalLibs/libjpeg-turbo/build/libturbojpeg.a
+STATIC_LINK		= ./libs/libjpeg-turbo/build/libturbojpeg.a
 
 #################################################################################
 
