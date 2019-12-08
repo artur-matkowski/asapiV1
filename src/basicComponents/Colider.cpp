@@ -2,7 +2,7 @@
 #include "OGLE.hpp"
 #include "Shader.hpp"
 #include <math.h> 
-#include "glm/gtx/string_cast.hpp"
+#include "gtx/string_cast.hpp"
 
 #include <iostream>
 

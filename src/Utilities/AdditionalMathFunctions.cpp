@@ -1,5 +1,5 @@
 #include "AdditionalMathFunctions.hpp"
-#include "glm/glm.hpp"
+#include "glm.hpp"
 
 
 

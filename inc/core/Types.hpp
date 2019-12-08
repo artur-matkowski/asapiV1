@@ -1,6 +1,6 @@
 #ifndef _H_TYPES
 #define _H_TYPES
-#include "glm/glm.hpp"
+#include "glm.hpp"
 #include "LOG.hpp"
 
 #include <iostream>

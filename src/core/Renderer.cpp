@@ -1,7 +1,7 @@
 #include "Renderer.hpp"
 #include "OgleSystems.hpp"
 
-#include "glm/gtx/string_cast.hpp"
+#include "gtx/string_cast.hpp"
 #include <iostream>
 
 #define RENDER_COLIDERS

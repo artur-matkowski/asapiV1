@@ -1,6 +1,4 @@
-OUT		  	= $(shell basename $(CURDIR))
-EXTENSION 	= .out
-PREFIX 		= 
+OUT		  	= $(shell basename $(CURDIR)).out
 CC 		  	= g++ -std=c++11 -g
 
 CPPFLAGS 	= -I/usr/include/freetype2 -I/usr/include/freetype2/freetype -IExternalLibs/glm
@@ -24,10 +22,11 @@ OBJECTS 	= $(OBJECTS2:%.cpp=$(OBJDIR)%.o)
 
 HEADER_DEPS += 	-IExternalLibs
 HEADER_DEPS += 	-I./ExternalLibs/libjpeg-turbo
-DEPS 		+= 	../02_Common/01_C-Logger
-DEPS 		+= 	../02_Common/03_UdpSocket
-DEPS 		+=	../02_Common/05_EventSystem
-DEPS 		+= 	Image
+HEADER_DEPS += 	-I./libs/glm/
+#DEPS 		+= 	../02_Common/01_C-Logger
+#DEPS 		+= 	../02_Common/03_UdpSocket
+#DEPS 		+=	../02_Common/05_EventSystem
+DEPS 		+= 	modules
 DEPS_INC	= 	$(addprefix -I,$(shell find $(DEPS) -type d | grep inc))
 DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
@@ -35,17 +34,29 @@ STATIC_LINK		= ./ExternalLibs/libjpeg-turbo/build/libturbojpeg.a
 
 #################################################################################
 
-debug: CC += -g
-debug: $(SOURCES) $(OUT)
+all:
+	./prebuild.sh
+	make debug
+	make release
 
-release: CC += -O3
-release: $(SOURCES) $(OUT)
+debug: CC += -g -DLOG_LEVEL=DebugLevel::ALL
+debug: BUILDPATH = build/dbg/
+debug: OBJDIR = build/dbg/obj/
+debug: OBJECTS = $(SOURCES:%.cpp=$(OBJDIR)%.o)
+#debug: DEPS_OBJ		= 	$(addsuffix /build/dbg/obj/*,$(DEPS))
+debug: $(SOURCES) $(OUT) 
+
+release: CC += -O3 -DLOG_LEVEL=DebugLevel::INFO -DNOTRACE
+release: BUILDPATH = build/rel/
+release: OBJDIR = build/rel/obj/
+release: OBJECTS = $(SOURCES:%.cpp=$(OBJDIR)%.o)
+#release: DEPS_OBJ		= 	$(addsuffix /build/rel/obj/*,$(DEPS))
+release: $(SOURCES) $(OUT) 
+
 
 $(OUT):
-	$(CC) -o $(PREFIX)$@$(EXTENSION) $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPS_OBJ) $(OBJDIR)* $(DEPOBJ) main.cpp $(DEPGL) $(STATIC_LINK) -lpthread -lfreetype -Iglm 
+	$(CC) -o $(BUILDPATH)$@ $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(OBJDIR)* main.cpp $(DEPGL) $(STATIC_LINK) -lpthread -lfreetype -Iglm 
 
-l:
-	$(DEPS_INC)
 
 $(SOURCES): $(INCDIR)$(@.hpp) $(SRCDIR)$@
 	$(CC) -c $(CPPFLAGS) $(INCSTRUCTURE) $(HEADER_DEPS) $(DEPS_INC) $(DEPGL) $(@).cpp -o $(OBJDIR)$(notdir $@).o $(DEPGL) -lpthread -lfreetype -Iglm 
@@ -55,7 +66,8 @@ test:
 	@$(MAKE) r
 
 clean: 
-	rm -f $(OUT)$(EXTENSION) $(OBJDIR)*
+	rm -fr build/*
+	./prebuild.sh --only-folders
 
 r:
 	./${OUT}	
@@ -72,5 +84,3 @@ install:
 
 $(DEPS): 
 	+$(MAKE) -C $(DEPS)
-
-all: $(DEPS) __Start__
