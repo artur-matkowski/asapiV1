@@ -39,6 +39,7 @@ all:
 	make release
 
 debug: CC 			+= -g -DLOG_LEVEL=DebugLevel::ALL
+#debug: CC 			+= -DPROFILER_ACTIVE
 debug: BUILDPATH 	= build/dbg/
 debug: OBJDIR 		= build/dbg/obj/
 debug: OBJECTS 		= $(SOURCES:%.cpp=$(OBJDIR)%.o)

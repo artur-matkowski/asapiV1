@@ -6,7 +6,7 @@
 #include "sys/times.h"
 #include "sys/vtimes.h"
 
-#define PROFILER_ACTIVE
+//#define PROFILER_ACTIVE
 
 class PROFILER_SYSTEM
 {
