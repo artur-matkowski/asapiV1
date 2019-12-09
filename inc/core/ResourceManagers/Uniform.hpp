@@ -81,71 +81,207 @@ public:
 	};
 };
 
-template<> inline void Uniform<float, 1>::SetUniform(const float& value)
+
+template<>
+class Uniform<float, 1>: public UniformBase
 {
-    if( fabs(val[0]-value) > PRECISION )
+	float val[1];
+
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
 	{
-		UNIFORMUPDATE();
-		//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
-		val[0] = value;
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
+		}
+		
+		val[0] = 1.0f;
 		glUniform1f(location, this->val[0]);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
+	~Uniform(){};
+
+
+	inline void SetUniform(const float& value)
+	{
+	    if( fabs(val[0]-value) > PRECISION )
+		{
+			UNIFORMUPDATE();
+			//LOG_DEBUG("UPDATING Uniform float prev:%.6f new:%.6f diff:%.6f", val[0], value, val[0]-value);
+			val[0] = value;
+			glUniform1f(location, this->val[0]);
+		}
+	};
 };
 
-template<> inline void Uniform<float, 16>::SetUniform(const float* value)
-{
-	/*
-	float diff = 0.0f;
-	for(int i=0; i<16; ++i)
-	{
-		diff += fabs(val[i]-value[i]);
-	}
 
-    if( diff > PRECISION )*/
+template<>
+class Uniform<float, 16>: public UniformBase
+{
+	float val[16];
+
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
 	{
-		UNIFORMUPDATE();
-		/*
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
+		}
+		
+		val[0] = 1.0f;
+		glUniformMatrix4fv(location, 1, GL_FALSE, this->val);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+	}
+	~Uniform(){};
+
+
+	inline void SetUniform(const float* value)
+	{
+	    /*
+		float diff = 0.0f;
 		for(int i=0; i<16; ++i)
 		{
-			val[i] = value[i];
-		}*/
-		glUniformMatrix4fv(location, 1, GL_FALSE, value);
-	}
+			diff += fabs(val[i]-value[i]);
+		}
+
+	    if( diff > PRECISION )*/
+		{
+			UNIFORMUPDATE();
+			/*
+			for(int i=0; i<16; ++i)
+			{
+				val[i] = value[i];
+			}*/
+			glUniformMatrix4fv(location, 1, GL_FALSE, value);
+		}
+	};
 };
 
-template<> inline void Uniform<Vector3f, 1>::SetUniform(const Vector3f& value)
+
+template<>
+class Uniform<Vector3f, 1>: public UniformBase
 {
-	if( glm::distance( val[0], value) > PRECISION )
+	Vector3f val[1];
+
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
 	{
-		UNIFORMUPDATE();
-		//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
-		val[0] = value;
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
+		}
+
+		val[0] = Vector3f(1.0f, 0.0f, 0.0f);
 		glUniform3fv(location, 1, (float*)this->val);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
-}
+	~Uniform(){};
 
-template<> inline void Uniform<Vector4f, 1>::SetUniform(const Vector4f& value)
-{
-	if( glm::distance( val[0], value) > PRECISION )
+
+	inline void SetUniform(const Vector3f& value)
 	{
-		UNIFORMUPDATE();
-		//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
-		val[0] = value;
+	    if( glm::distance( val[0], value) > PRECISION )
+		{
+			UNIFORMUPDATE();
+			//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
+			val[0] = value;
+			glUniform3fv(location, 1, (float*)this->val);
+		}
+	};
+};
+
+
+template<>
+class Uniform<Vector4f, 1>: public UniformBase
+{
+	Vector4f val[1];
+
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
+	{
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
+		}
+
+		val[0] = Vector4f(1.0f, 0.0f, 0.0f, 1.0f);
 		glUniform4fv(location, 1, (float*)this->val);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
-}
+	~Uniform(){};
 
 
-template<> inline void Uniform<Vector2f, 1>::SetUniform(const Vector2f& value)
-{
-	if( glm::distance( val[0], value) > PRECISION )
+	inline void SetUniform(const Vector4f& value)
 	{
-		UNIFORMUPDATE();
-		//LOG_DEBUG("UPDATING Uniform Vector2f", 0);
-		val[0] = value;
+	    if( glm::distance( val[0], value) > PRECISION )
+		{
+			UNIFORMUPDATE();
+			//LOG_DEBUG("UPDATING Uniform Vector3f", 0);
+			val[0] = value;
+			glUniform4fv(location, 1, (float*)this->val);
+		}
+	};
+};
+
+
+
+template<>
+class Uniform<Vector2f, 1>: public UniformBase
+{
+	Vector2f val[1];
+
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+		:UniformBase(_shaderProgramID, _name, shaderName)
+	{
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:" << _name << std::endl;
+		}
+
+		val[0] = Vector2f(0.0f, 0.0f);
 		glUniform2fv(location, 1, (float*)this->val);
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 	}
-}
+	~Uniform(){};
+
+
+	inline void SetUniform(const Vector2f& value)
+	{
+	    if( glm::distance( val[0], value) > PRECISION )
+		{
+			UNIFORMUPDATE();
+			//LOG_DEBUG("UPDATING Uniform Vector2f", 0);
+			val[0] = value;
+			glUniform2fv(location, 1, (float*)this->val);
+		}
+	};
+};
+
 
 template<>
 class Uniform<Texture, 1>: public UniformBase

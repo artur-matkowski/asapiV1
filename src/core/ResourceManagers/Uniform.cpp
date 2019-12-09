@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-
+/*
 template<>
 Uniform<float , 1>::Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
 	:UniformBase(_shaderProgramID, _name, shaderName)
@@ -36,9 +36,9 @@ Uniform<float , 16>::Uniform(GLuint _shaderProgramID, const string& _name, const
 	glUniformMatrix4fv(location, 1, GL_FALSE, this->val);
 	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
+*/
 
-
-
+/*
 template<>
 Uniform<Vector3f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
 	:UniformBase(_shaderProgramID, _name, shaderName)
@@ -55,8 +55,8 @@ Uniform<Vector3f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	glUniform3fv(location, 1, (float*)this->val);
 	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
-
-
+*/
+/*
 template<>
 Uniform<Vector4f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
 	:UniformBase(_shaderProgramID, _name, shaderName)
@@ -73,9 +73,9 @@ Uniform<Vector4f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	glUniform4fv(location, 1, (float*)this->val);
 	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
+*/
 
-
-
+/*
 template<>
 Uniform<Vector2f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
 	:UniformBase(_shaderProgramID, _name, shaderName)
@@ -92,3 +92,4 @@ Uniform<Vector2f , 1>::Uniform(GLuint _shaderProgramID, const string& _name, con
 	glUniform2fv(location, 1, (float*)this->val);
 	//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
 }
+*/
