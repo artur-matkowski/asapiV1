@@ -4,6 +4,7 @@
 #include "TextMaterialV2.hpp"
 #include "TextureBlendMaterial.hpp"
 #include "TexturedShadedMaterial.hpp"
+#include "TexturedStreamedMaterial.hpp"
 #include "SlimakMaterial.hpp"
 
 

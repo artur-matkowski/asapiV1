@@ -6,6 +6,7 @@
 #include "OpenGL.hpp"
 #include "SharedPtr.hpp"
 #include "Texture.hpp"
+#include "TextureStream.hpp"
 #include "Types.hpp"
 #include "Log.hpp"
 #include "Profiler.hpp"
@@ -330,6 +331,59 @@ public:
 	}
 
 	inline SharedPtr<Texture> GetTexture()
+	{
+		return val;
+	}
+};
+
+
+template<>
+class Uniform<TextureStream, 1>: public UniformBase
+{
+	SharedPtr<TextureStream> val;
+
+public:
+	Uniform(GLuint _shaderProgramID, const string& _name, const string& shaderName)
+	:UniformBase(_shaderProgramID, _name, shaderName)
+	{
+		m_shaderProgram = _shaderProgramID;
+		glUseProgram(m_shaderProgram);
+		location = glGetUniformLocation(_shaderProgramID, _name.c_str());
+		if(location<0)
+		{
+			Debug::Trace(DebugLevel::ERROR) << "Can not determine uniform location shader:"<< shaderName <<" uniform name:"<< _name <<"" << std::endl;
+		}
+		//LOG_DEBUG("Uniform initialization shader:%s programID:%d UniformLocation:%d", _name.c_str(), _shaderProgramID, location);
+	}
+	~Uniform(){};
+
+	inline void SetUniform(const SharedPtr<TextureStream>& value, GLenum activeTextureUnit)
+	{
+		val = value;
+
+		glActiveTexture(GL_TEXTURE0 + activeTextureUnit);
+
+		val->BindTexture();
+		
+	    glUniform1i(location, activeTextureUnit);
+
+	    TEXTURESWITCH();
+		UNIFORMUPDATE();
+	}
+
+	inline void SendUniform(GLenum activeTextureUnit)
+	{
+		glActiveTexture(GL_TEXTURE0 + activeTextureUnit);
+
+		val->BindTexture();
+		
+	    glUniform1i(location, activeTextureUnit);
+	    
+	    TEXTURESWITCH();
+		UNIFORMUPDATE();
+	}
+
+	inline SharedPtr<TextureStream> GetTexture()
 	{
 		return val;
 	}

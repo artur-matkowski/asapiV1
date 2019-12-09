@@ -5,6 +5,7 @@
 class ResourceManagerSystem;
 #include "SharedPtr.hpp"
 #include "Texture.hpp"
+#include "TextureStream.hpp"
 #include "Shader.hpp"
 #include "FontData.hpp"
 #include "FontStyle.hpp"
@@ -17,6 +18,7 @@ using std::string;
 class ResourceManagerSystem
 {
 	map<string, SharedPtr<Texture>> 					filename2LoadedTextureMap;
+	map<int, SharedPtr<TextureStream>> 					filename2LoadedTextureStreamMap;
 	map<string, SharedPtr<Shader>> 						filename2LoadedShaderMap;
 	map<pair<string, int>, SharedPtr<font_data>> 		filename_size2LoadedFontDataMap;
 	map<pair<string, int>, SharedPtr<FontStyle>> 		filename_size2LoadedFontStyleMap;
@@ -24,6 +26,7 @@ class ResourceManagerSystem
 public:
 
 	SharedPtr<Texture> 				ObtainTexture(const string& filename);
+	SharedPtr<TextureStream> 		ObtainTexture(const int port);
 	SharedPtr<Shader> 				ObtainShader(const string& filename);
 	SharedPtr<font_data>  			ObtainFontData(const string& filename, int fontSize);
 	SharedPtr<FontStyle>  			ObtainFontStyle(const string& filename, int fontSize);

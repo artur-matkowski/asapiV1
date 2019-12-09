@@ -33,6 +33,10 @@ DEPS_OBJ	= 	$(addsuffix /obj/*,$(DEPS))
 
 #################################################################################
 
+__Start__:
+	make debug
+	make release
+
 all:
 	./prebuild.sh
 	make debug

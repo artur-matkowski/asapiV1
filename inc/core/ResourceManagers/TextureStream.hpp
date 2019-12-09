@@ -46,9 +46,9 @@ class TextureStream: public Component<TextureStream>
 
 	uint m_textureID;
 
-	TextureStream(int UdpPort);
 	friend class ResourceManagerSystem;
 public:
+	TextureStream(int UdpPort);
 	~TextureStream();
 
 	ComponentType ComponentTypeID()

@@ -21,6 +21,20 @@ SharedPtr<Texture> ResourceManagerSystem::ObtainTexture(const string& filename)
 
 	return filename2LoadedTextureMap[filename];
 }
+
+SharedPtr<TextureStream> ResourceManagerSystem::ObtainTexture(const int port)
+{
+	map<int, SharedPtr<TextureStream>>::iterator it;
+	it = filename2LoadedTextureStreamMap.find(port);
+
+
+	if(it == filename2LoadedTextureStreamMap.end())
+	{
+		filename2LoadedTextureStreamMap.insert( std::pair<int, SharedPtr<TextureStream>>(port, new TextureStream( port )));
+	}
+
+	return filename2LoadedTextureStreamMap[port];
+}
 SharedPtr<Shader> ResourceManagerSystem::ObtainShader(const string& filename)
 {
 	map<string, SharedPtr<Shader>>::iterator it;
