@@ -7,7 +7,8 @@
 #include <turbojpeg.h>
 
 
-TextureStream::TextureStream(int UdpPort)
+TextureStream::TextureStream(int UdpPort):
+	port(UdpPort)
 {
 	glGenTextures(1, &m_textureID);
 
@@ -62,6 +63,8 @@ void TextureStream::BindTexture()
 	{
 		if(GetIsDirty())
 		{
+
+		//Debug::Trace << "updating jpg " << std::endl;
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
 			glBindTexture(GL_TEXTURE_2D, m_textureID);
@@ -75,9 +78,12 @@ void TextureStream::BindTexture()
 		             m_buffOpenGL);
 
 			buffOpenGLmutex.unlock();
+
+			SetIsDirty(false);
 		}
 		else
-		{			
+		{		
+		//Debug::Trace << "binding jpg " << std::endl;	
 			glBindTexture(GL_TEXTURE_2D, m_textureID);
 			//m_previouslyBindedTextureID = m_textureID;
 		}
@@ -123,7 +129,7 @@ void TextureStream::ListeningThreadFunc()
 
 	if ((s=socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) == -1)
 	{
-		Debug::Trace(DebugLevel::ERROR) << "Creating socket" << std::endl;
+		Debug::Trace(DebugLevel::ERROR) << "Creating socket on port" << port << std::endl;
 		return;
 	}
 
@@ -137,7 +143,7 @@ void TextureStream::ListeningThreadFunc()
 	//bind socket to port
 	if( bind(s , (struct sockaddr*)&si_me, sizeof(si_me) ) == -1)
 	{
-		Debug::Trace(DebugLevel::ERROR) << "Binding socket" << std::endl;
+		Debug::Trace(DebugLevel::ERROR) << "Binding socket on port" << port << std::endl;
 		return;
 	}
 
@@ -157,6 +163,8 @@ void TextureStream::ListeningThreadFunc()
 
 		//buffNetworkMutex.lock();
 		int size = recvfrom(s, buffNetwork, PACKAGESIZE, 0, (struct sockaddr *) &si_other, &slen);
+		
+		//Debug::Trace << "recived jpg " << std::endl;
 
 		tjDecompressHeader2(_jpegDecompressor, buffNetwork, size, &width, &height, &jpegSubsamp);
 

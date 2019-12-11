@@ -9,7 +9,7 @@ class TexturedStreamedMaterial : public MaterialBase
 
 	SharedPtr<TextureStream> texture;
 
-	SharedPtr<Uniform<Texture, 1>> tex;
+	SharedPtr<Uniform<TextureStream, 1>> tex;
 	SharedPtr<Uniform<float, 1>> blend;
 
 	float height;
@@ -19,7 +19,7 @@ class TexturedStreamedMaterial : public MaterialBase
 	unsigned int VBO, VAO;
 
 public:
-	TexturedStreamedMaterial(const int& port);
+	TexturedStreamedMaterial(const int port, const float width, const float height);
 	~TexturedStreamedMaterial();
 
 	void Init(GameObject & _go){ go = &_go; };

@@ -1,7 +1,7 @@
 #include "TexturedStreamedMaterial.hpp"
 #include "OgleSystems.hpp"
 
-TexturedStreamedMaterial::TexturedStreamedMaterial(const int& port)
+TexturedStreamedMaterial::TexturedStreamedMaterial(const int port, const float _width, const float _height)
 	//:MaterialBase( )
 {
 	m_shaderProgram =  OGLESYSTEMS::resourceManagerSystem.ObtainShader("Textured2");
@@ -9,19 +9,19 @@ TexturedStreamedMaterial::TexturedStreamedMaterial(const int& port)
 
 	texture = OGLESYSTEMS::resourceManagerSystem.ObtainTexture(port);
 
-	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<Texture, 1>(m_shaderProgram->GetProgramID(), "texA", "Textured2");
+	tex = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<TextureStream, 1>(m_shaderProgram->GetProgramID(), "texA", "Textured2");
 	tex->SetUniform( texture, 0);
 	blend = OGLESYSTEMS::resourceManagerSystem.ObtainUniformData<float, 1>(m_shaderProgram->GetProgramID(), "blendValue", "Textured2");
 
-	height = (float)tex->GetTexture()->GetHeight();
-	width = (float)tex->GetTexture()->GetWidth();
+	height = _height;
+	width = _width;
 
 
 	float vertices[] = {
-	     0.0f,  0.0f, 0.0f, 0.0f, 1.0f,
-	     width, 0.0f, 0.0f, 1.0f, 1.0f,
-	     width, height, 0.0f, 1.0f, 0.0f,
-	     0.0f, height, 0.0f, 0.0f, 0.0f
+	     0.0f,  0.0f, 0.0f, 0.0f, 0.0f,
+	     width, 0.0f, 0.0f, 1.0f, 0.0f,
+	     width, height, 0.0f, 1.0f, 1.0f,
+	     0.0f, height, 0.0f, 0.0f, 1.0f
 	};
 
 
