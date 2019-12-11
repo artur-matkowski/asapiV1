@@ -51,6 +51,7 @@ TextureStream::~TextureStream()
 {
 	{
 		glDeleteTextures(1, &m_textureID);
+		SetIsInLoop(false);
 	}
 }
 
@@ -77,9 +78,9 @@ void TextureStream::BindTexture()
 		             m_height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
 		             m_buffOpenGL);
 
+			SetIsDirty(false);
 			buffOpenGLmutex.unlock();
 
-			SetIsDirty(false);
 		}
 		else
 		{		
@@ -164,7 +165,7 @@ void TextureStream::ListeningThreadFunc()
 		//buffNetworkMutex.lock();
 		int size = recvfrom(s, buffNetwork, PACKAGESIZE, 0, (struct sockaddr *) &si_other, &slen);
 		
-		//Debug::Trace << "recived jpg " << std::endl;
+		Debug::Trace << "recived jpg " << std::endl;
 
 		tjDecompressHeader2(_jpegDecompressor, buffNetwork, size, &width, &height, &jpegSubsamp);
 
@@ -190,10 +191,10 @@ void TextureStream::ListeningThreadFunc()
 		tmp = decompressionBuffer;
 		decompressionBuffer = m_buffOpenGL;
 		m_buffOpenGL = tmp;
+		SetIsDirty(true);
 		buffOpenGLmutex.unlock();
 		//buffNetworkMutex.unlock();
 
-		SetIsDirty(true);
 
 		if (size == -1)
 		{
