@@ -22,7 +22,7 @@ using std::map;
 using std::vector;
 using std::pair;
 
-enum eEventType { KEYBORDEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE, ONUPDATE, ONAWAKE, eventCounter };
+enum eEventType { KEYBORDEVENT, KEYBORDSPECIALEVENT, MOUSEEVENT, MOUSEMOVEMENTPASSIVE, MOUSEMOVEMENTACTIVE, ONUPDATE, ONAWAKE, eventCounter };
 
 class OGLESYSTEMS
 {
@@ -123,11 +123,11 @@ public:
 class KeyboardEventData : public EVENTDATABASE
 {
 public:
-	unsigned char key;
+	int key;
 	int x;
 	int y;
 
-	KeyboardEventData(unsigned char _key, int _x, int _y)
+	KeyboardEventData(int _key, int _x, int _y)
 		:key(_key)
 		,x(_x)
 		,y(_y)

@@ -142,6 +142,12 @@ void handleKeypress(unsigned char key, int x, int y)
 	OGLESYSTEMS::EventSystem.Invoke(KEYBORDEVENT, &data);
 }
 
+void handleSpecialKeypress(int key, int x, int y)
+{
+	KeyboardEventData data(key,x,y);
+	OGLESYSTEMS::EventSystem.Invoke(KEYBORDSPECIALEVENT, &data);
+}
+
 void mouseClicks(int button, int state, int x, int y)
 {
 	MouseEventData data(button, state, x, y);
@@ -240,6 +246,7 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 	
 	glutDisplayFunc(drawScene);
 	glutKeyboardFunc(handleKeypress);
+	glutSpecialFunc(handleSpecialKeypress);
 	glutReshapeFunc(handleResize);
 	glutMouseFunc(mouseClicks);
 	glutMotionFunc(mouseDragMove);
