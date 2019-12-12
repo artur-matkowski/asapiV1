@@ -228,6 +228,8 @@ void OGLESYSTEMS::init(int argc, char ** argv, int width, int height, const char
 
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
 	glutInitWindowSize(width, height); //Set the window size
+	//glutGameModeString( "1024x600:32" ); //the settings for fullscreen mode
+	//glutEnterGameMode();
 	
 	//Create the window
 	glutCreateWindow(windowName);

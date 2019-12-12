@@ -29,7 +29,7 @@ class TextureStream: public Component<TextureStream>
 
 	int port;
 
-	unsigned char* m_buffOpenGL = new unsigned char[CHANNELS_PER_COLOR];
+	unsigned char* m_buffOpenGL = new unsigned char[CHANNELS_PER_COLOR]{0, 0, 0, 255};
 	int m_width = 1;
 	int m_height = 1;
 	int m_buffOpenGLsize = -1;
