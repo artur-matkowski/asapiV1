@@ -311,5 +311,6 @@ string OGLESYSTEMS::getPathToAssetFolder()
 void OGLESYSTEMS::ProvideProfilingOptions(const char* IP, const int port)
 {
 	OGLESYSTEMS::getobj().port = port;
-	strcpy(OGLESYSTEMS::getobj().IP, IP);
+	strncpy(OGLESYSTEMS::getobj().IP, IP, sizeof(OGLESYSTEMS::getobj().IP) - 1);
+	OGLESYSTEMS::getobj().IP[sizeof(OGLESYSTEMS::getobj().IP) - 1] = '\0';
 }

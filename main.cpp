@@ -134,7 +134,12 @@ void SetupPeriferalMenu(GameObject* periferalMenu)
 int main(int argc, char** argv) {
 
 	OGLESYSTEMS::init(argc, argv, 1024, 600, "OGLE by Artur Matkowski");
-	OGLESYSTEMS::ProvideProfilingOptions("<IP_REDACTED>", 9000);
+	const char* profilingHost = getenv("OGLE_PROFILING_HOST");
+	if(profilingHost)
+	{
+		const char* profilingPort = getenv("OGLE_PROFILING_PORT");
+		OGLESYSTEMS::ProvideProfilingOptions(profilingHost, profilingPort ? atoi(profilingPort) : 9000);
+	}
 
 
 	Text* textMat;
